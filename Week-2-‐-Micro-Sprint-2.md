@@ -1,6 +1,7 @@
 # MS2 - Week 2
 
 ## Problems selected
+**_NOTE: We have to do only 2 journey maps_**
 
 The problem we selected are:
 
@@ -9,7 +10,7 @@ The problem we selected are:
 #### What? Why? How?
 Lorem
 
-#### Journey Map (We have to do only 2 journey maps)
+#### Journey Map
 Lorem
 
 ---
@@ -19,7 +20,7 @@ Lorem
 #### What? Why? How?
 Lorem
 
-#### Journey Map (We have to do only 2 journey maps)
+#### Journey Map
 Lorem
 
 ---
@@ -28,7 +29,7 @@ Lorem
 #### What? Why? How?
 Lorem
 
-#### Journey Map (We have to do only 2 journey maps)
+#### Journey Map
 Lorem
 
 ---
@@ -38,5 +39,5 @@ Lorem
 #### What? Why? How?
 Lorem
 
-#### Journey Map (We have to do only 2 journey maps)
+#### Journey Map
 Lorem
