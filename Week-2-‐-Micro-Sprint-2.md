@@ -31,6 +31,8 @@ Lorem
 #### Journey Map (We have to do only 2 journey maps)
 Lorem
 
+---
+
 ### 4. Problem
 
 #### What? Why? How?
