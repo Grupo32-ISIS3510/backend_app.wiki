@@ -5,7 +5,7 @@
 
 The problem we selected are:
 
-### 1. Problem
+### 1. Problem - Recycling Points in Bogotá
 
 #### What? Why? How?
 Lorem
@@ -15,7 +15,7 @@ Lorem
 
 ---
 
-### 2. Problem
+### 2. Problem - Food Waste in Bogotá
 
 #### What? Why? How?
 Lorem
@@ -24,7 +24,7 @@ Lorem
 Lorem
 
 ---
-### 3. Problem
+### 3. Problem - Clothes in Bogotá
 
 #### What? Why? How?
 Lorem
@@ -34,7 +34,7 @@ Lorem
 
 ---
 
-### 4. Problem
+### 4. Problem - Green Campus
 
 #### What? Why? How?
 Lorem
