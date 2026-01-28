@@ -10,19 +10,14 @@ By Felipe Carvajal & Jesed Dominguez
 
 #### Felipe's Interview
 - What? Why? How?
-Lorem
 
 - Journey Map
-Lorem
 
 ---
 
 #### Jesed's Interview
 - What? Why? How?
-Lorem
-
 - Journey Map
-Lorem
 
 ---
 
