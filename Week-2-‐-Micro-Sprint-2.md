@@ -23,8 +23,6 @@
     > For several months, sometimes even longer.
 * **What is the biggest friction point when trying to find these locations?**
     > The biggest friction point is not having a clear or easy opportunity to dispose of them, so I end up keeping them instead.
-* **Is there anyone else you think I should talk about this?**
-    > Yes, people who tend to store these items at home for a long time because they don't know when or where to dispose of them.
 
 ---
 
