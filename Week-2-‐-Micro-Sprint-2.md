@@ -34,7 +34,6 @@ By Gabriela Carvajal & Juan Nieves
 
 - Journey Map
 
-- Journey Map
 
 ---
 ### 3. Problem - Clothes in Bogotá
