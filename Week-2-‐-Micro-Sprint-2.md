@@ -1,70 +1,82 @@
-# MS2 - Week 2
+# MS2 - Week 2 | Problem Analysis
 
-## Problems selected
-**_NOTE: We have to do only 2 journey maps_**
-
-The problem we selected are:
-
-### 1. Problem - Recycling Points in Bogotá
-By Felipe Carvajal & Jesed Dominguez
-
-#### Felipe's Interview
-- What? Why? How?
-
-What do you usually do with items that the regular garbage truck doesn't take?
-I usually keep those items at home for a long time. And when I have the opportunity to dispose of them properly, I do it. If not, I keep storing them.
-
-Tell me about the last time you had to get rid of something like that. What step did you take?
-The last time I had been storing the items for a long time. Once I found an opportunity to dispose of them, I took them to the proper place. Until then, I just kept them at home.
-
-How long did that item sit in your house before you finally dispose of it?
-For several months, sometimes even longer.
-
-What is the biggest friction point when trying to find these locations?
-The biggest friction point is not having a clear or easy opportunity to dispose of them, so I end up keeping them instead.
-
-And finally, is there anyone else you think I should talk about this?
-Yes, people who tend to store these items at home for a long time because they don't know when or where to dispose of them.”
-- Journey Map
-<img width="1206" height="668" alt="imagen" src="https://github.com/user-attachments/assets/069abfcc-593f-4952-bb86-5fd5e395e286" />
+> **Note:** We are required to complete only **2 journey maps** in total for this milestone.
 
 ---
 
-#### Jesed's Interview
-- What? Why? How?
-- Journey Map
+## 1. Problem: Recycling Points in Bogotá
+**Team:** Felipe Carvajal & Jesed Dominguez
 
+### Journey Map
+<p align="center">
+  <img width="100%" alt="Recycling Points Journey Map" src="https://github.com/user-attachments/assets/069abfcc-593f-4952-bb86-5fd5e395e286" />
+</p>
 
----
+### Felipe's Interview
+*Methodology: What? Why? How?*
 
-### 2. Problem - Food Waste in Bogotá
-
-By Gabriela Carvajal & Juan Nieves
-
-#### Gabriela's Interview
-- What? Why? How?
-
-
-#### Juan's Interview
-- What? Why? How?
-
-- Journey Map
-
-
----
-### 3. Problem - Clothes in Bogotá
-#### Miguel's Interview
-#### What? Why? How?
-
-#### Journey Map
-
+* **What do you usually do with items that the regular garbage truck doesn't take?**
+    > I usually keep those items at home for a long time. And when I have the opportunity to dispose of them properly, I do it. If not, I keep storing them.
+* **Tell me about the last time you had to get rid of something like that. What step did you take?**
+    > The last time I had been storing the items for a long time. Once I found an opportunity to dispose of them, I took them to the proper place. Until then, I just kept them at home.
+* **How long did that item sit in your house before you finally dispose of it?**
+    > For several months, sometimes even longer.
+* **What is the biggest friction point when trying to find these locations?**
+    > The biggest friction point is not having a clear or easy opportunity to dispose of them, so I end up keeping them instead.
+* **Is there anyone else you think I should talk about this?**
+    > Yes, people who tend to store these items at home for a long time because they don't know when or where to dispose of them.
 
 ---
 
-### 4. Problem - Green Campus
+### Jesed's Interview
+*Methodology: What? How? Why? Who?*
 
-#### What? Why? How?
-Lorem
+1.  **What? (The Situation)**
+    The user stockpiles e-waste at home due to disposal difficulties, only discarding it when combining trips to the Town Hall with other errands. She criticizes the lack of visibility and argues that waste management plans (PGIRS) must be mandatory and better communicated.
+2.  **How? (Behavior & Emotions)**
+    * **Behavior:** High-friction responsibility; relies on visual cues (leaving items out) to remember to take them.
+    * **Effort:** Requires high cognitive load to "research or ask" for locations.
+    * **Emotion:** Frustrated by inefficiency but remains rational; feels burdened by the inconvenience.
+3.  **Why? (Motivation & Meaning)**
+    * **The Delay:** High "transaction cost" (info + travel) leads to procrastination.
+    * **The Action:** Recycles despite the system, driven by internal civic ethics.
+    * **Root Cause:** Identifies a structural policy failure in communication by the state.
+4.  **Who?**
+    An educated, eco-conscious Colombian familiar with technical regulations. Someone willing to do the right thing but hindered by poor infrastructure.
 
-#### Journey Map
-Lorem
+---
+
+## 2. Problem: Food Waste in Bogotá
+**Team:** Gabriela Carvajal & Juan Nieves
+
+### Gabriela's Interview
+*(Pending Content)*
+
+### Juan's Interview
+*(Pending Content)*
+
+### Journey Map
+*(Insert Image Here)*
+
+---
+
+## 3. Problem: Clothes in Bogotá
+**Team:** Miguel [Last Name]
+
+### Miguel's Interview
+*(Pending Content)*
+
+### Journey Map
+*(Insert Image Here)*
+
+---
+
+## 4. Problem: Green Campus
+
+### Analysis (What? Why? How?)
+* **What:** Lorem ipsum...
+* **Why:** Lorem ipsum...
+* **How:** Lorem ipsum...
+
+### Journey Map
+*(Insert Image Here)*
