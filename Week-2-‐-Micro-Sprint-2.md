@@ -12,13 +12,14 @@ By Felipe Carvajal & Jesed Dominguez
 - What? Why? How?
 
 - Journey Map
+<img width="1206" height="668" alt="imagen" src="https://github.com/user-attachments/assets/069abfcc-593f-4952-bb86-5fd5e395e286" />
 
 ---
 
 #### Jesed's Interview
 - What? Why? How?
 - Journey Map
-<img width="1206" height="668" alt="imagen" src="https://github.com/user-attachments/assets/e12aa69d-e762-467f-b058-ec98f102607e" />
+
 
 ---
 
