@@ -9,7 +9,7 @@
 
 ### Journey Map
 <p align="center">
-  <img width="100%" alt="Recycling Points Journey Map" src="https://github.com/user-attachments/assets/069abfcc-593f-4952-bb86-5fd5e395e286" />
+  <img width="1157" height="641" alt="imagen" src="https://github.com/user-attachments/assets/31840f81-e6e6-4654-857c-50612c43c668" />
 </p>
 
 ### Felipe's Interview
