@@ -31,12 +31,11 @@ Lorem
 
 ---
 ### 3. Problem - Clothes in Bogotá
-
+#### Miguel's Interview
 #### What? Why? How?
-Lorem
 
 #### Journey Map
-Lorem
+
 
 ---
 
