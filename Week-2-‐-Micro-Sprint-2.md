@@ -27,6 +27,10 @@
 ---
 
 ### Jesed's Interview
+
+Summary
+The interviewee describes her current process for disposing of special waste (electronics, cables, batteries) which cannot be collected by standard garbage trucks. She currently takes these items to the Town Hall, where specific containers are available.
+
 *Methodology: What? How? Why? Who?*
 
 1.  **What? (The Situation)**
