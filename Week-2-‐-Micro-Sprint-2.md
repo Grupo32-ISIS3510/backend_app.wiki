@@ -23,10 +23,16 @@ By Felipe Carvajal & Jesed Dominguez
 
 ### 2. Problem - Food Waste in Bogotá
 
-By Gabriela Carvajal & 
+By Gabriela Carvajal & Juan Nieves
 
 #### Gabriela's Interview
 - What? Why? How?
+
+
+#### Juan's Interview
+- What? Why? How?
+
+- Journey Map
 
 - Journey Map
 
