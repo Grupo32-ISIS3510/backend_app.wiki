@@ -6,7 +6,18 @@
 The problem we selected are:
 
 ### 1. Problem - Recycling Points in Bogotá
+By Felipe Carvajal & Jesed Dominguez
 
+- Felipe's Interview
+#### What? Why? How?
+Lorem
+
+#### Journey Map
+Lorem
+
+---
+
+- Jesed's Interview
 #### What? Why? How?
 Lorem
 
