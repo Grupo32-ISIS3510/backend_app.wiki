@@ -13,7 +13,7 @@
 </p>
 
 ### Felipe's Interview
-*Methodology: What? Why? How?*
+*Methodology: What? How? Why? Who?*
 
 * **What do you usually do with items that the regular garbage truck doesn't take?**
     > I usually keep those items at home for a long time. And when I have the opportunity to dispose of them properly, I do it. If not, I keep storing them.
@@ -73,10 +73,11 @@
 
 ## 4. Problem: Green Campus
 
-### Analysis (What? Why? How?)
+### Analysis (What? How? Why? Who?*)
 * **What:** Lorem ipsum...
-* **Why:** Lorem ipsum...
 * **How:** Lorem ipsum...
+* **Why:** Lorem ipsum...
+* **Who:** Lorem ipsum...
 
 ### Journey Map
 *(Insert Image Here)*
