@@ -75,7 +75,11 @@ An environmentally conscious individual who wants to dispose of waste responsibl
 * How: The user prefers passive storage instead of researching locations or schedules.
 * Why: The perceived effort and uncertainty outweigh the urgency of disposal.
 
-
+**Insights**
+* Storage at home is the default behavior when disposal is unclear.
+* Lack of information and convenience is a stronger barrier than environmental awareness.
+* Users are reactive, not proactive, in waste disposal.
+* There is a broader user group with the same problem, not an isolated case.
 
 ### Jesed's Interview
 
