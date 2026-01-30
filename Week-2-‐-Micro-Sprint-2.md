@@ -12,17 +12,36 @@
   <img width="1157" height="641" alt="imagen" src="https://github.com/user-attachments/assets/31840f81-e6e6-4654-857c-50612c43c668" />
 </p>
 
-### Felipe's Interview
-*Methodology: What? How? Why? Who?*
+## Felipe’s Interview
 
-* **What do you usually do with items that the regular garbage truck doesn't take?**
-    > I usually keep those items at home for a long time. And when I have the opportunity to dispose of them properly, I do it. If not, I keep storing them.
-* **Tell me about the last time you had to get rid of something like that. What step did you take?**
-    > The last time I had been storing the items for a long time. Once I found an opportunity to dispose of them, I took them to the proper place. Until then, I just kept them at home.
-* **How long did that item sit in your house before you finally dispose of it?**
-    > For several months, sometimes even longer.
-* **What is the biggest friction point when trying to find these locations?**
-    > The biggest friction point is not having a clear or easy opportunity to dispose of them, so I end up keeping them instead.
+### Summary
+The interviewee describes a passive but responsible approach to disposing of special waste (such as cables, batteries, and light bulbs) that cannot be collected by regular garbage trucks. These items are typically stored at home for long periods—sometimes months or longer—until a clear opportunity to dispose of them properly arises. Disposal only occurs when the interviewee identifies a convenient moment or location, highlighting how lack of clarity and accessibility in disposal options leads to prolonged storage at home.
+
+---
+
+### Methodology: What? How? Why? Who?
+
+#### 1. What? (The Situation)
+The user accumulates special waste at home because regular waste collection does not accept these items. Disposal is delayed for several months due to the absence of a clear, accessible, or timely opportunity to get rid of them properly. Until such an opportunity appears, storing the items becomes the default behavior.
+
+---
+
+#### 2. How? (Behavior & Emotions)
+- **Behavior:** Long-term storage of special waste at home; disposal occurs only when a clear opportunity is identified.
+- **Effort:** Minimal short-term effort (storing items) replaces the higher effort required to actively search for disposal locations or schedules.
+- **Emotion:** Neutral to mildly frustrated; the user accepts the inconvenience but feels constrained by the lack of clear options.
+
+---
+
+#### 3. Why? (Motivation & Meaning)
+- **The Delay:** The absence of clear information or convenient disposal moments creates friction, leading to procrastination.
+- **The Action:** The user intends to dispose of waste properly and does so when circumstances allow.
+- **Root Cause:** Structural lack of visibility and accessibility regarding special waste disposal opportunities.
+
+---
+
+#### 4. Who? (User Profile)
+An environmentally conscious individual who wants to dispose of waste responsibly but is limited by unclear systems and insufficient guidance on when and where to do so. The user is willing to act correctly but is hindered by systemic friction rather than lack of motivation.
 
 ---
 
