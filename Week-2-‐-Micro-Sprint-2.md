@@ -120,11 +120,19 @@ Link to the interview: https://drive.google.com/file/d/1fj89S-pKzeQhNlvXUM-Z6OkZ
 
 ### Miguel's Interview
 *Methodology: What? How? Why? Who?*
-* **What:** Lorem ipsum...
-* **How:** Lorem ipsum...
-* **Why:** Lorem ipsum...
-* **Who:** Lorem ipsum...
-
+1.  **What? (The Situation)**
+    
+     The interviewee usually sets aside clothes she no longer wears (because they no longer fit or have worn out) and, instead of throwing them away, she gives them away so someone else can use them; she also sometimes reuses certain items at home (e.g., using old towels for cleaning) when they are no longer in good condition.
+2.  **How? (Behavior & Emotions)**
+    * **Behavior:** Every time she buys a new item (e.g., pants), she takes out another piece she no longer uses and gives it away; she keeps this practice almost always.
+    * **Effort:** Her current method is easy because she relies on her close network (“people I know”); when thinking about an app to connect people with charities, the main effort/obstacle she sees is how to get the clothes to the recipient (shipping/delivery)
+    * **Emotion:** She comes across as practical and strongly convinced that “clothes shouldn’t be thrown away” if they are still in good condition.
+3.  **Why? (Motivation & Meaning)**
+    * **The Delay:** There isn’t strong “procrastination” around getting rid of clothes because she already has a habit; the friction appears when the destination isn’t someone she knows—the “cost” is coordinating who to give it to and how to ship/deliver it.
+    * **The Action:** She donates or gives away clothes that are in good condition; and when they are not, she tries to repurpose them at home.
+    * **Root Cause:** There is a lack of a clear, organized channel where people can see who needs clothes and manage the delivery; that’s why the solution today ends up being informal (individuals/foundations) and based on personal contacts.
+4.  **Who?**
+A professional, specialized woman—well educated and cultured; she enjoys reading, being fun, and exercising.
 ---
 
 ## 4. Problem: University Marketplace
