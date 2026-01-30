@@ -15,6 +15,7 @@
 ## Felipe’s Interview
 
 ### Summary
+link: https://youtu.be/6s6DVnbSR44
 The interviewee explained that items not collected by the regular garbage truck are usually stored at home for long periods of time. Disposal only happens when a clear and convenient opportunity appears.
 
 In the last experience described, the interviewee kept the items stored for several months. Once a proper disposal location became available, the items were taken there. Until that moment, the items remained at home without any intermediate action.
