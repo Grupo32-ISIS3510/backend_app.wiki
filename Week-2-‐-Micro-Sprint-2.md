@@ -110,7 +110,7 @@ The interviewee describes her current process for disposing of special waste (el
      An adult male who participates in household cooking and shopping. Values food and feels discomfort when wasting it. Needs visual and organizational solutions to track food freshness.
 
 ### Journey Map
-*<img width="1905" height="1015" alt="image" src="https://github.com/user-attachments/assets/1f62eed7-83d1-429b-aaa0-471825c492d3" />*
+<img width="1021" height="522" alt="image" src="https://github.com/user-attachments/assets/d6d1bd7c-ce33-47b7-87bc-956594b69227" />
 
 ---
 
