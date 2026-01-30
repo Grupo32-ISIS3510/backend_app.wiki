@@ -209,4 +209,9 @@ A professional, specialized woman—well educated and cultured; she enjoys readi
 
 
 ## **Brainstorming session**
-Board link:hhttps://miro.com/welcomeonboard/bjM2L3FPVkQzV0tOTjV5TzJ5Z3Z2ek8wQVJVaXZGYUZrbjd5U2Q1UmFXM1U3Ylh0c2RiYkpOYmZJWkJLMWdHVGVYbkRYbnNWYTdwbjcvVTRlUUdqc0NUbGtSdTlocTl2NVFtUGVKb2xBQ2krd0trSWZvTmZtL3BlbmRuYnlLKytBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=348683814721
+
+Our brainstorming session consisted in a 15 minute excersie in wich all ideas where valid. Yhese ideas where wietten on a Miro Board on individual post-its. After the ideation, we pick 1 valuable idea to maeke the protoptipe.
+
+
+Board link:
+https://miro.com/welcomeonboard/bjM2L3FPVkQzV0tOTjV5TzJ5Z3Z2ek8wQVJVaXZGYUZrbjd5U2Q1UmFXM1U3Ylh0c2RiYkpOYmZJWkJLMWdHVGVYbkRYbnNWYTdwbjcvVTRlUUdqc0NUbGtSdTlocTl2NVFtUGVKb2xBQ2krd0trSWZvTmZtL3BlbmRuYnlLKytBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=348683814721
