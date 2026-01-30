@@ -209,4 +209,4 @@ A professional, specialized woman—well educated and cultured; she enjoys readi
 
 
 ## **Brainstorming session**
-Board link:https://www.figma.com/design/7bv5nLw5ys6BgxSEATv1SO/Untitled?node-id=2-2&t=n05ANcmLq0H4PkL3-1
+Board link:hhttps://miro.com/welcomeonboard/bjM2L3FPVkQzV0tOTjV5TzJ5Z3Z2ek8wQVJVaXZGYUZrbjd5U2Q1UmFXM1U3Ylh0c2RiYkpOYmZJWkJLMWdHVGVYbkRYbnNWYTdwbjcvVTRlUUdqc0NUbGtSdTlocTl2NVFtUGVKb2xBQ2krd0trSWZvTmZtL3BlbmRuYnlLKytBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=348683814721
