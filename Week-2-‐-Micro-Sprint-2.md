@@ -71,7 +71,8 @@ The interviewee describes her current process for disposing of special waste (el
 ---
 
 ## 3. Problem: Clothes in Bogotá
-**Team:** Miguel [Last Name]
+**Team:** Miguel Florez Gutierrez
+Link to the interview: https://drive.google.com/file/d/1fj89S-pKzeQhNlvXUM-Z6OkZ6aoSpf7j/view?usp=drive_link
 
 ### Miguel's Interview
 *Methodology: What? How? Why? Who?*
