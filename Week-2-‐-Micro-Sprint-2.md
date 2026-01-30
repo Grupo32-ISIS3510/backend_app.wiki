@@ -52,11 +52,24 @@ The interviewee describes her current process for disposing of special waste (el
 **Team:** Gabriela Carvajal & Juan Nieves
 
 ### Gabriela's Interview
+
 *Methodology: What? How? Why? Who?*
-* **What:** Lorem ipsum...
-* **How:** Lorem ipsum...
-* **Why:** Lorem ipsum...
-* **Who:** Lorem ipsum...
+
+1.  **What? (The Situation)**
+    
+     The interviewee describes that despite trying to minimize food waste through monthly and weekly shopping, fruits, vegetables, and bread still spoil due to changes in her children’s schedules and eating habits.
+2.  **How? (Behavior & Emotions)**
+    * **Behavior:** Attempts to reuse food before it spoils and adapts purchases based on children’s consumption.
+    * **Effort:** High cognitive load managing schedules, preferences, and quantities for five people.
+    * **Emotion:** Feels annoyed and economically affected when food is wasted.
+3.  **Why? (Motivation & Meaning)**
+    * **Cause:** Unpredictable routines of family members and bulk shoppingts.
+    * **Motivation:** Save money and reduce waste.
+    * **Root Issue:** Lack of adaptive planning tools that account for changing consumption patterns.
+4.  **Who?**
+    
+     A mother of a five-person household, highly involved in food management. Responsible, budget-aware, and emotionally affected by waste. Interested in tips, storage strategies, and reuse ideas.
+
 
 ### Juan's Interview #1
 
