@@ -49,6 +49,33 @@ The user accumulates special waste at home because regular waste collection does
 An environmentally conscious individual who wants to dispose of waste responsibly but is limited by unclear systems and insufficient guidance on when and where to do so. The user is willing to act correctly but is hindered by systemic friction rather than lack of motivation.
 
 
+**Identified situations (What / How / Why)**
+
+**Situation 1**
+
+* What: The user accumulates non-collectable waste items at home.
+* How: Items are stored in drawers, boxes, or unused spaces without a disposal plan.
+* Why: The user does not know when or where they can properly dispose of them.
+
+**Situation 2**
+
+* What: The user delays disposing of hazardous or special waste.
+* How: Disposal is postponed for months until a clear opportunity arises.
+* Why: Finding disposal locations requires effort and information that is not easily accessible.
+
+**Situation 3**
+
+* What: The user finally disposes of stored items.
+* How: Items are taken to a proper disposal location once it becomes available or known.
+* Why: Disposal only happens when the process feels simple and convenient.
+
+**Situation 4**
+
+* What: The user avoids actively searching for disposal solutions.
+* How: The user prefers passive storage instead of researching locations or schedules.
+* Why: The perceived effort and uncertainty outweigh the urgency of disposal.
+
+
 
 ### Jesed's Interview
 
