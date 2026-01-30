@@ -77,6 +77,24 @@ The interviewee describes her current process for disposing of special waste (el
     
      A married adult woman, responsible for household food planning. Practical and motivated to improve her food management habits. Cost-conscious and open to using a solution that helps her plan meals and shopping quantities.
 
+### Juan's Interview #2
+
+*Methodology: What? How? Why? Who?*
+
+1.  **What? (The Situation)**
+    
+     The interviewee explains that food waste happens because he does not check what is already in the refrigerator before buying new groceries. Vegetables are the items that spoil most frequently.
+2.  **How? (Behavior & Emotions)**
+    * **Behavior:** Buys food without reviewing existing inventory and later throws away spoiled vegetables.
+    * **Effort:** Lacks an organized system to visualize stored food.
+    * **Emotion:** Feels bad and frustrated when throwing away food, especially vegetables.
+3.  **Why? (Motivation & Meaning)**
+    * **Cause:** Habitual purchasing without reviewing fridge contents.
+    * **Motivation:** Wants better organization and visibility of food.
+    * **Root Issue:** Poor food storage organization and lack of awareness of what is available at home.
+4.  **Who?**
+    
+     An adult male who participates in household cooking and shopping. Values food and feels discomfort when wasting it. Needs visual and organizational solutions to track food freshness.
 
 ### Journey Map
 *(Insert Image Here)*
