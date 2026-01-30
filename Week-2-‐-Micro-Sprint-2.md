@@ -31,14 +31,16 @@ Finally, the interviewee suggested that other people who store these items at ho
 The user accumulates special waste at home because regular waste collection does not accept these items. Disposal is delayed for several months due to the absence of a clear, accessible, or timely opportunity to get rid of them properly. Until such an opportunity appears, storing the items becomes the default behavior.
 
 
- -2. How? (Behavior & Emotions)
-- **Behavior:** Long-term storage of special waste at home; disposal occurs only when a clear opportunity is identified.
-- **Effort:** Minimal short-term effort (storing items) replaces the higher effort required to actively search for disposal locations or schedules.
-- **Emotion:** Neutral to mildly frustrated; the user accepts the inconvenience but feels constrained by the lack of clear options.
+- 2. How? (Behavior & Emotions)
+
+ **Behavior:** Long-term storage of special waste at home; disposal occurs only when a clear opportunity is identified.
+ **Effort:** Minimal short-term effort (storing items) replaces the higher effort required to actively search for disposal locations or schedules.
+ **Emotion:** Neutral to mildly frustrated; the user accepts the inconvenience but feels constrained by the lack of clear options.
 
 
 
 - 3. Why? (Motivation & Meaning)
+
 - **The Delay:** The absence of clear information or convenient disposal moments creates friction, leading to procrastination.
 - **The Action:** The user intends to dispose of waste properly and does so when circumstances allow.
 - **Root Cause:** Structural lack of visibility and accessibility regarding special waste disposal opportunities.
