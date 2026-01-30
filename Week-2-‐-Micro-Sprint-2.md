@@ -58,12 +58,23 @@ The interviewee describes her current process for disposing of special waste (el
 * **Why:** Lorem ipsum...
 * **Who:** Lorem ipsum...
 
-### Juan's Interview
+### Juan's Interview #1
+
 *Methodology: What? How? Why? Who?*
-* **What:** Lorem ipsum...
-* **How:** Lorem ipsum...
-* **Why:** Lorem ipsum...
-* **Who:** Lorem ipsum...
+
+1.  **What? (The Situation)**
+    The interviewee describes that food waste occurred mainly when she and her partner were starting their independent life. They used to cook excessive portions and bought more food than necessary, which resulted in food spoiling. Currently, they try to plan meals and only buy what they will consume.
+2.  **How? (Behavior & Emotions)**
+    * **Behavior:** Disposes of spoiled food and adjusts future purchases to avoid repetition.
+    * **Effort:** Tries to plan meals weekly and calculate portions.
+    * **Emotion:** Feels responsible and cautious; previously experienced waste due to inexperience.
+3.  **Why? (Motivation & Meaning)**
+    * **Cause:** Attraction to promotions and large packages that exceed real consumption needs.
+    * **Motivation:** Desire to be more organized and reduce waste through planning.
+    * **Root Issue:** Lack of tools to estimate correct quantities and plan meals effectively.
+4.  **Who?**
+    A married adult woman, responsible for household food planning. Practical and motivated to improve her food management habits. Cost-conscious and open to using a solution that helps her plan meals and shopping quantities.
+
 
 ### Journey Map
 *(Insert Image Here)*
