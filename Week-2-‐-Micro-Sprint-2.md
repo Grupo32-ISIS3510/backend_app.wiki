@@ -361,7 +361,7 @@ Insight 4 — Trust Outweighs Price in Purchasing Decisions
 Our brainstorming session consisted of a 15-minute exercise in which all ideas were considered valid. These ideas were written on a Miro board using individual post-it notes. After the ideation phase, we selected one valuable idea to develop the prototype.
 
 Board link:
-https://miro.com/welcomeonboard/bjM2L3FPVkQzV0tOTjV5TzJ5Z3Z2ek8wQVJVaXZGYUZrbjd5U2Q1UmFXM1U3Ylh0c2RiYkpOYmZJWkJLMWdHVGVYbkRYbnNWYTdwbjcvVTRlUUdqc0NUbGtSdTlocTl2NVFtUGVKb2xBQ2krd0trSWZvTmZtL3BlbmRuYnlLKytBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=348683814721
+https://miro.com/app/board/uXjVGHj5x6U=/?share_link_id=214568988083
 
 ### Ideas
 #### Gabriela
