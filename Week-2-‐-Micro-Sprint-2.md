@@ -193,7 +193,7 @@ Vegetables spoil because they are forgotten or hidden behind other items, not be
 He believes that separating food into transparent containers and organizing the fridge would significantly reduce waste, showing that simple structural changes can improve behavior.
 
 
-Link to the interviews:
+Link to the audio and summary of interviews :
 https://drive.google.com/drive/folders/1HAv0QX816ZjW8wK9G-Up36kwtfCGjTfu
 
 ### Journey Map
