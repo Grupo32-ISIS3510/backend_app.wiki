@@ -407,6 +407,8 @@ https://miro.com/welcomeonboard/bjM2L3FPVkQzV0tOTjV5TzJ5Z3Z2ek8wQVJVaXZGYUZrbjd5
 Video of Prototyping
 [App Uniandes Marketplace](https://uniandes-my.sharepoint.com/:v:/g/personal/j_dominguezp_uniandes_edu_co/IQA3B1bwVMHKRYaPW4dfXHC7AQ9Ex7ax-LjAmit98B-f9rM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mUhl33)
 
+Note: To see the last time modification, just follow the next link to a one drive's folder and see "Modified" column to know when was the uploading date. [One Drive's Folder](https://uniandes-my.sharepoint.com/:f:/g/personal/j_dominguezp_uniandes_edu_co/IgBELrPZmhN3Tb1Mgxb3CxloAXvF3ihmFHUZwX2k5mOE9ZI?e=Thsb7a)
+
 ---
 
 MockUp
