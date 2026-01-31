@@ -184,13 +184,6 @@ Large discounted packages motivate her to buy more food than she can realistical
     
      An adult male who participates in household cooking and shopping. Values food and feels discomfort when wasting it. Needs visual and organizational solutions to track food freshness.
 
-*Insights*
-
-- Lack of visibility inside the refrigerator causes waste.
-Vegetables spoil because they are forgotten or hidden behind other items, not because the user does not value them.
-
-- Organization is perceived as the main solution.
-He believes that separating food into transparent containers and organizing the fridge would significantly reduce waste, showing that simple structural changes can improve behavior.
 
 Link to the interviews:
 https://drive.google.com/drive/folders/1HAv0QX816ZjW8wK9G-Up36kwtfCGjTfu
@@ -275,10 +268,49 @@ The interview aims to understand how students obtain, sell, or exchange academic
 - Trust and cost efficiency are the key decision factors.
 
 *Methodology: What? How? Why? Who?*
-* **What:** Lorem ipsum...
-* **How:** Lorem ipsum...
-* **Why:** Lorem ipsum...
-* **Who:** Lorem ipsum...
+## Scenario 1 — Purchasing Components from a Recommended Local Store ("Resistencias del Norte")
+
+### What
+- A student visits a local specialized electronics store to purchase components (e.g., resistors) needed for academic projects.
+
+### How
+- The student feels more comfortable and confident buying from this store.
+- Travel time: approximately 20–30 minutes from home, or up to 1–1.5 hours from the university depending on transportation and time of day.
+- Occasionally there is waiting time when the store is crowded.
+- Previously the student relied on favors or third parties to obtain components; now they purchase directly, taking full responsibility and risk for the purchase.
+
+### Why
+- Components were not easily found near the student’s home, and a classmate recommended the store.
+- The store offers a wide variety of products and the student has built trust with the owner/seller, making in-person purchasing the preferred option.
+
+### Who
+- University student (buyer)  
+- Classmate who recommended the store  
+- Store owner / seller  
+- Other customers (may contribute to wait times)
+
+---
+
+## Scenario 2 — Purchasing a Thermometer via MercadoLibre for a Class Project
+
+### What
+- A student orders a kitchen thermometer through MercadoLibre after failing to find it in nearby physical stores; the thermometer is required to measure the temperature of a liquid for a class assignment.
+
+### How
+- The item was ordered on a Friday and arrived the following Monday, causing a delay in the project timeline.
+- Upon receipt, the student had to improvise because the thermometer had a syringe-like shape.
+- Additional effort and creativity were required to display the screen properly in a video and to perform measurements, which consumed extra time adapting the tool.
+
+### Why
+- The product was unavailable in local physical stores and a classmate confirmed that purchasing via MercadoLibre had worked for them.
+- Due to project urgency and lack of local alternatives, the student chose to buy online despite the risks of delivery delays and the need to adapt the product after arrival.
+
+### Who
+- University student (buyer)  
+- Classmate who recommended the online seller/store  
+- MercadoLibre seller  
+- MercadoLibre platform (intermediary)  
+- Project teammates affected by the delay
 
 
 ## **Brainstorming session**
