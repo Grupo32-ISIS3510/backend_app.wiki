@@ -126,6 +126,17 @@ The interviewee describes her current process for disposing of special waste (el
     
      A mother of a five-person household, highly involved in food management. Responsible, budget-aware, and emotionally affected by waste. Interested in tips, storage strategies, and reuse ideas.
 
+*Insights*
+
+
+- Family routines are the main driver of food waste.
+Food waste is not caused by lack of planning, but by unpredictable schedules and changing eating habits of her children. Even with careful monthly and weekly shopping, food spoils when routines change.
+- Emotional frustration is tied to economic loss.
+She feels anger and annoyance when food is wasted because she associates it directly with wasted money and wasted effort in planning and cooking.
+- Users actively try to adapt and learn from behavior patterns.
+She constantly analyzes her family’s consumption habits and modifies future purchases. This shows high engagement and willingness to improve, but also high cognitive load.
+- Users need guidance for reuse and preservation, not only prevention.
+She is interested in tips to extend food life (freezing, recipes for ripe food, storage methods). This indicates that solutions should focus both on prevention and on recovery of food before it spoils.
 
 ### Juan's Interview #1
 
@@ -145,6 +156,14 @@ The interviewee describes her current process for disposing of special waste (el
 4.  **Who?**
     
      A married adult woman, responsible for household food planning. Practical and motivated to improve her food management habits. Cost-conscious and open to using a solution that helps her plan meals and shopping quantities.
+
+*Insigths*
+
+- Food waste comes from inexperience and poor portion estimation.
+When she started living independently, she cooked excessive amounts and bought more than needed because she did not know how to calculate portions properly.
+
+- Promotions strongly influence overbuying behavior.
+Large discounted packages motivate her to buy more food than she can realistically consume, leading to waste despite good intentions.
 
 ### Juan's Interview #2
 
