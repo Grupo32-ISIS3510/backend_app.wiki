@@ -201,6 +201,71 @@ A professional, specialized woman—well educated and cultured; she enjoys readi
 
 ### Jeronimo's Interview
 
+Full Interview: https://youtu.be/dnRiD6Jh05Q
+
+### Summary
+
+Link: https://youtu.be/6GfAd2clR8o 
+
+The interview aims to understand how students obtain, sell, or exchange academic materials. The interviewee, a student, describes their experience mainly purchasing electronic components for academic projects, as well as one online purchase of a thermometer. They generally prefer buying from a local store recommended by a classmate due to convenience and trust. Instead of selling materials, they usually lend or give them to classmates.
+
+Key Points
+Materials Purchased
+
+Primarily electronic components for academic projects.
+
+Occasionally other materials or books.
+
+Purchase Channels
+
+Local physical store: A nearby electronics shop recommended by a classmate, chosen for convenience and reliability.
+
+Online platforms: Used when items are not available locally.
+
+Spending
+
+Typically small amounts, around $10–$20.
+
+Up to $30 when purchasing multiple components.
+
+Purchase Frequency
+
+Varies by semester.
+
+Higher frequency during semesters with practical or laboratory-based courses.
+
+Selling and Reuse
+
+The student does not usually sell materials.
+
+Prefers lending or giving items to classmates when needed.
+
+Experiences and Challenges
+
+One online purchase arrived in good condition but with a delivery delay, which caused a project delay.
+
+Most purchasing mistakes were due to incorrect specifications selected by the student and were resolved by consulting classmates.
+
+The local store may have longer wait times during busy hours, but the level of trust in the seller is high.
+
+Time Investment
+
+From home: approximately 20–30 minutes.
+
+From the university campus: between 1 and 1.5 hours, depending on transportation and time of day.
+
+Attitude Toward a Student Marketplace App
+
+The student would use an app to buy, sell, or exchange academic materials, especially books.
+
+Trust and Pricing Factors
+
+The most important features for adoption are trust mechanisms (e.g., payment held until item receipt is confirmed).
+
+Affordable pricing is essential.
+
+Trust and cost efficiency are the key decision factors.
+
 *Methodology: What? How? Why? Who?*
 * **What:** Lorem ipsum...
 * **How:** Lorem ipsum...
