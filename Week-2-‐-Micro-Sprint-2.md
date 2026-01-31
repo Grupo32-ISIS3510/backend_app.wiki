@@ -399,8 +399,13 @@ https://miro.com/welcomeonboard/bjM2L3FPVkQzV0tOTjV5TzJ5Z3Z2ek8wQVJVaXZGYUZrbjd5
 -Que exista una lista por materia donde cada estudiante ponga lo que necesita y lo que tiene para dar, y la plataforma los conecte automáticamente con personas que tengan justo eso.
 
 #### Jesed
--
--
+- una app para crear eventos deportivos en la caneca, para que personas que quisieran jugar basket, fut, tennis, etc, puedan crear eventos o inscribirse a estos que se acomoden en su horario.
+- una app para realizar servicios a domicilio dentro de la universidad. 
+- una app para compartir libros leídos y cambiarlos entre usuarios.
+
+---
+Video of Prototyping
+[App Uniandes Marketplace](https://uniandes-my.sharepoint.com/:v:/g/personal/j_dominguezp_uniandes_edu_co/IQA3B1bwVMHKRYaPW4dfXHC7AQ9Ex7ax-LjAmit98B-f9rM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mUhl33)
 
 ---
 
