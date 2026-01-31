@@ -84,6 +84,8 @@ An environmentally conscious individual who wants to dispose of waste responsibl
 
 ### Jesed's Interview
 
+The following link contains the summary audio and the interview voice recording: [One Drive - Jesed's Audios](https://uniandes-my.sharepoint.com/:f:/g/personal/j_dominguezp_uniandes_edu_co/IgBELrPZmhN3Tb1Mgxb3CxloAXvF3ihmFHUZwX2k5mOE9ZI?e=fZD5OK)
+
 Summary
 The interviewee describes her current process for disposing of special waste (electronics, cables, batteries) which cannot be collected by standard garbage trucks. She currently takes these items to the Town Hall, where specific containers are available.
 
@@ -102,6 +104,14 @@ The interviewee describes her current process for disposing of special waste (el
 4.  **Who?**
     An educated, eco-conscious Colombian familiar with technical regulations. Someone willing to do the right thing but hindered by poor infrastructure.
 
+*Insights*
+* High "Search Cost" Paralyzes Action The main barrier is not a lack of locations, but the high effort required to find them, forcing the user to "research or ask" instead of acting intuitively.
+
+* Recycling Depends on "Errand Stacking" Disposal is never a standalone trip; the user only recycles when she can combine the task with other errands, like visiting the Town Hall.
+
+* Friction Creates "Eco-Hoarding" The inconvenience of the process causes the user to stockpile waste at home for a "very, very long time" rather than disposing of it immediately.
+
+* Demand for Mandatory Infrastructure The user believes waste management plans (PGIRS) should be a visible, legally enforced public obligation, not just a voluntary option.
 ---
 
 ## 2. Problem: Food Waste in Bogotá
