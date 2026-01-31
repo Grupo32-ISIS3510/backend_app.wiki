@@ -207,6 +207,10 @@ Link to the interview: https://drive.google.com/file/d/1fj89S-pKzeQhNlvXUM-Z6OkZ
 
 ### Miguel's Interview
 *Methodology: What? How? Why? Who?*
+
+Summary:
+The interviewee explains that she has a consistent habit of not throwing away clothes that are still usable. Whenever she buys something new, she typically gives away an item she no longer uses, mainly through people she already knows. If an item is too worn out, she tries to repurpose it at home (for example, using it for cleaning). She thinks an app that connects donors with charities could help, but she believes the biggest challenge would be the logistics of getting the clothes to the right place. Overall, she highlights the need for a clearer, more organized way to match people who want to donate with those who need the clothes, beyond informal personal networks
+
 1.  **What? (The Situation)**
     
      The interviewee usually sets aside clothes she no longer wears (because they no longer fit or have worn out) and, instead of throwing them away, she gives them away so someone else can use them; she also sometimes reuses certain items at home (e.g., using old towels for cleaning) when they are no longer in good condition.
