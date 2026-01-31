@@ -335,6 +335,28 @@ The interview aims to understand how students obtain, sell, or exchange academic
 - Project teammates affected by the delay
 
 
+---
+
+### Key Insights
+
+Insight 1 — Technical Learning Curve Creates Uncertainty  
+- Observation: Students face a technical learning curve when purchasing electronic components, generating uncertainty and a need for guidance. Doubts about measurements/specifications suggest many lack sufficient technical training to select correct components confidently.  
+- Implication: Provide expert guidance, clear specifications, or peer advice to reduce purchasing errors and frustration.
+
+Insight 2 — Lack of Planning Leads to Project Delays  
+- Observation: Insufficient advance planning (e.g., delayed deliveries) can cause project delays and force improvisation.  
+- Implication: Tools that support early planning, availability checks, or delivery-time estimates could help students meet deadlines and reduce stress.
+
+Insight 3 — Fragmented Acquisition Channels Indicate an Opportunity  
+- Observation: Students use multiple sources (physical stores, online platforms, classmates), creating extra effort and uncertainty.  
+- Implication: Build an integrated platform to centralize supply and simplify searching, purchasing, and exchanging academic materials.
+
+Insight 4 — Trust Outweighs Price in Purchasing Decisions  
+- Observation: Trust in the seller often matters more than price; students prefer trusted local stores over cheaper unknown sellers.  
+- Implication: Emphasize trust mechanisms (verified sellers, reviews, secure payment flows) over aggressive price competition to drive adoption.
+
+---
+
 ## **Brainstorming session**
 Our brainstorming session consisted of a 15-minute exercise in which all ideas were considered valid. These ideas were written on a Miro board using individual post-it notes. After the ideation phase, we selected one valuable idea to develop the prototype.
 
