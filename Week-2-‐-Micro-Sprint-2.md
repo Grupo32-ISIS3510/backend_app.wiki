@@ -184,6 +184,13 @@ Large discounted packages motivate her to buy more food than she can realistical
     
      An adult male who participates in household cooking and shopping. Values food and feels discomfort when wasting it. Needs visual and organizational solutions to track food freshness.
 
+*Insights*
+
+- Lack of visibility inside the refrigerator causes waste.
+Vegetables spoil because they are forgotten or hidden behind other items, not because the user does not value them.
+
+- Organization is perceived as the main solution.
+He believes that separating food into transparent containers and organizing the fridge would significantly reduce waste, showing that simple structural changes can improve behavior.
 
 Link to the interviews:
 https://drive.google.com/drive/folders/1HAv0QX816ZjW8wK9G-Up36kwtfCGjTfu
