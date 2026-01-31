@@ -334,27 +334,36 @@ https://miro.com/welcomeonboard/bjM2L3FPVkQzV0tOTjV5TzJ5Z3Z2ek8wQVJVaXZGYUZrbjd5
 ### Ideas
 #### Gabriela
 -Una app donde se puedan alquilar las herramientas de las clases como reglas, batas, gafas, etc
+
 -Que puedas donar tus materiales a la clase o laboratorio para el que te lo pidieron y te den un bono uniandes
+
 -hacer un evento donde personas de semestres mas avanzados puedan vender materiales o herramientas que solo se usan los primeros semestres a primiparos
 
 #### Juan
 -Una tienda  uniandes que trate de "intercambios", doy una cosa que ya no usé en una clase y puedo hacer trueque por otra
+
 -Que la universidad ofrezca un servicio de prestamo de los elementos en su tienda uniandes
+
 -Hacer una feria al inicio de semestre donde se invita a las papelerias que existen cerca de la u para que los estudiantes vendan sus materiales
 
 #### Jerónimo
 -Una IA que le planee los presupuestos a los universitarios.
+
 -Una IA que sirva como tutor para cada clase, enfocada en cada clase, que le diga uno que estudiar y a que horas, para cumplir el objetivo de una nota final
+
 -Una IA que a partir de chats recomiende actividades o regalos con amigos o pareja.
 
 #### Felipe
 -Crear una app donde el publico objetivo sean estudianrtes universitarios, que puedan intercambiar o vneder material que ya no usan entre estudiantes
--Crear una app donde el publico objetivo sean estudianrtes universitarios, que puedan intercambiar o vneder material que ya no usan entre estudiantes
+
+-que la universidad creara una aespecie de feria estudianteil, donde los estudiantes pudieran vender o intercambiar sus bienes
 
 
 #### Miguel
 -Que se cree un banco de resúmenes y guías de estudio hecho por estudiantes, donde quien aporta contenido útil reciba beneficios o puntos dentro de la comunidad..
+
 -Que haya casilleros o puntos de entrega dentro de la universidad para dejar y recoger materiales con un código, sin tener que coordinar horarios ni encontrarse.
+
 -Que exista una lista por materia donde cada estudiante ponga lo que necesita y lo que tiene para dar, y la plataforma los conecte automáticamente con personas que tengan justo eso.
 
 #### Jesed
