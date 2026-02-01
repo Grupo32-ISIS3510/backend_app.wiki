@@ -3,20 +3,28 @@
 ## 1. Brainstorming Process
 
 ### 1.1 Brainstorming Method
-Describe the brainstorming technique used (e.g., divergence and convergence, brainstorming, app inception game) and how it was applied.
 
-### 1.2 Generated Ideas
-List all the ideas generated during the brainstorming process.
+We applied a divergence and convergence brainstorming process using the **Four Categories** technique: *The Rational Choice*, *The Most Likely to Delight*, *The Darling*, and *The Long Shot*.
 
-- Idea 1  
-- Idea 2  
-- Idea 3  
-- Idea 4  
+First, we carried out a divergence phase where each team member proposed as many ideas as possible related to the identified problem, without evaluating feasibility or quality at this stage. The objective of this phase was to generate a wide variety of solutions and encourage creativity and open discussion within the team.
 
-### 1.3 Evidence
-Include clear evidence of the brainstorming process (screenshots, photos, boards).
-![EVIDENCIAS]
-![EVIDENCIAS]
+#### **Divergence**
+![MS3 - Divergence (1)](https://github.com/user-attachments/assets/efadb92b-f0ce-4612-a06d-1e46e175e8f4)
+
+After generating multiple ideas, we moved to the convergence phase using the Four Categories framework:
+
+- **The Rational Choice:** Ideas that were considered the most feasible and achievable given the current constraints, resources, and technical knowledge of the team.
+- **The Most Likely to Delight:** Ideas that we believed would be the most engaging and appealing for potential users.
+- **The Darling:** Ideas that the team personally liked the most or felt more motivated to develop.
+- **The Long Shot:** High-risk ideas with potentially high impact if successfully implemented.
+
+Each idea was discussed and classified into one of these four categories. Then, we evaluated them based on impact, feasibility, and relevance to the users’ needs. This structured convergence process allowed us to objectively select the most promising problem and solution to work on for the rest of the sprint.
+
+#### **Convergence**
+![MS3 - Convergence](https://github.com/user-attachments/assets/4adb0252-852f-442e-8681-001b2f4e88cf)
+
+
+[Brainstorming Tables - Miro App](https://miro.com/welcomeonboard/Rk9yWDJaNlpNRkxQcktoNEF4Y1dXT3lSYWxoWG13YTg4UWtua3MzWmNhSnB3bUNXOFFJdW96S1ZJd3BLZG9GdjcwT2p0czR2dUF5aUJONVA5MFlmOENUbGtSdTlocTl2NVFtUGVKb2xBQ2d2ZlV4Y0UwMURaVzBhSHZKU09uZ2hhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=206662015700)
 
 ---
 ## 2. Problem Description and Decision Process
