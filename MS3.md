@@ -36,9 +36,28 @@ In the context of households, food waste is often caused by poor planning, overb
 Desperdicio de alimentos en Colombia: nuevo plan para reducirlo. (2025, September 10). Minambiente.gov.co. https://www.minambiente.gov.co/minambiente-lanza-estrategia-para-frenar-desperdicio-de-10-millones-de-toneladas-de-alimentos/
 
 ### 2.2 Decision Process
-Explain the decision process used to select this problem, including:
-- Divergence and convergence strategies
-- Criteria used for selection (impact, feasibility, relevance)
+
+To select the problem, we followed a structured decision-making process that combined divergence and convergence strategies.
+
+Divergence
+
+During the divergence phase, we explored multiple problem areas related to daily life and sustainability that were proposed on the Padlet. These initial ideas were contrasted with insights gathered from user interviews. The interviews revealed several recurring pain points related to food management in households, such as unpredictable routines, overbuying influenced by promotions, poor portion estimation, and lack of visibility of stored food. This phase allowed us to understand the problem space broadly and identify patterns across different user profiles.
+
+Convergence
+
+In the convergence phase, we compared the identified problems and narrowed them down by analyzing which ones appeared most frequently and generated the strongest pain points in the interviews. Food waste at the household level stood out as the problem with the highest concentration of recurring issues, emotional impact, and user frustration. Additionally, it was the problem for which we were able to generate the largest number of viable solution ideas, ranging from planning and portion estimation tools to food organization, preservation, and reuse guidance.
+
+Selection Criteria
+
+The final selection of the problem was based on the following criteria:
+
+Impact: Food waste has significant environmental and economic consequences. Interviewees consistently expressed emotional frustration linked to wasted money and effort, indicating a strong personal and societal impact.
+
+Feasibility: The interviews showed that users are already motivated and actively trying to reduce waste. This high level of engagement suggests that feasible solutions, such as planning aids, organizational tools, and guidance for food preservation, can realistically fit into users routines.
+
+Relevance: Food waste directly affects everyday household activities such as grocery shopping, cooking, and food storage. The problem is highly relevant to a wide range of users, including families, couples, and individuals responsible for food management.
+
+As a result of this process, food waste in households was selected as the focus problem, as it combines high impact, clear user needs, and strong potential for effective and implementable solutions.
 
 ---
 ## 3. Empathy Maps (XY)
