@@ -33,6 +33,8 @@ The selected problem is food waste in Bogotá, specifically at the household lev
 
 In the context of households, food waste is often caused by poor planning, overbuying, and inadequate food management. Addressing and minimizing this problem would not only contribute to environmental sustainability by reducing emissions and resource waste, but would also have a positive economic impact on users, helping households save money by making more efficient use of the food they purchase.
 
+Desperdicio de alimentos en Colombia: nuevo plan para reducirlo. (2025, September 10). Minambiente.gov.co. https://www.minambiente.gov.co/minambiente-lanza-estrategia-para-frenar-desperdicio-de-10-millones-de-toneladas-de-alimentos/
+
 ### 2.2 Decision Process
 Explain the decision process used to select this problem, including:
 - Divergence and convergence strategies
