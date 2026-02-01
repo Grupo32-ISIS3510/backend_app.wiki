@@ -1,0 +1,1 @@
+# Defining a solution: Food waste in Bogota households
