@@ -79,6 +79,7 @@ Explain the decision process used to select this problem, including:
 ### Persona 1
 - Name:
 - Photo:
+![Persona 1 Photo]
 - Demographics:
      - Age:
      - Education:
@@ -88,4 +89,3 @@ Explain the decision process used to select this problem, including:
 - Motivations:
 - Technical Ability:
 - Devices:
-![Persona 1]
