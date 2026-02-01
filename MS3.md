@@ -39,15 +39,15 @@ Desperdicio de alimentos en Colombia: nuevo plan para reducirlo. (2025, Septembe
 
 To select the problem, we followed a structured decision-making process that combined divergence and convergence strategies.
 
-Divergence
+**Divergence**
 
 During the divergence phase, we explored multiple problem areas related to daily life and sustainability that were proposed on the Padlet. These initial ideas were contrasted with insights gathered from user interviews. The interviews revealed several recurring pain points related to food management in households, such as unpredictable routines, overbuying influenced by promotions, poor portion estimation, and lack of visibility of stored food. This phase allowed us to understand the problem space broadly and identify patterns across different user profiles.
 
-Convergence
+**Convergence**
 
 In the convergence phase, we compared the identified problems and narrowed them down by analyzing which ones appeared most frequently and generated the strongest pain points in the interviews. Food waste at the household level stood out as the problem with the highest concentration of recurring issues, emotional impact, and user frustration. Additionally, it was the problem for which we were able to generate the largest number of viable solution ideas, ranging from planning and portion estimation tools to food organization, preservation, and reuse guidance.
 
-Selection Criteria
+**Selection Criteria**
 
 The final selection of the problem was based on the following criteria:
 
