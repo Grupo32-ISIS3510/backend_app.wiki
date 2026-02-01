@@ -17,8 +17,8 @@ List all the ideas generated during the brainstorming process.
 Include clear evidence of the brainstorming process (screenshots, photos, boards).
 
 
-![Brainstorming Evidence](images/brainstorming1.png)
-![Brainstorming Evidence](images/brainstorming2.png)
+![EVIDENCIAS]
+![EVIDENCIAS]
 
 ## 2. Problem Description and Decision Process
 ### 2.1 Selected Problem
@@ -38,8 +38,7 @@ Explain the decision process used to select this problem, including:
 - Sees:
 - Feels:
 - Does:
-
-![Empathy Map 1](images/empathy1.png)
+![Empathy Map 1]
 
 ### Empathy Map 2 – User Type
 - Who is the user?
@@ -47,5 +46,46 @@ Explain the decision process used to select this problem, including:
 - Sees:
 - Feels:
 - Does:
+![Empathy Map 2]
 
-![Empathy Map 2](images/empathy2.png)
+### Empathy Map 3 – User Type
+- Who is the user?
+- Thinks:
+- Sees:
+- Feels:
+- Does:
+![Empathy Map 3]
+
+### Empathy Map 4 – User Type
+- Who is the user?
+- Thinks:
+- Sees:
+- Feels:
+- Does:
+![Empathy Map 4]
+
+### Empathy Map 5 – User Type
+- Who is the user?
+- Thinks:
+- Sees:
+- Feels:
+- Does:
+![Empathy Map 5]
+
+## 4. Personas (YX)
+
+> **Note:** Personas were created following the guidelines explained in Chapter 3.
+
+### Persona 1
+- Name:
+- Photo:
+- Demographics:
+     - Age:
+     - Education:
+     - Profession:
+- Goals:
+- Pain Points:
+- Motivations:
+- Technical Ability:
+- Devices:
+![Persona 1]
