@@ -15,11 +15,10 @@ List all the ideas generated during the brainstorming process.
 
 ### 1.3 Evidence
 Include clear evidence of the brainstorming process (screenshots, photos, boards).
-
-
 ![EVIDENCIAS]
 ![EVIDENCIAS]
 
+---
 ## 2. Problem Description and Decision Process
 ### 2.1 Selected Problem
 Clearly describe the selected problem and its context.
@@ -29,6 +28,7 @@ Explain the decision process used to select this problem, including:
 - Divergence and convergence strategies
 - Criteria used for selection (impact, feasibility, relevance)
 
+---
 ## 3. Empathy Maps (XY)
 > **Note:** Each empathy map corresponds to a different prospective user and follows the course template.
 
@@ -72,6 +72,7 @@ Explain the decision process used to select this problem, including:
 - Does:
 ![Empathy Map 5]
 
+---
 ## 4. Personas (YX)
 
 > **Note:** Personas were created following the guidelines explained in Chapter 3.
@@ -89,3 +90,49 @@ Explain the decision process used to select this problem, including:
 - Motivations:
 - Technical Ability:
 - Devices:
+
+### Persona 2
+- Name:
+- Photo:
+![Persona 2 Photo]
+- Demographics:
+     - Age:
+     - Education:
+     - Profession:
+- Goals:
+- Pain Points:
+- Motivations:
+- Technical Ability:
+- Devices:
+
+### Persona 3
+- Name:
+- Photo:
+![Persona 3 Photo]
+- Demographics:
+     - Age:
+     - Education:
+     - Profession:
+- Goals:
+- Pain Points:
+- Motivations:
+- Technical Ability:
+- Devices:
+
+---
+## 5. Solution Description
+### 5.1 General Solution Overview
+Describe in a general way how the proposed solution addresses the selected problem.
+
+### 5.2 Main Features
+List and briefly describe the main features of the solution.
+- Feature 1
+- Feature 2
+- Feature 3
+
+### 5.3 Value for Personas
+Explain how the solution benefits each persona.
+- Persona 1:
+- Persona 2:
+- Persona 3:
+
