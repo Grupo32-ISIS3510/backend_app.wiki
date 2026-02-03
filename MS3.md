@@ -65,11 +65,9 @@ As a result of this process, food waste in households was selected as the focus 
 
 ### Empathy Map 1 – User Type / Angie by Juan
 
-- Who is the user?
-- Thinks:
-- Sees:
-- Feels:
-- Does:
+- Who is the user? 
+This empathy map represents Angie's experience managing food in a household of five people. It shows how her thoughts, actions, perceptions, and emotions are deeply connected to the challenge of reducing food waste. She thinks about the economic impact of buying food in advance and feels overwhelmed by the mental effort required to plan and control consumption. She sees food slowly becoming overripe and is exposed to grocery promotions that encourage bulk buying. In response, she actively plans her shopping, tries to reuse food, and talks with her children about avoiding waste. Emotionally, she feels frustrated when food is wasted but remains motivated to find better ways to preserve and reuse food. This empathy map highlights that food waste is not caused by carelessness, but by complex routines, changing family habits, and the lack of simple tools to support better food management.
+
 ![Empathy Map (1)](https://github.com/user-attachments/assets/1ad9d158-698b-4e56-9bad-be293c81f36b)
 
 ### Empathy Map 2 – User Type
