@@ -63,13 +63,14 @@ As a result of this process, food waste in households was selected as the focus 
 ## 3. Empathy Maps (XY)
 > **Note:** Each empathy map corresponds to a different prospective user and follows the course template.
 
-### Empathy Map 1 – User Type
+### Empathy Map 1 – User Type / Angie by Juan
+
 - Who is the user?
 - Thinks:
 - Sees:
 - Feels:
 - Does:
-![Empathy Map 1]
+![Empathy Map (1)](https://github.com/user-attachments/assets/1ad9d158-698b-4e56-9bad-be293c81f36b)
 
 ### Empathy Map 2 – User Type
 - Who is the user?
