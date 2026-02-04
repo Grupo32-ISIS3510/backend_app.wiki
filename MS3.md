@@ -85,7 +85,10 @@ This empathy map represents Carlos's experience managing food as a young profess
 
 - Who is the user? 
 This empathy map represents Dani's experience navigating food as a university student with a severely limited budget, sharing a residence with roommates. It demonstrates how every food decision is a high-stakes calculation between cost, quantity, and perishability. He thinks in terms of survival, where wasted food is directly equivalent to wasted money—money needed for academic or basic needs. He sees tempting bulk promotions and deals at discount stores, yet also faces the chaos and lack of accountability of a shared refrigerator. In response, he meticulously tracks his spending, often prioritizes price over practicality, and engages in complex social negotiations with his roommates over shared groceries. Emotionally, he feels acute stress and irritation when food (especially his own) is wasted, but also a strong sense of resourcefulness when he successfully stretches his resources. This empathy map highlights that food waste is not caused by carelessness, but by economic precarity, the logistical challenges of communal living, and a market that incentivizes buying more than a single person can realistically consume.
-![Empathy Map 3]
+
+<img width="1000" height="1000" alt="Empathy map Template_2026-02-04_02-45-09" src="https://github.com/user-attachments/assets/171226c9-0634-4248-87e2-522aafc3b4a2" />
+
+
 
 ### Empathy Map 4 – User Type /Claire by Felipe
 - Who is the user?
