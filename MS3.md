@@ -100,7 +100,8 @@ This empathy map represents Claire’s experience managing food in a busy househ
 - Who is the user?
 This empathy map represents Osvaldo’s experience managing food in his household, where he lives with his wife and son and does weekly grocery shopping. It shows how his thoughts, actions, perceptions, and emotions are closely linked to the problem of food waste, especially vegetables. Osvaldo is aware that wasting food is unhealthy and economically inefficient, and he often thinks that better organization could prevent this issue. He sees a crowded refrigerator where food is stored without clear order, causing vegetables to be forgotten and spoiled over time. In response, he continues to buy groceries without checking existing items, stores food without a system, and eventually throws away vegetables when they go bad, although he reflects on possible improvements such as using transparent containers. Emotionally, he feels frustrated and guilty when food is wasted, but remains motivated to change his habits and find simple solutions to reduce waste. This empathy map highlights that Osvaldo’s food waste problem is not due to a lack of awareness, but to disorganized routines and the absence of easy tools to help him keep track of what is inside his refrigerator.
 
-[Empathy Map.pdf](https://github.com/user-attachments/files/25073529/Empathy.Map.pdf)
+![Empathy Map_page-0001](https://github.com/user-attachments/assets/3ced15f0-20ae-4e28-9c8c-979248a8d734)
+
 
 ---
 ## 4. Personas (YX)
