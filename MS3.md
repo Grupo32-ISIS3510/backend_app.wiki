@@ -96,13 +96,11 @@ This empathy map represents Claire’s experience managing food in a busy househ
 
 ![Empathy Map - Empathy Map Felo](https://github.com/user-attachments/assets/e4dd5e57-03e7-4765-9445-2015492c6309)
 
-### Empathy Map 5 – User Type
+### Empathy Map 5 – User Type /Osvaldo by Gabriela
 - Who is the user?
-- Thinks:
-- Sees:
-- Feels:
-- Does:
-![Empathy Map 5]
+This empathy map represents Osvaldo’s experience managing food in his household, where he lives with his wife and son and does weekly grocery shopping. It shows how his thoughts, actions, perceptions, and emotions are closely linked to the problem of food waste, especially vegetables. Osvaldo is aware that wasting food is unhealthy and economically inefficient, and he often thinks that better organization could prevent this issue. He sees a crowded refrigerator where food is stored without clear order, causing vegetables to be forgotten and spoiled over time. In response, he continues to buy groceries without checking existing items, stores food without a system, and eventually throws away vegetables when they go bad, although he reflects on possible improvements such as using transparent containers. Emotionally, he feels frustrated and guilty when food is wasted, but remains motivated to change his habits and find simple solutions to reduce waste. This empathy map highlights that Osvaldo’s food waste problem is not due to a lack of awareness, but to disorganized routines and the absence of easy tools to help him keep track of what is inside his refrigerator.
+
+[Empathy Map.pdf](https://github.com/user-attachments/files/25073529/Empathy.Map.pdf)
 
 ---
 ## 4. Personas (YX)
