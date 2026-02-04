@@ -24,7 +24,9 @@ After generating multiple ideas, we moved to the convergence phase using the Fou
 Each idea was discussed and classified into one of these four categories. Then, we evaluated them based on impact, feasibility, and relevance to the users’ needs. This structured convergence process allowed us to objectively select the most promising problem and solution to work on for the rest of the sprint.
 
 #### **Convergence**
-![MS3 (1)](https://github.com/user-attachments/assets/4afe341c-35c4-4cd9-a5b4-35b4701ce73f)
+![MS3 - Convergence](https://github.com/user-attachments/assets/b729b1d0-282c-499e-85b5-e9966f2adb02)
+
+
 
 
 [Brainstorming Tables - Miro App](https://miro.com/welcomeonboard/Rk9yWDJaNlpNRkxQcktoNEF4Y1dXT3lSYWxoWG13YTg4UWtua3MzWmNhSnB3bUNXOFFJdW96S1ZJd3BLZG9GdjcwT2p0czR2dUF5aUJONVA5MFlmOENUbGtSdTlocTl2NVFtUGVKb2xBQ2d2ZlV4Y0UwMURaVzBhSHZKU09uZ2hhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=206662015700)
