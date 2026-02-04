@@ -85,13 +85,11 @@ This empathy map represents Carlos's experience managing food as a young profess
 This empathy map represents Dani's experience navigating food as a university student with a severely limited budget, sharing a residence with roommates. It demonstrates how every food decision is a high-stakes calculation between cost, quantity, and perishability. He thinks in terms of survival, where wasted food is directly equivalent to wasted money—money needed for academic or basic needs. He sees tempting bulk promotions and deals at discount stores, yet also faces the chaos and lack of accountability of a shared refrigerator. In response, he meticulously tracks his spending, often prioritizes price over practicality, and engages in complex social negotiations with his roommates over shared groceries. Emotionally, he feels acute stress and irritation when food (especially his own) is wasted, but also a strong sense of resourcefulness when he successfully stretches his resources. This empathy map highlights that food waste is not caused by carelessness, but by economic precarity, the logistical challenges of communal living, and a market that incentivizes buying more than a single person can realistically consume.
 ![Empathy Map 3]
 
-### Empathy Map 4 – User Type
+### Empathy Map 4 – User Type /Claire by Felipe
 - Who is the user?
-- Thinks:
-- Sees:
-- Feels:
-- Does:
-![Empathy Map 4]
+This empathy map represents Claire’s experience managing food in a busy household. It shows how her thoughts, actions, perceptions, and emotions are closely tied to the challenge of reducing food waste at home. Claire values control, organization, and efficiency, and she is highly aware of the money and effort lost when food is thrown away. She notices food being forgotten in the fridge, hidden behind newer groceries, and becoming spoiled before anyone remembers to use it. In response, she frequently reorganizes the refrigerator, plans to improve her system, and tries to stay on top of grocery shopping, even though time pressure and family dynamics often undermine her efforts. Emotionally, she feels frustrated and guilty when food goes to waste, and anxious about not having full control over household routines. This empathy map highlights that food waste in Claire’s home is not due to a lack of care, but rather to mental overload, imperfect systems, and the absence of clear, reliable tools to help her manage food proactively.
+
+![Empathy Map - Empathy Map Felo](https://github.com/user-attachments/assets/e4dd5e57-03e7-4765-9445-2015492c6309)
 
 ### Empathy Map 5 – User Type
 - Who is the user?
