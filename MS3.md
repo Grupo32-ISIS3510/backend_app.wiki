@@ -9,7 +9,7 @@ We applied a divergence and convergence brainstorming process using the **Four C
 First, we carried out a divergence phase where each team member proposed as many ideas as possible related to the identified problem, without evaluating feasibility or quality at this stage. The objective of this phase was to generate a wide variety of solutions and encourage creativity and open discussion within the team.
 
 #### **Divergence**
-![MS3](https://github.com/user-attachments/assets/d93ffd5d-0088-470a-b5e5-dbdd3977ee01)
+![MS3](<img width="925" height="535" alt="imagen" src="https://github.com/user-attachments/assets/25b4761b-aee0-44c9-b00f-bb28d3f99385" />)
 
 
 After generating multiple ideas, we moved to the convergence phase using the Four Categories framework:
