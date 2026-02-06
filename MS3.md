@@ -102,25 +102,20 @@ This empathy map represents Osvaldo’s experience managing food in his househol
 
 ![Empathy Map_page-0001](https://github.com/user-attachments/assets/3ced15f0-20ae-4e28-9c8c-979248a8d734)
 
+### Empathy Map 6 - User Type | Carol by Jesed
+
+- Who is this user?
+This empathy map illustrates the internal conflict of Carol, a 23-year-old Colombian biologist who possesses a deep scientific understanding of the environmental impact of food production but feels powerless to prevent waste in her own daily life. Surrounded by a culture where she observes uneaten food left in restaurants and perfectly edible items in the trash, she feels a mix of anger at societal apathy and intense personal guilt when she is forced to throw away moldy produce from her own fridge. Although she strives to be sustainable, her efforts are undermined by a lack of culinary skills to repurpose leftovers and the absence of composting infrastructure in her apartment, leaving her trapped between her high ethical standards and the practical reality of her limited household management tools.
+
+![Empathy Map](https://github.com/user-attachments/assets/8ecdefd5-895a-4907-bf60-4862c6803598)
 
 ---
-## 4. Personas (YX)
+## 4. Personas
 
 > **Note:** Personas were created following the guidelines explained in Chapter 3.
 
-### Persona 1
-- Name:
-- Photo:
-![Persona 1 Photo]
-- Demographics:
-     - Age:
-     - Education:
-     - Profession:
-- Goals:
-- Pain Points:
-- Motivations:
-- Technical Ability:
-- Devices:
+### Persona 1 - Carol | by Felipe & Jesed
+<img width="1522" height="1636" alt="PersonaAmbientalConscious" src="https://github.com/user-attachments/assets/6faa7df4-681e-42e6-a305-c9ae43f04faf" />
 
 ### Persona 2
 - Name:
