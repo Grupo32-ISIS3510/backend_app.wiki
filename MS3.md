@@ -137,18 +137,6 @@ This empathy map illustrates the internal conflict of Carol, a 23 years old Colo
 
 ---
 ## 5. Solution Description
-### 5.1 General Solution Overview
-Describe in a general way how the proposed solution addresses the selected problem.
 
-### 5.2 Main Features
-List and briefly describe the main features of the solution.
-- Feature 1
-- Feature 2
-- Feature 3
-
-### 5.3 Value for Personas
-Explain how the solution benefits each persona.
-- Persona 1:
-- Persona 2:
-- Persona 3:
+The proposed solution is a mobile application that combats household food waste by integrating a digital inventory system with proactive consumption tools. By allowing users to track their groceries and receive automated expiration alerts, the app ensures that food is consumed before it spoils, directly addressing the common problem of forgotten items. To drive long-term behavioral change, the platform translates wasted food into financial loss reports, using economic motivation and personalized storage tips to encourage more responsible habits. Finally, the app optimizes resource use by analyzing waste patterns and suggesting creative recipes based on ingredients nearing their end-of-life, turning potential waste into sustainable, cost-effective meals.
 
