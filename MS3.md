@@ -107,7 +107,7 @@ This empathy map represents Osvaldo’s experience managing food in his househol
 - Who is this user?
 This empathy map illustrates the internal conflict of Carol, a 23-year-old Colombian biologist who possesses a deep scientific understanding of the environmental impact of food production but feels powerless to prevent waste in her own daily life. Surrounded by a culture where she observes uneaten food left in restaurants and perfectly edible items in the trash, she feels a mix of anger at societal apathy and intense personal guilt when she is forced to throw away moldy produce from her own fridge. Although she strives to be sustainable, her efforts are undermined by a lack of culinary skills to repurpose leftovers and the absence of composting infrastructure in her apartment, leaving her trapped between her high ethical standards and the practical reality of her limited household management tools.
 
-![Empathy Map](https://github.com/user-attachments/assets/8ecdefd5-895a-4907-bf60-4862c6803598)
+![Empathy Map](https://github.com/user-attachments/assets/e364eb1b-ae20-46ba-b75f-c6b74fe8b730)
 
 ---
 ## 4. Personas
