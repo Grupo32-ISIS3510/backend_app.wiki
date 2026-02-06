@@ -75,13 +75,13 @@ This empathy map represents Angie's experience managing food in a household of f
 
 ![Empathy Map (1)](https://github.com/user-attachments/assets/1ad9d158-698b-4e56-9bad-be293c81f36b)
 
-### Empathy Map 2 – User Type / Carlos by Jeronimo
+### Empathy Map 2 – Prospective User / Carlos by Jeronimo
 - Who is the user?
 This empathy map represents Carlos's experience managing food as a young professional living alone in Bogotá. It reveals how his constant time scarcity, fatigue, and the impracticality of cooking for one create a cycle of waste. He thinks about the inefficiency of buying groceries that spoil and feels a quiet guilt over both the financial loss and the environmental impact. He sees oversized packages at the supermarket and is constantly exposed to the seductive convenience of food delivery apps. In response, he oscillates between optimistic bulk purchases and last-minute takeout orders, rarely following through on his weekend meal-prep intentions. Emotionally, he feels a sense of resigned frustration when he discards food, coupled with a feeling of being too overwhelmed by work to fix the problem. This empathy map highlights that food waste is not caused by indifference, but by a structural mismatch between market offerings, modern work-life demands, and the needs of single-person households.
 
 <img width="1000" height="1000" alt="Empathy map Template_2026-02-03_22-47-24" src="https://github.com/user-attachments/assets/6d6f46e7-de27-4123-baa8-6b5318e0d6b0" />
 
-### Empathy Map 3 – User Type / Dani by Miguel
+### Empathy Map 3 – Prospective User / Dani by Miguel
 
 - Who is the user? 
 This empathy map represents Dani's experience navigating food as a university student with a severely limited budget, sharing a residence with roommates. It demonstrates how every food decision is a high-stakes calculation between cost, quantity, and perishability. He thinks in terms of survival, where wasted food is directly equivalent to wasted money—money needed for academic or basic needs. He sees tempting bulk promotions and deals at discount stores, yet also faces the chaos and lack of accountability of a shared refrigerator. In response, he meticulously tracks his spending, often prioritizes price over practicality, and engages in complex social negotiations with his roommates over shared groceries. Emotionally, he feels acute stress and irritation when food (especially his own) is wasted, but also a strong sense of resourcefulness when he successfully stretches his resources. This empathy map highlights that food waste is not caused by carelessness, but by economic precarity, the logistical challenges of communal living, and a market that incentivizes buying more than a single person can realistically consume.
