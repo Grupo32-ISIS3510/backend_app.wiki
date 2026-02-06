@@ -117,7 +117,7 @@ This empathy map illustrates the internal conflict of Carol, a 23 years old Colo
 ### Persona 1 - Carol | by Felipe & Jesed
 <img width="1522" height="1636" alt="PersonaAmbientalConscious" src="https://github.com/user-attachments/assets/6faa7df4-681e-42e6-a305-c9ae43f04faf" />
 
-### Persona 2
+### Persona 2 - Alex | by Jerónimo & Miguel
 <img width="873" height="942" alt="image" src="https://github.com/user-attachments/assets/53db39be-f9a5-4914-b03d-818e14f47c9f" />
 
 
