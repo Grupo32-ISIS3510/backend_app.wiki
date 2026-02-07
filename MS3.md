@@ -11,8 +11,6 @@ First, we carried out a divergence phase where each team member proposed as many
 #### **Divergence**
 <img width="925" height="535" alt="imagen" src="https://github.com/user-attachments/assets/99ce0e65-bc2e-4265-bb14-aba194fc5dd1" />
 
-![MS3](<img width="925" height="535" alt="imagen" src="https://github.com/user-attachments/assets/25b4761b-aee0-44c9-b00f-bb28d3f99385" />)
-
 
 After generating multiple ideas, we moved to the convergence phase using the Four Categories framework:
 
@@ -122,18 +120,8 @@ This empathy map illustrates the internal conflict of Carol, a 23 years old Colo
 
 
 ### Persona 3
-- Name:
-- Photo:
-![Persona 3 Photo]
-- Demographics:
-     - Age:
-     - Education:
-     - Profession:
-- Goals:
-- Pain Points:
-- Motivations:
-- Technical Ability:
-- Devices:
+
+![Empathy Map - Marco 1](https://github.com/user-attachments/assets/2931157c-7ca8-44b1-b0b0-f5e30f0e6a1a)
 
 ---
 ## 5. Solution Description
