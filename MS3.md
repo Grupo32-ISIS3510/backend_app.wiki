@@ -118,7 +118,7 @@ This empathy map illustrates the internal conflict of Carol, a 23 years old Colo
 <img width="873" height="942" alt="image" src="https://github.com/user-attachments/assets/53db39be-f9a5-4914-b03d-818e14f47c9f" />
 
 
-### Persona 3
+### Persona 3 - Laura | by Gabriela & Juan
 
 ![Empathy Map - Marco 1](https://github.com/user-attachments/assets/2931157c-7ca8-44b1-b0b0-f5e30f0e6a1a)
 
