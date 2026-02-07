@@ -27,8 +27,7 @@ Each idea was discussed and classified into one of these four categories. Then, 
 
 
 
-[Brainstorming Tables - Miro App](https://miro.com/welcomeonboard/Rk9yWDJaNlpNRkxQcktoNEF4Y1dXT3lSYWxoWG13YTg4UWtua3MzWmNhSnB3bUNXOFFJdW96S1ZJd3BLZG9GdjcwT2p0czR2dUF5aUJONVA5MFlmOENUbGtSdTlocTl2NVFtUGVKb2xBQ2d2ZlV4Y0UwMURaVzBhSHZKU09uZ2hhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=206662015700)
-
+[Brainstorming Tables - Miro App](https://miro.com/app/board/uXjVGH9Kxnc=/?share_link_id=980797882841)
 ---
 ## 2. Problem Description and Decision Process
 ### 2.1 Selected Problem
