@@ -9,6 +9,7 @@ In the context of households, food waste is often caused by poor planning, overb
 
 Desperdicio de alimentos en Colombia: nuevo plan para reducirlo. (2025, September 10). Minambiente.gov.co. https://www.minambiente.gov.co/minambiente-lanza-estrategia-para-frenar-desperdicio-de-10-millones-de-toneladas-de-alimentos/
 ### Proposed Solution Description
+The proposed solution is a mobile application that combats household food waste by integrating a digital inventory system with proactive consumption tools. By allowing users to track their groceries and receive automated expiration alerts, the app ensures that food is consumed before it spoils, directly addressing the common problem of forgotten items. To drive long-term behavioral change, the platform translates wasted food into financial loss reports, using economic motivation and personalized storage tips to encourage more responsible habits. Finally, the app optimizes resource use by analyzing waste patterns and suggesting creative recipes based on ingredients nearing their end-of-life, turning potential waste into sustainable, cost-effective meals.
 
 ## 2. Analytics Persona
 
