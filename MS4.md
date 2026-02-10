@@ -24,9 +24,31 @@ The proposed solution is a mobile application that combats household food waste 
 ### Value Proposition
 
 ## 5. Business Questions
+
 ### Type 1 – Descriptive
+
+| ID | Business Question | Purpose / Decision Supported | Data Source |
+|----|-------------------|------------------------------|-------------|
+| T1.1 | What is the average response time of the expiration alert system when generating notifications after a product is registered by the user? | Monitor app performance and reliability of alerts. | App telemetry logs |
+
+---
+
 ### Type 2 – Diagnostic
+
+| ID | Business Question | Purpose / Decision Supported | Data Source |
+|----|-------------------|------------------------------|-------------|
+| T2.1 | How many days remain before each registered food item in the user’s inventory expires, and which items should be consumed first? | Help users prioritize food consumption to reduce waste. | User inventory data |
+| T2.2 | How much money has the user saved this month by consuming food before its expiration date instead of wasting it? | Motivate users through financial feedback. | Purchase price + consumption records |
+
+---
+
 ### Type 3 – Predictive
+
+| ID | Business Question | Purpose / Decision Supported | Data Source |
+|----|-------------------|------------------------------|-------------|
+| T3.1 | Which app features are used less than three times per week on average by users? | Decide which features should be improved or removed. | Feature usage analytics |
+| T3.2 | Which recipe recommendation feature generates the highest reduction in reported food waste among active users over a one-month period? | Evaluate effectiveness of the recipe recommendation feature. | Waste reports + recipe usage logs |
+
 ### Type 4 – Prescriptive
 ### Type 5 – Impact
 
