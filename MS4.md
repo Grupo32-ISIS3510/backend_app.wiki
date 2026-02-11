@@ -42,8 +42,9 @@ https://miro.com/app/board/uXjVGCzK6sA=/?share_link_id=548353244355
 
 | ID | Business Question | Purpose / Decision Supported | Data Source |
 |----|-------------------|------------------------------|-------------|
-| T2.1 | How many days remain before each registered food item in the user’s inventory expires, and which items should be consumed first? | Help users prioritize food consumption to reduce waste. | User inventory data |
-| T2.2 | How much money has the user saved this month by consuming food before its expiration date instead of wasting it? | Motivate users through financial feedback. | Purchase price + consumption records |
+| T2.1 | How many days remain before each registered food item in the user’s inventory expires | Help users prioritize food consumption to reduce waste. | User inventory data |
+| T2.2 | Which items should be consumed first? | Help users prioritize food consumption to reduce waste. | User inventory data |
+| T2.3 | How much money has the user saved this month by consuming food before its expiration date instead of wasting it? | Motivate users through financial feedback. | Purchase price + consumption records |
 
 ---
 
