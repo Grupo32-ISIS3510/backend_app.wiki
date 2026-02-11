@@ -15,6 +15,9 @@ The proposed solution is a mobile application that combats household food waste 
 
 ## 3. Problems – Alternatives – Solutions (PAS)
 
+![PAS - Marco 1](https://github.com/user-attachments/assets/457f42cf-c242-4786-89b2-910059a97ea6)
+
+
 https://miro.com/app/board/uXjVGCzK6sA=/?share_link_id=548353244355
 
 ## 4. Context Canvas
