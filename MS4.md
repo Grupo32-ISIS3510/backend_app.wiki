@@ -12,6 +12,7 @@ Desperdicio de alimentos en Colombia: nuevo plan para reducirlo. (2025, Septembe
 The proposed solution is a mobile application that combats household food waste by integrating a digital inventory system with proactive consumption tools. By allowing users to track their groceries and receive automated expiration alerts, the app ensures that food is consumed before it spoils, directly addressing the common problem of forgotten items. To drive long-term behavioral change, the platform translates wasted food into financial loss reports, using economic motivation and personalized storage tips to encourage more responsible habits. Finally, the app optimizes resource use by analyzing waste patterns and suggesting creative recipes based on ingredients nearing their end-of-life, turning potential waste into sustainable, cost-effective meals.
 
 ## 2. Analytics Persona
+<img width="862" height="934" alt="image" src="https://github.com/user-attachments/assets/47f8654b-15ac-429e-b172-b6fd0e75ff84" />
 
 ## 3. Problems – Alternatives – Solutions (PAS)
 
