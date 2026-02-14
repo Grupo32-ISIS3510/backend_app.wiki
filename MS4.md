@@ -23,12 +23,8 @@ The proposed solution is a mobile application that combats household food waste 
 https://miro.com/app/board/uXjVGCzK6sA=/?share_link_id=548353244355
 
 ## 4. Context Canvas
-### Users
-### Pain Points
-### Activities
-### Environment
-### Constraints
-### Value Proposition
+![Empathy Map - v](https://github.com/user-attachments/assets/d7ac4ca2-bdb9-4f52-a667-541a8b550ae2)
+
 
 ## 5. Business Questions
 
