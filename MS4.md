@@ -83,6 +83,7 @@ This type of questions is meant to answer more than one topic from the other fou
 
 The Visualization Data Map (VD Map) presented below illustrates the complete data flow designed to answer the key business questions that drive the proposed solution for reducing household food waste in Bogotá. Following a top-down approach, each business question—classified by type (telemetry, user experience, feature analysis, data benefits, and mixed impact)—is traced backward through its required visual representation and the necessary data aggregations, until reaching the raw data sources that must be collected by the mobile application. The map clearly distinguishes between the six core databases (Users, Inventory, Consumption, Waste, Recipes, and Activity Logs) and shows how they are filtered, joined, or aggregated to generate the insights that will be presented to users via dashboards, notifications, charts, and internal reports. By making explicit the relationship between what the app collects and what it delivers, this VD Map ensures that every analytical feature is both feasible and aligned with the goal of minimizing food waste while maximizing economic and environmental impact for Colombian households.
 
-<img width="900" height=auto alt="VDMap drawio" src="https://github.com/user-attachments/assets/f608f69a-f91f-4c03-91ea-affb22e80d45" />
+
+<img width="900" alt="vdmap drawio (1)" src="https://github.com/user-attachments/assets/68929146-1c06-4ab3-afe6-e5ea8174412b" />
 
 
