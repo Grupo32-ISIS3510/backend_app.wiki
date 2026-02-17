@@ -1,0 +1,42 @@
+# Sprint 1 – Team Contributions
+
+This page documents the individual contributions of each team member for the Sprint 1 deliverable.
+
+---
+
+## Juan – Wiki Master
+
+**Responsibilities:**
+- Organize team roles and tasks  
+- Support design and analysis activities across all micro-sprints  
+- Integrate artifacts into the Sprint 1 Wiki  
+- Ensure consistency and structure of the final report  
+
+---
+
+**Contributions:**
+
+### MS1 (Optional)
+- Completed the group registration form.
+- Completed the application selection form for the App Report (KDEConnect).
+
+### MS2
+- Conducted the assigned user interview and wrote its summary.
+- Created a Journey Map together with Gabriela.
+- Created Miro boards for the Brainstorming activity.
+- Participated in the prototype video using body storming together with Manuel.
+
+### MS3
+- Created the Miro board for the Divergence and Convergence process.
+- Applied the Four Categories brainstorming technique:  
+  *The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.*
+- Developed my own Empathy Map.
+- Developed one Persona together with Gabriela.
+
+### MS4
+- Developed 2 PAS (Problem–Alternative–Solution).
+- Created 5 Business Questions.
+- Contributed to the App Report together with Jerónimo.
+
+---
+
