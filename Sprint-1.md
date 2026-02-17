@@ -43,6 +43,11 @@ Who is the user? This empathy map represents Angie's experience managing food in
 
 ![Empathy map Template_2026-02-17_14-23-18](https://github.com/user-attachments/assets/c2c1b260-6783-4240-8ed0-9a2426bf37ba)
 
+#### Empathy Map 2 – Prospective User / Carlos by Jeronimo
+Who is the user? This empathy map represents Carlos's experience managing food as a young professional living alone in Bogotá. It reveals how his constant time scarcity, fatigue, and the impracticality of cooking for one create a cycle of waste. He thinks about the inefficiency of buying groceries that spoil and feels a quiet guilt over both the financial loss and the environmental impact. He sees oversized packages at the supermarket and is constantly exposed to the seductive convenience of food delivery apps. In response, he oscillates between optimistic bulk purchases and last-minute takeout orders, rarely following through on his weekend meal-prep intentions. Emotionally, he feels a sense of resigned frustration when he discards food, coupled with a feeling of being too overwhelmed by work to fix the problem. This empathy map highlights that food waste is not caused by indifference, but by a structural mismatch between market offerings, modern work-life demands, and the needs of single-person households.
+
+![image](https://github.com/user-attachments/assets/aef144ed-5a2d-49ef-9bf7-cd5fe51c095b)
+
 
 ---
 
