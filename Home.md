@@ -1,8 +1,12 @@
 ## Welcome to the GN32 App!
 ---
 ### Deliverables 
-[[MS2|Week 2 ‐ Micro Sprint 2]]
+[[MS2|MS2]]
 
 [[MS3|MS3]]
 
 [[MS4|MS4]]
+
+[[Sprint 1|Sprint 1]]
+
+[[Sprint 1 – Team Contributions|S1-TC]]
