@@ -37,7 +37,12 @@
 ---
 
 ## 4. Empathy Maps
-(Insert the empathy maps developed in MS3)
+
+#### Empathy Map 1 – User Type / Angie by Juan
+Who is the user? This empathy map represents Angie's experience managing food in a household of five people. It shows how her thoughts, actions, perceptions, and emotions are deeply connected to the challenge of reducing food waste. She thinks about the economic impact of buying food in advance and feels overwhelmed by the mental effort required to plan and control consumption. She sees food slowly becoming overripe and is exposed to grocery promotions that encourage bulk buying. In response, she actively plans her shopping, tries to reuse food, and talks with her children about avoiding waste. Emotionally, she feels frustrated when food is wasted but remains motivated to find better ways to preserve and reuse food. This empathy map highlights that food waste is not caused by carelessness, but by complex routines, changing family habits, and the lack of simple tools to support better food management.
+
+![Empathy map Template_2026-02-17_14-23-18](https://github.com/user-attachments/assets/c2c1b260-6783-4240-8ed0-9a2426bf37ba)
+
 
 ---
 
