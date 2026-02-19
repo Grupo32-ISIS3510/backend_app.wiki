@@ -54,6 +54,15 @@ Who is the user? This empathy map represents Dani's experience navigating food a
 
 ![image](https://github.com/user-attachments/assets/47a51b94-ab80-4fb2-8613-cdd22932fc0a)
 
+#### Empathy Map 4 – User Type /Claire by Felipe
+- Who is the user?
+This empathy map represents Claire’s experience managing food in a busy household. It shows how her thoughts, actions, perceptions, and emotions are closely tied to the challenge of reducing food waste at home. Claire values control, organization, and efficiency, and she is highly aware of the money and effort lost when food is thrown away. She notices food being forgotten in the fridge, hidden behind newer groceries, and becoming spoiled before anyone remembers to use it. In response, she frequently reorganizes the refrigerator, plans to improve her system, and tries to stay on top of grocery shopping, even though time pressure and family dynamics often undermine her efforts. Emotionally, she feels frustrated and guilty when food goes to waste, and anxious about not having full control over household routines. This empathy map highlights that food waste in Claire’s home is not due to a lack of care, but rather to mental overload, imperfect systems, and the absence of clear, reliable tools to help her manage food proactively.
+
+
+#### Empathy Map 5 – User Type /Osvaldo by Gabriela
+- Who is the user?
+This empathy map represents Osvaldo’s experience managing food in his household, where he lives with his wife and son and does weekly grocery shopping. It shows how his thoughts, actions, perceptions, and emotions are closely linked to the problem of food waste, especially vegetables. Osvaldo is aware that wasting food is unhealthy and economically inefficient, and he often thinks that better organization could prevent this issue. He sees a crowded refrigerator where food is stored without clear order, causing vegetables to be forgotten and spoiled over time. In response, he continues to buy groceries without checking existing items, stores food without a system, and eventually throws away vegetables when they go bad, although he reflects on possible improvements such as using transparent containers. Emotionally, he feels frustrated and guilty when food is wasted, but remains motivated to change his habits and find simple solutions to reduce waste. This empathy map highlights that Osvaldo’s food waste problem is not due to a lack of awareness, but to disorganized routines and the absence of easy tools to help him keep track of what is inside his refrigerator.
+
 ---
 
 ## 5. PAS – Problems, Alternatives, and Solutions Diagram
