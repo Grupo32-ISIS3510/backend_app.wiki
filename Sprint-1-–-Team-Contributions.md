@@ -38,4 +38,30 @@ This page documents the individual contributions of each team member for the Spr
 - Contributed to the App Report together with Jerónimo.
 
 ---
+# Miguel 
 
+### **Responsibilities:** 
+- Support design and analysis activities across all micro-sprints  
+- Integrate artifacts into the Sprint 1 Wiki  
+- Ensure consistency and structure of the final report  
+
+
+### **Contributions:**
+
+#### MS2
+- Conducted the assigned user interview and wrote its summary.
+- Contribute in the Brainstorming activity.
+- Participated in the prototype video.
+
+#### MS3
+- Participate in the Divergence and Convergence process.
+- Applied the Four Categories brainstorming technique:  
+  *The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.*
+- Developed one Persona together with Jeronimo.
+
+#### MS4
+- Developed 2 PAS (Problem–Alternative–Solution).
+- Created analytics persona.
+- Contributed to the App Report together with Alejandro and felipe.
+
+---
