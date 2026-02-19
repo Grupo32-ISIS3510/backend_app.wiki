@@ -57,6 +57,8 @@ Who is the user? This empathy map represents Dani's experience navigating food a
 #### Empathy Map 4 – User Type /Claire by Felipe
 - Who is the user?
 This empathy map represents Claire’s experience managing food in a busy household. It shows how her thoughts, actions, perceptions, and emotions are closely tied to the challenge of reducing food waste at home. Claire values control, organization, and efficiency, and she is highly aware of the money and effort lost when food is thrown away. She notices food being forgotten in the fridge, hidden behind newer groceries, and becoming spoiled before anyone remembers to use it. In response, she frequently reorganizes the refrigerator, plans to improve her system, and tries to stay on top of grocery shopping, even though time pressure and family dynamics often undermine her efforts. Emotionally, she feels frustrated and guilty when food goes to waste, and anxious about not having full control over household routines. This empathy map highlights that food waste in Claire’s home is not due to a lack of care, but rather to mental overload, imperfect systems, and the absence of clear, reliable tools to help her manage food proactively.
+![Empathy map Template_2026-02-19_23-00-34](https://github.com/user-attachments/assets/33b0b62f-14da-4784-864e-2eb8d582397e)
+
 
 
 #### Empathy Map 5 – User Type /Osvaldo by Gabriela
