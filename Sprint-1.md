@@ -63,7 +63,7 @@ Who is the user? This empathy map represents Dani's experience navigating food a
 
 ## 6. Context Canvas
 The Context Canvas presents a comprehensive view of the mobile application designed to reduce household food waste in Bogotá by integrating personas, app interactions, and backend services within a real-world usage environment. The canvas connects the identified behavioral problem—poor planning, overbuying, and limited food visibility—with four representative personas whose motivations range from environmental responsibility to economic savings. It defines top features aligned with each persona’s needs, explicitly detailing user interactions such as barcode scanning, notification management, and routine configuration. The app column outlines how the system interacts with device components (camera, local storage, notifications, GPS), what data is stored locally to ensure offline functionality, and how it differentiates itself from existing solutions by combining inventory tracking, financial waste visualization, and predictive analytics. The backend services section specifies cloud storage, analytics engines, and machine learning components required to process consumption patterns and automate food recognition, while also acknowledging technical, regulatory, and performance constraints. Overall, the canvas demonstrates how the solution operates within technological, environmental, and human limitations, ensuring that the proposed app is context-aware, feasible, and aligned with the behavioral realities of its target users.
-
+![Empathy Map - v](https://github.com/user-attachments/assets/d7ac4ca2-bdb9-4f52-a667-541a8b550ae2)
 ---
 
 ## 7. Business Questions
