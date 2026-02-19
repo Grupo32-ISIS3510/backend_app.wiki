@@ -74,7 +74,9 @@ This empathy map represents Osvaldo’s experience managing food in his househol
 ---
 
 ## 6. Context Canvas
+
 The Context Canvas presents a comprehensive view of the mobile application designed to reduce household food waste in Bogotá by integrating personas, app interactions, and backend services within a real-world usage environment. The canvas connects the identified behavioral problem—poor planning, overbuying, and limited food visibility—with four representative personas whose motivations range from environmental responsibility to economic savings. It defines top features aligned with each persona’s needs, explicitly detailing user interactions such as barcode scanning, notification management, and routine configuration. The app column outlines how the system interacts with device components (camera, local storage, notifications, GPS), what data is stored locally to ensure offline functionality, and how it differentiates itself from existing solutions by combining inventory tracking, financial waste visualization, and predictive analytics. The backend services section specifies cloud storage, analytics engines, and machine learning components required to process consumption patterns and automate food recognition, while also acknowledging technical, regulatory, and performance constraints. Overall, the canvas demonstrates how the solution operates within technological, environmental, and human limitations, ensuring that the proposed app is context-aware, feasible, and aligned with the behavioral realities of its target users.
+
 ![Empathy Map - v](https://github.com/user-attachments/assets/d7ac4ca2-bdb9-4f52-a667-541a8b550ae2)
 ---
 
@@ -116,18 +118,18 @@ The Context Canvas presents a comprehensive view of the mobile application desig
 
 | ID | User Action | System Response | Execution Context |
 |----|-------------|-----------------|-------------------|
-| FS-1 |             |                 |                   |
-| FS-2 |             |                 |                   |
-| FS-3 |             |                 |                   |
-| FS-4 |             |                 |                   |
-| FS-5 |             |                 |                   |
-| FS-6 |             |                 |                   |
-| FS-7 |             |                 |                   |
-| FS-8 |             |                 |                   |
-| FS-9 |             |                 |                   |
-| FS-10|             |                 |                   |
-| FS-11|             |                 |                   |
-| FS-12|             |                 |                   |
+| FS_1 |             |                 |                   |
+| FS_2 |             |                 |                   |
+| FS_3 |             |                 |                   |
+| FS_4 |             |                 |                   |
+| FS_5 |             |                 |                   |
+| FS_6 |             |                 |                   |
+| FS_7 |             |                 |                   |
+| FS_8 |             |                 |                   |
+| FS_9 |             |                 |                   |
+| FS_10|             |                 |                   |
+| FS_11|             |                 |                   |
+| FS_12|             |                 |                   |
 
 ---
 
@@ -135,18 +137,18 @@ The Context Canvas presents a comprehensive view of the mobile application desig
 
 | ID | Quality Attribute | Context | System Reaction |
 |----|------------------|---------|-----------------|
-| QS-1 |                 |         |                 |
-| QS-2 |                 |         |                 |
-| QS-3 |                 |         |                 |
-| QS-4 |                 |         |                 |
-| QS-5 |                 |         |                 |
-| QS-6 |                 |         |                 |
-| QS-7 |                 |         |                 |
-| QS-8 |                 |         |                 |
-| QS-9 |                 |         |                 |
-| QS-10|                 |         |                 |
-| QS-11|                 |         |                 |
-| QS-12|                 |         |                 |
+| QS_1 | Performance | The user registers a new food item with an expiration date while the application is running normally. | The system schedules and stores the expiration alert in less than 2 seconds and confirms to the user that the notification was successfully created. |
+| QS_2 | Availability / Reliability | The user opens the application without an internet connection to check their food inventory. | The system displays the locally stored inventory and expiration dates and synchronizes automatically when the connection is restored. |
+| QS_3 | Security | The user is logged in and has personal data stored in the application. An unauthorized access attempt occurs. | The system blocks access, encrypts stored data, and requires authentication to continue using the application. |
+| QS_4 | Usability | The user opens the recipe recommendation feature with several ingredients close to expiration. | The system displays prioritized recipes within 3 seconds, highlighting ingredients close to expiration in a clear and understandable interface. |
+| QS_5 |                 |         |                 |
+| QS_6 |                 |         |                 |
+| QS_7 |                 |         |                 |
+| QS_8 |                 |         |                 |
+| QS_9 |                 |         |                 |
+| QS_10|                 |         |                 |
+| QS_11|                 |         |                 |
+| QS_12|                 |         |                 |
 
 ---
 
