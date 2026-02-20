@@ -43,9 +43,31 @@ Ultimately, the app provides three key benefits:
 
 By combining financial savings, convenience, and sustainability in one intuitive platform, the application positions itself as a daily use tool that transforms food management from a passive routine into an optimized household strategy.
 
-### 1.4 Revenue Model (if applicable)
-(Describe how the solution could generate revenue or sustain itself)
+### 1.4 Revenue Model
 
+The application follows a freemium-based revenue model, combining subscription plans, strategic partnerships, and optional premium services to ensure financial sustainability while maintaining accessibility for users.
+
+A. Freemium Subscription Model
+
+The core features such as manual food entry, expiration tracking, basic reminders, and limited recipe suggestions, will be available for free. This lowers the entry barrier and encourages widespread adoption.
+
+A Premium Subscription Plan (monthly or annual) will unlock advanced features, including:
+
+- Advanced analytics dashboard with long-term savings projections
+- AI-powered personalized recipe recommendations
+- Detailed waste pattern reports
+- Climate-based personalized storage optimization
+- Family account synchronization (multiple household members)
+
+B. Data Insights for Retailers (Aggregated & Anonymous)
+
+With strict privacy standards, aggregated and anonymized consumption trend data can be offered to:
+
+- Grocery retailers
+- Food manufacturers
+- Sustainability research organizations
+
+These insights could help partners understand purchasing behavior and waste trends without compromising individual user data.
 ---
 
 ## 2. Brainstorming and Decision Process
