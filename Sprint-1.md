@@ -148,10 +148,10 @@ The Context Canvas presents a comprehensive view of the mobile application desig
 | QS_2 | Availability / Reliability | The user opens the application without an internet connection to check their food inventory. | The system displays the locally stored inventory and expiration dates and synchronizes automatically when the connection is restored. |
 | QS_3 | Security | The user is logged in and has personal data stored in the application. An unauthorized access attempt occurs. | The system blocks access, encrypts stored data, and requires authentication to continue using the application. |
 | QS_4 | Usability | The user opens the recipe recommendation feature with several ingredients close to expiration. | The system displays prioritized recipes within 3 seconds, highlighting ingredients close to expiration in a clear and understandable interface. |
-| QS_5 |                 |         |                 |
-| QS_6 |                 |         |                 |
-| QS_7 |                 |         |                 |
-| QS_8 |                 |         |                 |
+| QS_5 | Scalability | The number of active users in Bogotá grows from 5,000 to 100,000 during a massive district-wide sustainability campaign. | The system automatically scales cloud resources (Auto-scaling) to maintain response times under 2.5 seconds without service degradation. |
+| QS_6 | Interoperability | The user wants to import a digital grocery receipt or a CSV file from a partner supermarket's external API. | The system correctly maps the external data (product names, quantities, and estimated shelf life) and populates the user's inventory within 4 seconds. |
+| QS_7 | Maintainability | The development team needs to update the financial loss calculation logic to reflect current Colombian inflation rates or food price indexes. | The system's modular architecture allows developers to update the economic calculation service and deploy the fix in production in less than 4 hours. |
+| QS_8 | Modifiability | A new "Donation Module" needs to be added to connect households with local food banks (Bancos de Alimentos) in Bogotá. | The application’s plugin-based architecture allows for the integration of this new feature without requiring a complete rewrite or affecting the core inventory functions. |
 | QS_9 |                 |         |                 |
 | QS_10|                 |         |                 |
 | QS_11|                 |         |                 |
