@@ -71,7 +71,6 @@ This page documents the individual contributions of each team member for the Spr
 ### **Responsibilities:**
 - Organize issues, milestones and labels
 - Structure issues and templates on the repository
-- Support design and analysis activities across all micro-sprints
 
 ### **Contributions:**
 
@@ -89,8 +88,7 @@ This page documents the individual contributions of each team member for the Spr
 - Applied the Four Categories brainstorming technique:  
   *The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.*
 - Developed my own Empathy Map.
-- Developed one Persona together with Felipe.
-- Developed one Persona by my own.
+- Developed my own Persona.
 
 #### MS4
 - Developed 4 PAS (Problem–Alternative–Solution).
