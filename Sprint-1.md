@@ -119,6 +119,7 @@ This type of questions helps the business to decide about the implementation of 
 | T3.1 | Which app features are used less than three times per week on average by users? | Decide which features (e.g., social sharing) should be deprecated or improved. | Feature usage analytics |
 | T3.2 | Which recipe recommendation feature generates the highest reduction in reported food waste among active users over a one-month period? | Evaluate effectiveness of the recipe recommendation feature to justify further development. | Waste reports + recipe usage logs |
 | T3.3 | What is the accuracy rate of the automatic expiration date recognition feature compared to manual user corrections? | Determine if the AI model needs retraining or if the feature should be removed due to low trust. | AI prediction logs vs. User edits |
+| T3.4 | What percentage of users who enable expiration alerts actually act on them (consume or cook the item within 24 hours)? | Evaluate the real effectiveness of the alert feature to decide whether to redesign, enhance, or replace the notification strategy. | Alert interaction logs + inventory consumption records |
 
 ---
 
@@ -128,6 +129,7 @@ This type of questions help the business to understand how they can make profit 
 | ID | Business Question | Purpose / Decision Supported | Data Source |
 |----|-------------------|------------------------------|-------------|
 | T4.1 | What behavioral patterns distinguish 'Passive' users (who ignore expiration alerts) from 'Proactive' users (who use suggested recipes)? | Segment users to sell aggregated consumer behavior insights to supermarkets or food producers. | User interaction history / Notification response logs |
+| T4.2 | Which food products or categories show the highest consumption frequency and repurchase rate across users? | Identify aggregated trends to offer anonymized demand insights to supermarkets or brands for partnership or sponsorship opportunities. | Aggregated inventory + purchase history data |
 
 ---
 
