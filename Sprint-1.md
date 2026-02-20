@@ -179,8 +179,8 @@ This type of questions is meant to answer more than one topic from the other fou
 | QS_6 | Easy feature extension | Modifiability, Maintainability | App deployed in production | Developers add new barcode scanning feature | Feature integrated by modifying only inventory module without breaking other components |
 | QS_7 | Conflict-free synchronization | Data Integrity, Reliability | App syncing with cloud database | User edits or deletes items during sync | System resolves conflicts, preserves latest valid data, and avoids duplicates or losses |
 | QS_8 | First-time onboarding | Learnability, Usability | New user installs the app for the first time | User explores without instructions | Guided onboarding helps register first item within 5 minutes |
-| QS_9 |                 |         |                 |
-| QS_10|                 |         |                 |
+| QS_9 |Barcode scanning failure|Usability, Performance, Resilience|User opens the barcode scanner in the kitchen at night; low light and unstable camera focus|User tries to scan a barcode repeatedly to register a new item|The app detects low scan confidence, turns on flashlight option, suggests manual entry/autocomplete, and prevents crashes while keeping scan attempts responsive (< 2s feedback)|                  
+| QS_10| Notification delivery under OS restrictions|Reliability, Availability, Compatibility|App is in the background; battery saver / “Do Not Disturb” or notification restrictions are enabled|An item approaches its expiration date and the system attempts to send an alert|The app queues the notification, retries with backoff, logs delivery status, and shows an in-app “Missed alerts” banner when the user opens the app, ensuring no alerts are silently lost  |
 | QS_11|                 |         |                 |
 | QS_12|                 |         |                 |
 
