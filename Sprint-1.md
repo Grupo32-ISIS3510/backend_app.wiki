@@ -106,20 +106,23 @@ This type of questions is focused on improving the user experience in the daily 
 |----|-------------------|------------------------------|-------------|
 | T2.1 | How many days remain before each registered food item in the user’s inventory expires? | Help users prioritize food consumption to reduce waste. | User inventory data |
 | T2.2 | How much money has the user saved this month by consuming food before its expiration date instead of wasting it? | Motivate users through financial feedback displayed on the dashboard. | Purchase price + consumption records |
-| T2.3 | How much time does the average new user take to complete the onboarding process and log their first item? | Measure the learning curve to simplify the interface for new users. | Session time logs |
-| T2.4 | Which specific screen in the food logging flow has the highest abandonment rate? | Identify UI friction points to redesign the navigation and improve data entry. | Screen flow / Drop-off analytics |
 
 ---
 
 ### Type 3 – Features analysis
-This type of questions helps the business to decide about the implementation of a new feature or removal/update of an existing one.
+
+This type of questions helps the business to decide about the implementation of a new feature or removal/update of an existing one. They focus on understanding the distribution of user behavior and feature performance.
 
 | ID | Business Question | Purpose / Decision Supported | Data Source |
 |----|-------------------|------------------------------|-------------|
-| T3.1 | Which app features are used less than three times per week on average by users? | Decide which features (e.g., social sharing) should be deprecated or improved. | Feature usage analytics |
-| T3.2 | Which recipe recommendation feature generates the highest reduction in reported food waste among active users over a one-month period? | Evaluate effectiveness of the recipe recommendation feature to justify further development. | Waste reports + recipe usage logs |
-| T3.3 | What is the accuracy rate of the automatic expiration date recognition feature compared to manual user corrections? | Determine if the AI model needs retraining or if the feature should be removed due to low trust. | AI prediction logs vs. User edits |
-| T3.4 | What percentage of users who enable expiration alerts actually act on them (consume or cook the item within 24 hours)? | Evaluate the real effectiveness of the alert feature to decide whether to redesign, enhance, or replace the notification strategy. | Alert interaction logs + inventory consumption records |
+| T3.1 | How is the weekly usage frequency distributed across different app features among active users? | Identify which features have a skewed usage distribution (e.g., many users rarely use them) to decide if they need improvement, better onboarding, or removal. | Feature usage analytics (event logs) |
+| T3.2 | What is the distribution of the impact of recipe recommendations on food waste reduction, categorized by recipe type or main ingredient? | Determine which types of recipes are most effective at reducing waste, so the team can prioritize developing similar recipes and improve the recommendation algorithm. | Waste reports (before/after recipe view) + Recipe usage logs |
+| T3.3 | How does the accuracy of the automatic expiration date recognition feature vary across different product categories (e.g., dairy, fruits, vegetables)? | Detect product categories where the AI model performs poorly, allowing targeted retraining or fallback manual input for those categories, thus increasing overall trust in the feature. | AI prediction logs vs. User edits (grouped by product category) |
+| T3.4 | What is the distribution of response times (in minutes/hours) to expiration alerts among users who take action? | Understand how quickly users act on alerts to optimize the timing of notifications (e.g., send earlier for categories that require more lead time). | Alert interaction logs (time between notification and consumption) + Inventory consumption records |
+| T3.5 | How is the time taken by new users to complete the onboarding process and register their first item distributed? | Identify if a significant portion of users take too long (e.g., >10 minutes), indicating friction points; then simplify or add guidance to reduce drop-off. | Session time logs + Onboarding event completion data |
+| T3.6 | What is the distribution of abandonment rates across the different screens in the food logging flow? | Pinpoint which specific screens cause users to quit the process, enabling targeted UI/UX improvements to increase successful registrations. | Screen flow analytics (drop-off rates per screen) |
+
+
 
 ---
 
