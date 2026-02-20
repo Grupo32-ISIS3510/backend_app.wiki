@@ -10,7 +10,18 @@ In the context of households, food waste is often caused by poor planning, overb
 Desperdicio de alimentos en Colombia: nuevo plan para reducirlo. (2025, September 10). Minambiente.gov.co. https://www.minambiente.gov.co/minambiente-lanza-estrategia-para-frenar-desperdicio-de-10-millones-de-toneladas-de-alimentos/
 
 ### 1.2 Proposed Solution Description
-The proposed solution is a mobile application that combats household food waste by integrating a digital inventory system with proactive consumption tools. By allowing users to track their groceries and receive automated expiration alerts, the app ensures that food is consumed before it spoils, directly addressing the common problem of forgotten items. To drive long-term behavioral change, the platform translates wasted food into financial loss reports, using economic motivation and personalized storage tips to encourage more responsible habits. Finally, the app optimizes resource use by analyzing waste patterns and suggesting creative recipes based on ingredients nearing their end-of-life, turning potential waste into sustainable, cost-effective meals.
+
+The proposed solution is a comprehensive mobile application designed to reduce household food waste by combining digital inventory management, behavioral insights, and financial awareness tools. The app enables users to build a real-time inventory of their groceries through multiple input methods, including barcode scanning, receipt scanning using OCR technology, and manual item entry. This flexibility ensures accessibility for different types of users and shopping habits.
+
+Once items are registered, the system automatically calculates the estimated remaining shelf life of each product based on purchase date, expiration date, and food category standards. The application continuously monitors these timelines and sends proactive notifications when products are approaching their expiration date. This feature directly addresses one of the main causes of food waste: forgetting items stored in refrigerators or pantries.
+
+To further encourage timely consumption, the app integrates a smart recommendation engine that suggests personalized recipes based on ingredients that are close to expiring. Instead of allowing food to spoil, users receive practical meal ideas that transform potential waste into cost-effective dishes. This shifts the focus from reactive disposal to proactive consumption.
+
+Beyond operational functionality, the platform incorporates a behavioral change component through financial visualization tools. A dynamic dashboard displays metrics such as estimated money saved from prevented waste, monthly waste trends, and the types of food most frequently discarded. By translating food waste into measurable economic loss, the app leverages financial motivation to encourage more responsible consumption habits. Users can clearly see how their decisions impact their household budget over time.
+
+Additionally, the system provides personalized food storage recommendations tailored to the user’s geographic location and climate conditions. For example, storage advice may vary depending on temperature and humidity levels, helping extend product lifespan and improve preservation practices.
+
+Through the integration of inventory tracking, predictive alerts, recipe recommendations, financial analytics, and personalized storage guidance, the application does not merely track waste, it actively intervenes in daily routines. The solution promotes sustainable behavior, reduces unnecessary expenses, and supports more efficient household resource management, particularly benefiting large families seeking to optimize both food consumption and economic savings.
 
 ### 1.3 Value Proposition
 (Explain the main value provided to users)
