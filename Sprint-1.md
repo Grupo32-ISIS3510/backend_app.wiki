@@ -11,7 +11,7 @@ Desperdicio de alimentos en Colombia: nuevo plan para reducirlo. (2025, Septembe
 
 ### 1.2 Proposed Solution Description
 
-The proposed solution is a comprehensive mobile application designed to reduce household food waste by combining digital inventory management, behavioral insights, and financial awareness tools. The app enables users to build a real-time inventory of their groceries through multiple input methods, including receipt scanning using OCR technology and manual item entry. This flexibility ensures accessibility for different types of users and shopping habits.
+The proposed solution is a comprehensive mobile application designed to reduce household food waste by combining digital inventory management, behavioral insights, and financial awareness tools. The app enables users to build a real-time inventory of their groceries through multiple input methods, including receipt scanning using OCR technology, camera-based food recognition and manual item entry. This flexibility ensures accessibility for different types of users and shopping habits.
 
 Once items are registered, the system automatically calculates the estimated remaining shelf life of each product based on purchase date, expiration date, and food category standards. The application continuously monitors these timelines and sends proactive notifications when products are approaching their expiration date. This feature directly addresses one of the main causes of food waste: forgetting items stored in refrigerators or pantries.
 
