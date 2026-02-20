@@ -89,30 +89,55 @@ The Context Canvas presents a comprehensive view of the mobile application desig
 
 ## 7. Business Questions
 
-### Type 1 – Descriptive
-| ID | Business Question | Purpose / Decision Supported | Data Source |
-|----|-------------------|------------------------------|-------------|
-|    |                   |                              |             |
+### Type 1 – App's telemetry
+This type of questions is related to crashes, bugs, performance, stability issues, etc.
 
-### Type 2 – Diagnostic
 | ID | Business Question | Purpose / Decision Supported | Data Source |
 |----|-------------------|------------------------------|-------------|
-|    |                   |                              |             |
+| T1.1 | What is the average response time of the expiration alert system when generating notifications after a product is registered by the user? | Monitor app performance and reliability of alerts to ensure they are delivered in real-time. | App telemetry logs |
+| T1.2 | What is the crash rate of the application when the user attempts to scan a barcode using the camera? | Identify stability issues in the scanning module to prioritize bug fixes. | Crashlytics / Error logs |
 
-### Type 3 – Predictive
-| ID | Business Question | Purpose / Decision Supported | Data Source |
-|----|-------------------|------------------------------|-------------|
-|    |                   |                              |             |
+---
 
-### Type 4 – Prescriptive
-| ID | Business Question | Purpose / Decision Supported | Data Source |
-|----|-------------------|------------------------------|-------------|
-|    |                   |                              |             |
+### Type 2 – Direct user experience improvement
+This type of questions is focused on improving the user experience in the daily usage/interaction.
 
-### Type 5 – Impact
 | ID | Business Question | Purpose / Decision Supported | Data Source |
 |----|-------------------|------------------------------|-------------|
-|    |                   |                              |             |
+| T2.1 | How many days remain before each registered food item in the user’s inventory expires? | Help users prioritize food consumption to reduce waste. | User inventory data |
+| T2.2 | How much money has the user saved this month by consuming food before its expiration date instead of wasting it? | Motivate users through financial feedback displayed on the dashboard. | Purchase price + consumption records |
+| T2.3 | How much time does the average new user take to complete the onboarding process and log their first item? | Measure the learning curve to simplify the interface for new users. | Session time logs |
+| T2.4 | Which specific screen in the food logging flow has the highest abandonment rate? | Identify UI friction points to redesign the navigation and improve data entry. | Screen flow / Drop-off analytics |
+
+---
+
+### Type 3 – Features analysis
+This type of questions helps the business to decide about the implementation of a new feature or removal/update of an existing one.
+
+| ID | Business Question | Purpose / Decision Supported | Data Source |
+|----|-------------------|------------------------------|-------------|
+| T3.1 | Which app features are used less than three times per week on average by users? | Decide which features (e.g., social sharing) should be deprecated or improved. | Feature usage analytics |
+| T3.2 | Which recipe recommendation feature generates the highest reduction in reported food waste among active users over a one-month period? | Evaluate effectiveness of the recipe recommendation feature to justify further development. | Waste reports + recipe usage logs |
+| T3.3 | What is the accuracy rate of the automatic expiration date recognition feature compared to manual user corrections? | Determine if the AI model needs retraining or if the feature should be removed due to low trust. | AI prediction logs vs. User edits |
+
+---
+
+### Type 4 – Benefits from data
+This type of questions help the business to understand how they can make profit or take advantage from its data with third party companies.
+
+| ID | Business Question | Purpose / Decision Supported | Data Source |
+|----|-------------------|------------------------------|-------------|
+| T4.1 | What behavioral patterns distinguish 'Passive' users (who ignore expiration alerts) from 'Proactive' users (who use suggested recipes)? | Segment users to sell aggregated consumer behavior insights to supermarkets or food producers. | User interaction history / Notification response logs |
+
+---
+
+### Type * – Impact (Mixed)
+This type of questions is meant to answer more than one topic from the other four types.
+
+| ID | Business Question | Purpose / Decision Supported | Data Source |
+|----|-------------------|------------------------------|-------------|
+| T5.1 | How can the app determine the optimal time to remind users to consume a specific food item based on their historical consumption speed? | Improve user experience with personalized notifications and optimize server push notification schedules. | Historical consumption data |
+| T5.2 | How can the conversion of suggested recipes into inventory consumption be used to predict product repurchase cycles for the placement of targeted third-party advertising? | Generate revenue by selling timed ad slots to brands while helping users restock efficiently. | Inventory depletion rates + Recipe conversion data |
 
 ---
 
