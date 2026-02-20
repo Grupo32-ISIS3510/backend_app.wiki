@@ -152,8 +152,8 @@ This type of questions is meant to answer more than one topic from the other fou
 
 | ID | User Action | System Response | Execution Context |
 |----|-------------|-----------------|-------------------|
-| FS_1 |             |                 |                   |
-| FS_2 |             |                 |                   |
+| FS_1 |The user logs a grocery item (manual entry or barcode scan), sets quantity, and confirms an expiration date            |    The app saves the item in the digital inventory, schedules expiration alerts, and shows a “days left” status on the dashboard             |    Weekday evening after work; the user is in a hurry, using a smartphone at home with stable internet               |
+| FS_2 | The user opens the “Use-what-you-have” feature to find recipes based on items close to expiring and selects one recipe to cook            |         The app filters inventory items by expiration proximity, generates recipe suggestions, and (after user confirmation) marks selected ingredients as “consumed” or reduces their quantity        |    End of the week; user checks the fridge and wants a quick decision; moderate internet connection; limited time and low mental energy               |
 | FS_3 |             |                 |                   |
 | FS_4 |             |                 |                   |
 | FS_5 |             |                 |                   |
