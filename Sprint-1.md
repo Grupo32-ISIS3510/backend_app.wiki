@@ -169,16 +169,16 @@ This type of questions is meant to answer more than one topic from the other fou
 
 ## 10. Quality Scenarios
 
-| ID | Quality Attribute | Context | System Reaction |
-|----|------------------|---------|-----------------|
-| QS_1 | Performance | The user registers a new food item with an expiration date while the application is running normally. | The system schedules and stores the expiration alert in less than 2 seconds and confirms to the user that the notification was successfully created. |
-| QS_2 | Availability / Reliability | The user opens the application without an internet connection to check their food inventory. | The system displays the locally stored inventory and expiration dates and synchronizes automatically when the connection is restored. |
-| QS_3 | Security | The user is logged in and has personal data stored in the application. An unauthorized access attempt occurs. | The system blocks access, encrypts stored data, and requires authentication to continue using the application. |
-| QS_4 | Usability | The user opens the recipe recommendation feature with several ingredients close to expiration. | The system displays prioritized recipes within 3 seconds, highlighting ingredients close to expiration in a clear and understandable interface. |
-| QS-5 | Scalability | The number of registered users grows significantly and many users synchronize their inventories at the same time (e.g., evenings). | The system handles concurrent requests without crashes or slowdowns, keeping average response time below 3 seconds for synchronization operations. |
-| QS-6 | Modifiability | A new feature (e.g., barcode scanning for product registration) must be added to the application after deployment. | Developers can integrate the new feature by modifying only the inventory module without affecting other modules, enabling deployment within one sprint. |
-| QS-7 | Data Integrity | The user edits or deletes multiple food items while the app is synchronizing with the cloud database. | The system prevents data conflicts, preserves the most recent valid changes, and ensures no duplicated or lost records after synchronization. |
-| QS-8 | Learnability | A first-time user installs the application and opens it for the first time without prior instructions. | The system provides an onboarding flow and guided tips that allow the user to register their first item and understand the main features within 5 minutes without external help. |
+| ID | Scenario Name | Quality Attributes Involved | App Status and Context | Changes in the Context (User Action) | System Reaction to the Changes |
+|-----|-----------------------------|-----------------------------|--------------------------------------|----------------------------------------|--------------------------------|
+| QS_1 | Fast alert scheduling | Performance, Responsiveness | App running normally with stable connection | User registers a new food item with expiration date | Alert is stored and scheduled in < 2 seconds and confirmation is shown instantly |
+| QS_2 | Offline inventory access | Availability, Reliability, Resilience | Device has no internet connection | User opens the app to check their food inventory | Local data is displayed offline and automatically synchronized when connection returns |
+| QS_3 | Secure personal data protection | Security, Privacy | User is logged in with personal and purchase data stored | Unauthorized access attempt or device theft occurs | Access is blocked, data is encrypted, and authentication is required |
+| QS_4 | Quick recipe suggestions | Usability, Performance | Several ingredients are near expiration | User opens recipe recommendation screen | Recipes load within 3 seconds and prioritize expiring items with clear visual cues |
+| QS_5 | Peak hour synchronization | Scalability, Performance, Availability | Thousands of users active simultaneously | Many users sync inventories at the same time (evenings) | System scales automatically and keeps response time < 3 seconds without crashes |
+| QS_6 | Easy feature extension | Modifiability, Maintainability | App deployed in production | Developers add new barcode scanning feature | Feature integrated by modifying only inventory module without breaking other components |
+| QS_7 | Conflict-free synchronization | Data Integrity, Reliability | App syncing with cloud database | User edits or deletes items during sync | System resolves conflicts, preserves latest valid data, and avoids duplicates or losses |
+| QS_8 | First-time onboarding | Learnability, Usability | New user installs the app for the first time | User explores without instructions | Guided onboarding helps register first item within 5 minutes |
 | QS_9 |                 |         |                 |
 | QS_10|                 |         |                 |
 | QS_11|                 |         |                 |
