@@ -91,7 +91,7 @@ This page documents the individual contributions of each team member for the Spr
 - Developed my own Persona.
 
 #### MS4
-- Developed 4 PAS (Problem–Alternative–Solution).
+- Developed 2 PAS (Problem–Alternative–Solution).
 - Created 8 Business Questions.
 - Contributed to the App Report together with Felipe and Miguel.
 - Sent App Report on BN
