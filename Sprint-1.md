@@ -96,7 +96,6 @@ This type of questions is related to crashes, bugs, performance, stability issue
 |----|-------------------|------------------------------|-------------|
 | T1.1 | What is the average response time of the expiration alert system when generating notifications after a product is registered by the user? | Monitor app performance and reliability of alerts to ensure they are delivered in real-time. | App telemetry logs |
 | T1.2 | What is the crash rate of the application when the user attempts to scan a barcode using the camera? | Identify stability issues in the scanning module to prioritize bug fixes. | Crashlytics / Error logs |
-| T1.3 | What is the average battery consumption of the app when the user scans multiple items in a single session? | Identify if the scanning feature drains battery excessively, which could lead to user uninstalls; optimize code if needed. | Device battery logs + Telemetry data |
 
 ---
 
@@ -121,10 +120,7 @@ This type of questions helps the business to decide about the implementation of 
 | T3.2 | What is the distribution of the impact of recipe recommendations on food waste reduction, categorized by recipe type or main ingredient? | Determine which types of recipes are most effective at reducing waste, so the team can prioritize developing similar recipes and improve the recommendation algorithm. | Waste reports (before/after recipe view) + Recipe usage logs |
 | T3.3 | How does the accuracy of the automatic expiration date recognition feature vary across different product categories (e.g., dairy, fruits, vegetables)? | Detect product categories where the AI model performs poorly, allowing targeted retraining or fallback manual input for those categories, thus increasing overall trust in the feature. | AI prediction logs vs. User edits (grouped by product category) |
 | T3.4 | What is the distribution of response times (in minutes/hours) to expiration alerts among users who take action? | Understand how quickly users act on alerts to optimize the timing of notifications (e.g., send earlier for categories that require more lead time). | Alert interaction logs (time between notification and consumption) + Inventory consumption records |
-| T3.5 | How is the time taken by new users to complete the onboarding process and register their first item distributed? | Identify if a significant portion of users take too long (e.g., >10 minutes), indicating friction points; then simplify or add guidance to reduce drop-off. | Session time logs + Onboarding event completion data |
-| T3.6 | What is the distribution of abandonment rates across the different screens in the food logging flow? | Pinpoint which specific screens cause users to quit the process, enabling targeted UI/UX improvements to increase successful registrations. | Screen flow analytics (drop-off rates per screen) |
-
-
+| T3.5 | What is the distribution of abandonment rates across the different screens in the food logging flow? | Pinpoint which specific screens cause users to quit the process, enabling targeted UI/UX improvements to increase successful registrations. | Screen flow analytics (drop-off rates per screen) |
 
 ---
 
