@@ -96,6 +96,7 @@ This type of questions is related to crashes, bugs, performance, stability issue
 |----|-------------------|------------------------------|-------------|
 | T1.1 | What is the average response time of the expiration alert system when generating notifications after a product is registered by the user? | Monitor app performance and reliability of alerts to ensure they are delivered in real-time. | App telemetry logs |
 | T1.2 | What is the crash rate of the application when the user attempts to scan a barcode using the camera? | Identify stability issues in the scanning module to prioritize bug fixes. | Crashlytics / Error logs |
+| T1.3 | What is the average battery consumption of the app when the user scans multiple items in a single session? | Identify if the scanning feature drains battery excessively, which could lead to user uninstalls; optimize code if needed. | Device battery logs + Telemetry data |
 
 ---
 
@@ -106,6 +107,7 @@ This type of questions is focused on improving the user experience in the daily 
 |----|-------------------|------------------------------|-------------|
 | T2.1 | How many days remain before each registered food item in the user’s inventory expires? | Help users prioritize food consumption to reduce waste. | User inventory data |
 | T2.2 | How much money has the user saved this month by consuming food before its expiration date instead of wasting it? | Motivate users through financial feedback displayed on the dashboard. | Purchase price + consumption records |
+| T2.3 | Which recipes are recommended most often based on the user's current inventory? | Show personalized recipe suggestions to help users cook with ingredients they already have, reducing waste and saving money. | Inventory data + Recipe database |
 
 ---
 
