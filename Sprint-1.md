@@ -11,7 +11,7 @@ Desperdicio de alimentos en Colombia: nuevo plan para reducirlo. (2025, Septembe
 
 ### 1.2 Proposed Solution Description
 
-The proposed solution is a comprehensive mobile application designed to reduce household food waste by combining digital inventory management, behavioral insights, and financial awareness tools. The app enables users to build a real-time inventory of their groceries through multiple input methods, including barcode scanning, receipt scanning using OCR technology, and manual item entry. This flexibility ensures accessibility for different types of users and shopping habits.
+The proposed solution is a comprehensive mobile application designed to reduce household food waste by combining digital inventory management, behavioral insights, and financial awareness tools. The app enables users to build a real-time inventory of their groceries through multiple input methods, including receipt scanning using OCR technology and manual item entry. This flexibility ensures accessibility for different types of users and shopping habits.
 
 Once items are registered, the system automatically calculates the estimated remaining shelf life of each product based on purchase date, expiration date, and food category standards. The application continuously monitors these timelines and sends proactive notifications when products are approaching their expiration date. This feature directly addresses one of the main causes of food waste: forgetting items stored in refrigerators or pantries.
 
@@ -24,7 +24,24 @@ Additionally, the system provides personalized food storage recommendations tail
 Through the integration of inventory tracking, predictive alerts, recipe recommendations, financial analytics, and personalized storage guidance, the application does not merely track waste, it actively intervenes in daily routines. The solution promotes sustainable behavior, reduces unnecessary expenses, and supports more efficient household resource management, particularly benefiting large families seeking to optimize both food consumption and economic savings.
 
 ### 1.3 Value Proposition
-(Explain the main value provided to users)
+
+Our application delivers a smart and accessible solution that helps households reduce food waste while saving money and improving daily organization. By transforming traditional grocery management into a proactive, data-driven experience, the app ensures that users maximize the value of every product they purchase.
+
+Unlike conventional reminder apps or generic recipe platforms, this solution integrates inventory tracking, expiration monitoring, financial impact visualization, and personalized storage guidance into a single ecosystem. Users not only receive alerts about expiring items, but also actionable recommendations, such as tailored recipes and preservation tips, that help prevent waste before it happens.
+
+The core value lies in making food waste visible, measurable, and controllable. By converting discarded food into clear economic loss indicators and savings metrics, the app creates immediate awareness of how everyday decisions affect household finances. This economic transparency motivates sustainable habits without requiring drastic lifestyle changes.
+
+Additionally, the platform adapts to users’ contexts by offering climate-sensitive storage recommendations and analyzing individual waste patterns. This personalized approach increases relevance, improves longterm engagement, and supports behavioral change over time.
+
+Ultimately, the app provides three key benefits:
+
+- Economic Value: Reduces unnecessary grocery spending by minimizing spoilage.
+
+- Practical Value: Simplifies food organization through automated tracking and reminders.
+
+- Sustainable Value: Promotes responsible consumption habits that contribute to environmental impact reduction.
+
+By combining financial savings, convenience, and sustainability in one intuitive platform, the application positions itself as a daily use tool that transforms food management from a passive routine into an optimized household strategy.
 
 ### 1.4 Revenue Model (if applicable)
 (Describe how the solution could generate revenue or sustain itself)
@@ -96,7 +113,7 @@ This empathy map illustrates the internal conflict of Carol, a 23 years old Colo
 ## 6. Context Canvas
 
 
-The Context Canvas presents a comprehensive view of the mobile application designed to reduce household food waste in Bogotá by integrating personas, app interactions, and backend services within a real-world usage environment. The canvas connects the identified behavioral problem—poor planning, overbuying, and limited food visibility—with four representative personas whose motivations range from environmental responsibility to economic savings. It defines top features aligned with each persona’s needs, explicitly detailing user interactions such as barcode scanning, notification management, and routine configuration. The app column outlines how the system interacts with device components (camera, local storage, notifications, GPS), what data is stored locally to ensure offline functionality, and how it differentiates itself from existing solutions by combining inventory tracking, financial waste visualization, and predictive analytics. The backend services section specifies cloud storage, analytics engines, and machine learning components required to process consumption patterns and automate food recognition, while also acknowledging technical, regulatory, and performance constraints. Overall, the canvas demonstrates how the solution operates within technological, environmental, and human limitations, ensuring that the proposed app is context-aware, feasible, and aligned with the behavioral realities of its target users.
+The Context Canvas presents a comprehensive view of the mobile application designed to reduce household food waste in Bogotá by integrating personas, app interactions, and backend services within a real-world usage environment. The canvas connects the identified behavioral problem—poor planning, overbuying, and limited food visibility—with four representative personas whose motivations range from environmental responsibility to economic savings. It defines top features aligned with each persona’s needs, explicitly detailing user interactions such as notification management and routine configuration. The app column outlines how the system interacts with device components (camera, local storage, notifications, GPS), what data is stored locally to ensure offline functionality, and how it differentiates itself from existing solutions by combining inventory tracking, financial waste visualization, and predictive analytics. The backend services section specifies cloud storage, analytics engines, and machine learning components required to process consumption patterns and automate food recognition, while also acknowledging technical, regulatory, and performance constraints. Overall, the canvas demonstrates how the solution operates within technological, environmental, and human limitations, ensuring that the proposed app is context-aware, feasible, and aligned with the behavioral realities of its target users.
 
 
 ![Empathy Map - v](https://github.com/user-attachments/assets/d7ac4ca2-bdb9-4f52-a667-541a8b550ae2)
