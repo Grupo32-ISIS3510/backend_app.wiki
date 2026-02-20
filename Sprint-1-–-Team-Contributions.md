@@ -65,3 +65,36 @@ This page documents the individual contributions of each team member for the Spr
 - Contributed to the App Report together with Alejandro and felipe.
 
 ---
+
+# Jesed
+
+### **Responsibilities:**
+- Organize issues, milestones and labels
+- Structure issues and templates on the repository
+- Support design and analysis activities across all micro-sprints
+
+### **Contributions:**
+
+#### MS1 (Optional)
+- Completed the group registration form.
+- Completed the application selection form for the App Report (Ente).
+
+#### MS2
+- Conducted the assigned user interview and wrote its summary.
+- Created a Journey Map together with Felipe.
+- Participated in the prototype video introducing our problem and solution, and explaining bodystomrs represented by Juan, Gabi, Felipe and Miguel.
+
+#### MS3
+- Participated on Divergence and Convergence process.
+- Applied the Four Categories brainstorming technique:  
+  *The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.*
+- Developed my own Empathy Map.
+- Developed one Persona together with Felipe.
+- Developed one Persona by my own.
+
+#### MS4
+- Developed 4 PAS (Problem–Alternative–Solution).
+- Created 8 Business Questions.
+- Contributed to the App Report together with Felipe and Miguel.
+- Sent App Report on BN
+---
