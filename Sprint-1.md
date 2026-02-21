@@ -70,9 +70,10 @@ With strict privacy standards, aggregated and anonymized consumption trend data 
 ---
 
 ## 2. PAS – Problems, Alternatives, and Solutions Diagram
-(Insert the PAS diagram with at least 12 PAS)
 
 ---
+![PAS - Marco 1(1)](https://github.com/user-attachments/assets/b3dac36f-e48e-4f82-bfb6-1a533974aca2)
+
 
 ## 3. Context Canvas
 
