@@ -187,7 +187,7 @@ This type of questions help the business to understand how they can make profit 
 
 ---
 
-### Type * – Impact (Mixed)
+### Type 5 – Impact (Mixed)
 This type of questions is meant to answer more than one topic from the other four types.
 
 | ID | Business Question | Purpose / Decision Supported | Data Source |
