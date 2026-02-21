@@ -124,22 +124,19 @@ This page documents the individual contributions of each team member for the Spr
 - Provided 4 FS functional scenarios for the solution. (FS 4 to 7)
 - Provided 2 QS quality scenarios for the solution (QS 11 and 12)
 ---
-# Jesed
+# Felipe
 
 ### **Responsibilities:**
 - Organize issues, milestones and labels
 - Structure issues and templates on the repository
+- Designer of the group, provide desing thinking skills
 
 ### **Contributions:**
 
-#### MS1 (Optional)
-- Completed the group registration form.
-- Completed the application selection form for the App Report (Ente).
-
 #### MS2
 - Conducted the assigned user interview and wrote its summary.
-- Created a Journey Map together with Felipe.
-- Participated in the prototype video introducing our problem and solution, and explaining bodystomrs represented by Juan, Gabi, Felipe and Miguel.
+- Created a Journey Map together with Jessed.
+- Participated in the prototype video introducing our problem and solution, and explaining bodystomrs represented by Juan, Gabi and Miguel.
 
 #### MS3
 - Participated on Divergence and Convergence process.
@@ -150,7 +147,7 @@ This page documents the individual contributions of each team member for the Spr
 
 #### MS4
 - Developed 2 PAS (Problem–Alternative–Solution).
-- Created 8 Business Questions.
-- Contributed to the App Report together with Felipe and Miguel.
+- Created the context canvas.
+- Contributed to the App Report together with Jessed and Miguel.
 - Sent App Report on BN
 ---
