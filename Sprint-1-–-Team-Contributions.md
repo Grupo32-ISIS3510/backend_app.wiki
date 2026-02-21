@@ -151,3 +151,42 @@ This page documents the individual contributions of each team member for the Spr
 - Contributed to the App Report together with Jessed and Miguel.
 - Sent App Report on BN
 ---
+
+# Jeronimo – Team Member
+
+### **Responsibilities:**
+- Ensure coherence across all deliverables and alignment with the rubric, class material, and monitor feedback.
+- Review and validate that each part of the project fits together and meets the required standards.
+
+---
+
+### **Contributions:**
+
+#### MS1 (Optional)
+- Verified that each subgroup selected the appropriate programming languages for their tasks.
+- Researched and proposed potential apps for the App Report.
+
+#### MS2
+- Conducted a user interview on a specific problem and produced both an audio summary and a written summary.
+- Developed 2 scenarios and 4 insights based on the interview.
+- Participated in the brainstorming session by contributing 3 ideas.
+- Created the first mockup for the idea derived from the interview.
+
+#### MS3
+- Took part in the divergence brainstorming activity, both by proposing 3 ideas and by voting to select the final concept.
+- Created an Empathy Map.
+- Developed one Persona together with Miguel.
+
+#### MS4
+- Developed 2 PAS (Problem–Alternative–Solution).
+- Created 2 Business Questions.
+- Designed the first version of the VD Map.
+
+---
+
+### **End of Sprint 1 – Additional Tasks**
+- Reviewed all business questions, reclassifying 2, modifying 6, add 2, and removing 2.
+- Developed the second version of the VD Map.
+- Added 2 Functional Scenarios.
+
+---
