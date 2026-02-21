@@ -69,27 +69,31 @@ With strict privacy standards, aggregated and anonymized consumption trend data 
 
 ---
 
-## 2. Brainstorming and Decision Process
-
-### 2.1 Brainstorming Process
-(Brief description of brainstorming sessions and evidence: screenshots, notes)
-
-### 2.2 Convergence and Divergence Strategy
-(Explain how the final idea was selected)
+## 2. PAS – Problems, Alternatives, and Solutions Diagram
+(Insert the PAS diagram with at least 12 PAS)
 
 ---
 
-## 3. Personas
+## 3. Context Canvas
 
-### 3.1 Prospective User Personas
+
+The Context Canvas presents a comprehensive view of the mobile application designed to reduce household food waste in Bogotá by integrating personas, app interactions, and backend services within a real-world usage environment. The canvas connects the identified behavioral problem—poor planning, overbuying, and limited food visibility—with four representative personas whose motivations range from environmental responsibility to economic savings. It defines top features aligned with each persona’s needs, explicitly detailing user interactions such as notification management and routine configuration. The app column outlines how the system interacts with device components (camera, local storage, notifications, GPS), what data is stored locally to ensure offline functionality, and how it differentiates itself from existing solutions by combining inventory tracking, financial waste visualization, and predictive analytics. The backend services section specifies cloud storage, analytics engines, and machine learning components required to process consumption patterns and automate food recognition, while also acknowledging technical, regulatory, and performance constraints. Overall, the canvas demonstrates how the solution operates within technological, environmental, and human limitations, ensuring that the proposed app is context-aware, feasible, and aligned with the behavioral realities of its target users.
+
+
+![Empathy Map - v](https://github.com/user-attachments/assets/d7ac4ca2-bdb9-4f52-a667-541a8b550ae2)
+---
+
+## 4. Personas
+
+### 4.1 Prospective User Personas
 (Insert the 3 personas from MS3)
 
-### 3.2 Analytics Persona
+### 4.2 Analytics Persona
 (Insert the analytics persona from MS4)
 
 ---
 
-## 4. Empathy Maps
+## 5. Empathy Maps
 
 #### Empathy Map 1 – User Type / Angie by Juan
 Who is the user? This empathy map represents Angie's experience managing food in a household of five people. It shows how her thoughts, actions, perceptions, and emotions are deeply connected to the challenge of reducing food waste. She thinks about the economic impact of buying food in advance and feels overwhelmed by the mental effort required to plan and control consumption. She sees food slowly becoming overripe and is exposed to grocery promotions that encourage bulk buying. In response, she actively plans her shopping, tries to reuse food, and talks with her children about avoiding waste. Emotionally, she feels frustrated when food is wasted but remains motivated to find better ways to preserve and reuse food. This empathy map highlights that food waste is not caused by carelessness, but by complex routines, changing family habits, and the lack of simple tools to support better food management.
@@ -126,21 +130,8 @@ This empathy map illustrates the internal conflict of Carol, a 23 years old Colo
 
 ---
 
-## 5. PAS – Problems, Alternatives, and Solutions Diagram
-(Insert the PAS diagram with at least 12 PAS)
 
----
-
-## 6. Context Canvas
-
-
-The Context Canvas presents a comprehensive view of the mobile application designed to reduce household food waste in Bogotá by integrating personas, app interactions, and backend services within a real-world usage environment. The canvas connects the identified behavioral problem—poor planning, overbuying, and limited food visibility—with four representative personas whose motivations range from environmental responsibility to economic savings. It defines top features aligned with each persona’s needs, explicitly detailing user interactions such as notification management and routine configuration. The app column outlines how the system interacts with device components (camera, local storage, notifications, GPS), what data is stored locally to ensure offline functionality, and how it differentiates itself from existing solutions by combining inventory tracking, financial waste visualization, and predictive analytics. The backend services section specifies cloud storage, analytics engines, and machine learning components required to process consumption patterns and automate food recognition, while also acknowledging technical, regulatory, and performance constraints. Overall, the canvas demonstrates how the solution operates within technological, environmental, and human limitations, ensuring that the proposed app is context-aware, feasible, and aligned with the behavioral realities of its target users.
-
-
-![Empathy Map - v](https://github.com/user-attachments/assets/d7ac4ca2-bdb9-4f52-a667-541a8b550ae2)
----
-
-## 7. Business Questions
+## 6. Business Questions
 
 ### Type 1 – App's telemetry
 This type of questions is related to crashes, bugs, performance, stability issues, etc.
@@ -197,12 +188,12 @@ This type of questions is meant to answer more than one topic from the other fou
 
 ---
 
-## 8. VD Map
+## 7. VD Map
 (Insert VD Map diagram showing all business questions and data sources)
 
 ---
 
-## 9. Functional Scenarios
+## 8. Functional Scenarios
 
 | ID | User Action | System Response | Execution Context |
 |----|-------------|-----------------|-------------------|
@@ -221,7 +212,7 @@ This type of questions is meant to answer more than one topic from the other fou
 
 ---
 
-## 10. Quality Scenarios
+## 9. Quality Scenarios
 
 | ID | Scenario Name | Quality Attributes Involved | App Status and Context | Changes in the Context (User Action) | System Reaction to the Changes |
 |-----|-----------------------------|-----------------------------|--------------------------------------|----------------------------------------|--------------------------------|
