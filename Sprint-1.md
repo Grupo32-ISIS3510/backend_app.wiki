@@ -201,7 +201,11 @@ This type of questions is meant to answer more than one topic from the other fou
 ---
 
 ## 7. VD Map
-(Insert VD Map diagram showing all business questions and data sources)
+
+<img width="2000" alt="vdd drawio" src="https://github.com/user-attachments/assets/e99021d1-6c7a-4b90-9de8-9a83b9cc45b6" />
+
+
+Link: https://drive.google.com/file/d/1GoQJw6BWN7gntwxgKJMgLfEVGYoWFLqt/view?usp=sharing 
 
 ---
 
