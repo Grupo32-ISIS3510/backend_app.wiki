@@ -148,7 +148,7 @@ This type of questions is related to crashes, bugs, performance, stability issue
 | ID | Business Question | Purpose / Decision Supported | Data Source |
 |----|-------------------|------------------------------|-------------|
 | T1.1 | What is the average response time of the expiration alert system when generating notifications after a product is registered by the user? | Monitor app performance and reliability of alerts to ensure they are delivered in real-time. | App telemetry logs |
-| T1.2 | What is the crash rate of the application when the user attempts to scan a barcode using the camera? | Identify stability issues in the scanning module to prioritize bug fixes. | Crashlytics / Error logs |
+| T1.2 | What is the crash rate of the application when the user attempts to use camera-based food recognition? | Identify stability issues in the food recognition module to prioritize bug fixes. | Crashlytics / Error logs + camera usage events |
 
 ---
 
