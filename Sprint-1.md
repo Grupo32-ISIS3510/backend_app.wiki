@@ -86,10 +86,22 @@ The Context Canvas presents a comprehensive view of the mobile application desig
 ## 4. Personas
 
 ### 4.1 Prospective User Personas
-(Insert the 3 personas from MS3)
+> **Note:** Personas were created following the guidelines explained in Chapter 3.
+
+### Persona 1 - Carol | by Felipe & Jesed
+<img width="1522" height="1636" alt="PersonaAmbientalConscious" src="https://github.com/user-attachments/assets/6faa7df4-681e-42e6-a305-c9ae43f04faf" />
+
+### Persona 2 - Alex | by Jerónimo & Miguel
+<img width="873" height="942" alt="image" src="https://github.com/user-attachments/assets/53db39be-f9a5-4914-b03d-818e14f47c9f" />
+
+
+### Persona 3 - Laura | by Gabriela & Juan
+
+![Empathy Map - Marco 1](https://github.com/user-attachments/assets/2931157c-7ca8-44b1-b0b0-f5e30f0e6a1a)
 
 ### 4.2 Analytics Persona
-(Insert the analytics persona from MS4)
+
+<img width="862" height="934" alt="image" src="https://github.com/user-attachments/assets/47f8654b-15ac-429e-b172-b6fd0e75ff84" />
 
 ---
 
