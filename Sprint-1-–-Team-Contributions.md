@@ -96,3 +96,31 @@ This page documents the individual contributions of each team member for the Spr
 - Contributed to the App Report together with Felipe and Miguel.
 - Sent App Report on BN
 ---
+# Gabriela
+
+### **Responsibilities:**
+- Support design and analysis activities across all micro-sprints  
+- Integrate artifacts into the Sprint 1 Wiki  
+- Ensure consistency and structure of the final report  
+
+
+### **Contributions:**
+
+#### MS2
+- Conducted the assigned user interview and wrote its summary.
+- Created a Journey Map together with Juan.
+- Participated in the Miro boards for the Brainstorming activity.
+- Participated in the prototype video using body storming together with Manuel.
+
+#### MS3
+- Participated in the Miro board for the Divergence and Convergence process.
+- Applied the Four Categories brainstorming technique:  
+  *The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.*
+- Developed my own Empathy Map.
+- Developed one Persona together with Juan.
+
+#### MS4
+- Described the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solution.
+- Provided 4 FS functional scenarios for the solution. (FS 4 to 7)
+- Provided 2 QS quality scenarios for the solution (QS 11 and 12)
+---
