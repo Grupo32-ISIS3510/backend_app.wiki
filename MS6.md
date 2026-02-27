@@ -93,14 +93,7 @@ Encourages responsible consumption habits that contribute to environmental impac
 # 2. UI/UX Design Definition
 
 ## 2.1 Colour Palette
-
-### Primary Colours
-- **Color 1:** #HEXCODE – Explanation
-- **Color 2:** #HEXCODE – Explanation
-
-### Secondary Colours
-- **Supporting colors:** #HEXCODE
-- **Neutral colors (backgrounds/text):** #HEXCODE
+![Color Palette](https://github.com/user-attachments/assets/224d2447-d59f-4087-9ee1-73f8f1d1dd40)
 
 ### Rationale
 Explain:
