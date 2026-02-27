@@ -155,7 +155,7 @@ Explain how visual elements:
   - Home
   - Navigation
   - Core functionality screen
-- Link (if applicable):
+- Link (if applicable): [Prototype Second Serving](https://www.figma.com/design/4rLP7PUBVIgC5Egeb2fJC3/Second-Serving---UI-Design?node-id=0-1&t=X57paTgrMaShHFEF-1)
 
 ### Design Decisions
 Explain:
