@@ -150,11 +150,12 @@ Explain how visual elements:
 - Key screens included:
 
 ### High-Fidelity Prototype
-- Tool used:
+- Tool used: Figma
 - Main screens:
   - Home
-  - Navigation
-  - Core functionality screen
+  - Pantry
+  - Chef
+  - Profile
 - Link (if applicable): [Prototype Second Serving](https://www.figma.com/design/4rLP7PUBVIgC5Egeb2fJC3/Second-Serving---UI-Design?node-id=0-1&t=X57paTgrMaShHFEF-1)
 
 ### Design Decisions
