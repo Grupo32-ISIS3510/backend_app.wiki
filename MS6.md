@@ -1,1 +1,190 @@
-ms6
+# 1. Value Proposition
+
+## 1.1 Problem Overview
+
+Food waste at household level in Bogotá represents a significant economic and environmental challenge. According to the National Planning Department (DNP), 34% of the food produced in Colombia is lost, equivalent to nearly 10 million tons per year. Additionally, food loss and waste generate approximately 8% of the country's greenhouse gas emissions, contributing directly to climate change and resource inefficiency.
+
+At household level, food waste is mainly caused by poor meal planning, overbuying, forgotten items stored in refrigerators or pantries, and inadequate storage practices. These behaviors not only increase environmental impact but also result in unnecessary financial losses for families.
+
+Reducing household food waste therefore has a dual impact:
+- Improving environmental sustainability by lowering emissions and resource waste.
+- Helping families save money through better food management.
+
+---
+
+## 1.2 Target Users
+
+**Primary Users:**
+- Families in urban areas (especially medium to large households)
+- Budget-conscious households
+- Individuals interested in sustainability
+
+**Secondary Users:**
+- Young professionals managing their own groceries
+- Students living independently
+- Environmentally conscious consumers
+
+**Key User Characteristics:**
+- Regular grocery shoppers
+- Limited time for meal planning
+- Interest in saving money
+- Moderate familiarity with mobile applications
+
+---
+
+## 1.3 Existing Solutions
+
+Current alternatives include:
+- Basic reminder apps
+- Generic recipe platforms
+- Manual budgeting tools
+- Simple grocery list applications
+
+### Limitations of Existing Solutions:
+- They do not integrate real-time food inventory tracking.
+- They fail to connect expiration monitoring with actionable solutions.
+- They rarely translate food waste into financial impact.
+- They lack personalization based on user habits or climate conditions.
+
+### Identified Gap:
+There is not a single integrated platform that combines inventory management, predictive alerts, financial awareness, and personalized behavioral insights into one accessible ecosystem focused specifically on reducing household food waste.
+
+---
+
+## 1.4 Our Value Proposition
+
+Our application delivers a smart, accessible, and proactive solution that helps households reduce food waste while saving money and improving daily organization.
+
+Unlike conventional reminder apps or recipe platforms, this solution integrates:
+
+- Real-time grocery inventory tracking  
+- Automatic expiration monitoring  
+- Smart recipe recommendations based on soon-to-expire ingredients  
+- Financial impact visualization  
+- Personalized storage guidance adapted to climate conditions  
+
+The core value of the application lies in making food waste visible, measurable, and controllable. By translating discarded food into clear economic loss indicators and savings metrics, users gain immediate awareness of how everyday decisions impact their household budget.
+
+Instead of simply notifying users about expiring products, the app provides actionable solutions that encourage proactive consumption. This shifts the focus from reactive disposal to preventive management.
+
+Additionally, the platform adapts to each user’s behavior patterns and environment, increasing long-term engagement and supporting sustainable habit formation without requiring drastic lifestyle changes.
+
+---
+
+## Value Proposition Statement
+
+The application transforms household food management into a proactive, data-driven system that reduces waste, saves money, and promotes sustainable consumption. By combining smart tracking, predictive alerts, financial transparency, and personalized recommendations, the app empowers families to maximize the value of every product they purchase.
+
+---
+
+## Core Benefits
+
+### 1. Economic Value
+Reduces unnecessary grocery spending by minimizing food spoilage and improving consumption planning.
+
+### 2. Practical Value
+Simplifies household organization through automated tracking, smart reminders, and recipe suggestions.
+
+### 3. Sustainable Value
+Encourages responsible consumption habits that contribute to environmental impact reduction.
+
+---
+
+# 2. UI/UX Design Definition
+
+## 2.1 Colour Palette
+
+### Primary Colours
+- **Color 1:** #HEXCODE – Explanation
+- **Color 2:** #HEXCODE – Explanation
+
+### Secondary Colours
+- **Supporting colors:** #HEXCODE
+- **Neutral colors (backgrounds/text):** #HEXCODE
+
+### Rationale
+Explain:
+- Emotional intention (trust, calmness, energy, etc.)
+- Accessibility considerations (contrast ratios, readability)
+- Brand alignment
+
+---
+
+## 2.2 Typography (Fonts)
+
+### Primary Font
+- **Font name:**
+- **Usage:** (headings, titles, buttons)
+- **Reason for selection:**
+
+### Secondary Font
+- **Font name:**
+- **Usage:** (body text, captions)
+- **Reason for selection:**
+
+### Accessibility Considerations
+- Font size hierarchy
+- Line spacing
+- Readability for target users
+
+---
+
+## 2.3 Icons and Images
+
+### Icon Style
+- Style type (outline / filled / minimal / rounded)
+- Consistency strategy
+- Source (custom / system-based / library)
+
+### Image Style
+- Photography / Illustrations / Minimal graphics
+- Tone (friendly, professional, realistic, etc.)
+- Purpose (guide, inform, emotional connection)
+
+### Rationale
+Explain how visual elements:
+- Support usability
+- Improve recognition
+- Reduce cognitive load
+
+---
+
+## 2.4 UI Prototype
+
+### Low-Fidelity Prototype
+- Description:
+- Purpose:
+- Key screens included:
+
+### High-Fidelity Prototype
+- Tool used:
+- Main screens:
+  - Home
+  - Navigation
+  - Core functionality screen
+- Link (if applicable):
+
+### Design Decisions
+Explain:
+- Layout structure
+- Information hierarchy
+- Interaction feedback
+
+---
+
+## 2.5 Navigational Patterns
+
+### Navigation Type
+- Bottom navigation / Hamburger menu / Tab navigation / Hybrid
+- Reason for selection
+
+### User Flow
+- Entry point:
+- Main task flow:
+- Exit or confirmation flow:
+
+### Usability Considerations
+- Minimized steps
+- Clear feedback
+- Error prevention
+- Consistency across screens
