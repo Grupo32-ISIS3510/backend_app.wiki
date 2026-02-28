@@ -160,9 +160,9 @@ Encourages responsible consumption habits that contribute to environmental impac
 - Link (if applicable): [Prototype Second Serving](https://www.figma.com/design/4rLP7PUBVIgC5Egeb2fJC3/Second-Serving---UI-Design?node-id=0-1&t=X57paTgrMaShHFEF-1)
 
 ### Design Decisions
-- Layout structure
-- Information hierarchy
-- Interaction feedback
+- Layout structure: The application utilizes a card-based grid system to organize the digital inventory and proactive tools efficiently. By employing a responsive layout with strategic white space, the interface remains uncluttered across various mobile devices. This structured approach ensures that complex data, such as waste patterns and financial reports, is presented in a modular and scannable format, allowing users to navigate between inventory management and sustainable recipe suggestions without visual fatigue.
+- Information hierarchy: A clear visual scale prioritizes items nearing expiration, using bold typography and high-contrast colors from the brand palette to direct immediate attention. Primary actions, such as adding groceries or viewing savings, are emphasized through distinct visual weight, while secondary metadata remains subtle. This hierarchy relies on recognition rather than recall, ensuring that users can instantly identify urgent tasks and key financial insights within their household food management flow.
+- Interaction feedback: The system provides immediate confirmation for every user action, such as logging food or marking items as wasted, to ensure reliability and trust. Visual cues, including smooth transitions and color-coded status updates (Success, Warning, and Error), offer real-time guidance on food freshness and system state. This continuous feedback loop reinforces positive behavioral changes and reduces cognitive load by clearly communicating the impact of the user’s interactions with the platform.
 
 ---
 
