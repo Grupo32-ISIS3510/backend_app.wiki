@@ -96,10 +96,13 @@ Encourages responsible consumption habits that contribute to environmental impac
 ![Color Palette](https://github.com/user-attachments/assets/224d2447-d59f-4087-9ee1-73f8f1d1dd40)
 
 ### Rationale
-Explain:
-- Emotional intention (trust, calmness, energy, etc.)
-- Accessibility considerations (contrast ratios, readability)
-- Brand alignment
+- Emotional intention is trust, calmness and enviromental: The palette is anchored by a Primary Green range, which is universally associated with sustainability, freshness, and environmental care. The inclusion of soft Secondary earthy tones (oranges and browns) creates a grounded, kitchen-friendly atmosphere that evokes a sense of home and warmth.
+- Accessibility considerations (contrast ratios, readability):
+   - The palette follows a numerical scale (50–900), allowing for clear differentiation between background colors (low numbers) and text or interactive elements (high numbers).
+   - High-contrast tones (800–900) in the Gray and Primary scales ensure that typography remains readable for all users, meeting standard WCAG contrast requirements.
+   - The Success (Green), Warning (Orange/Yellow), and Error (Red) scales provide clear, color-coded feedback that is intuitive, helping users quickly identify the status of their food (e.g., "Expiring Soon" vs. "Expired").
+
+- Brand alignment: The overall "natural" color harmony reinforces the app’s identity as a bridge between technology and responsible, conscious consumption and the selection of greens directly reflects the mission to reduce food waste and support environmental sustainability.
 
 ---
 
@@ -134,7 +137,6 @@ Explain:
 - Purpose: Descriptive imagery that supplements text, making the content easier to digest.
 
 ### Rationale
-Explain how visual elements:
 - Support usability: Consistent iconography and clear imagery act as "visual signposts." By using a minimal style, we ensure that the interface remains uncluttered, allowing users to navigate the application intuitively without needing extensive written instructions.
 - Improve recognition: The human brain processes images significantly faster than text. By using minimalism on photography/illustrations, the system relies on recognition rather than recall. Users can identify features at a glance based on previous digital experiences.
 - Reduce cognitive load: A minimalist and rounded design language reduces "visual noise." By simplifying complex data into clean illustrations and organized layouts, we prevent the user from feeling overwhelmed. This allows them to focus their mental energy on completing tasks efficiently rather than deciphering the interface
@@ -158,7 +160,6 @@ Explain how visual elements:
 - Link (if applicable): [Prototype Second Serving](https://www.figma.com/design/4rLP7PUBVIgC5Egeb2fJC3/Second-Serving---UI-Design?node-id=0-1&t=X57paTgrMaShHFEF-1)
 
 ### Design Decisions
-Explain:
 - Layout structure
 - Information hierarchy
 - Interaction feedback
