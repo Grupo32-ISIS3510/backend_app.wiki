@@ -125,20 +125,19 @@ Explain:
 ## 2.3 Icons and Images
 
 ### Icon Style
-- Style type (outline / filled / minimal / rounded)
-- Consistency strategy
-- Source (custom / system-based / library)
+- Style type: Minimalist and rounded
+- Source: Google Fonts
 
 ### Image Style
-- Photography / Illustrations / Minimal graphics
-- Tone (friendly, professional, realistic, etc.)
-- Purpose (guide, inform, emotional connection)
+- Photography and Illustrations
+- Tone friendly and professional. Using minimalism.
+- Purpose: Descriptive imagery that supplements text, making the content easier to digest.
 
 ### Rationale
 Explain how visual elements:
-- Support usability
-- Improve recognition
-- Reduce cognitive load
+- Support usability: Consistent iconography and clear imagery act as "visual signposts." By using a minimal style, we ensure that the interface remains uncluttered, allowing users to navigate the application intuitively without needing extensive written instructions.
+- Improve recognition: The human brain processes images significantly faster than text. By using minimalism on photography/illustrations, the system relies on recognition rather than recall. Users can identify features at a glance based on previous digital experiences.
+- Reduce cognitive load: A minimalist and rounded design language reduces "visual noise." By simplifying complex data into clean illustrations and organized layouts, we prevent the user from feeling overwhelmed. This allows them to focus their mental energy on completing tasks efficiently rather than deciphering the interface
 
 ---
 
