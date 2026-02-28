@@ -171,16 +171,75 @@ Encourages responsible consumption habits that contribute to environmental impac
 ## 2.5 Navigational Patterns
 
 ### Navigation Type
-- Bottom navigation / Hamburger menu / Tab navigation / Hybrid
-- Reason for selection
+
+The application employs a **hybrid navigation model** combining bottom navigation, tab navigation, and modal screens to ensure intuitive and efficient user interaction.
+
+- **Bottom Navigation Bar:**  
+  Located at the bottom of the screen for easy thumb access, it provides persistent access to the four core sections of the app:
+  - **Home:** Dashboard with summary of expiring items, money saved, CO2 avoided, and quick actions.
+  - **Pantry:** Digital inventory of all food items, with options to add, view, and manage products.
+  - **Chef:** Recipe suggestions based on current inventory, especially items close to expiration.
+  - **Profile:** User settings, preferences, and account management.
+
+- **Tab Navigation:**  
+  Within the Pantry section, tabs allow users to filter items efficiently:
+  - **All items:** Complete list of inventoried products.
+  - **Expiring soon:** Items that need immediate attention.
+  - **Consumed:** History of consumed items (optional, depending on design).
+
+- **Modal Screens:**  
+  For focused tasks, modal overlays are used to avoid losing context:
+  - **Scanning screen:** Camera-based food recognition.
+  - **Add item manually:** Form for manual entry.
+  - **Recipe details:** Full recipe view with instructions.
+
+**Reason for selection:**  
+Bottom navigation ensures that core features are always one tap away, reducing cognitive load. Tabs within Pantry allow quick filtering without navigating away. Modal screens keep the user focused on the current task while preserving the underlying navigation state.
+
+---
 
 ### User Flow
-- Entry point:
-- Main task flow:
-- Exit or confirmation flow:
+
+To illustrate the navigation logic, here is the primary flow for adding a new item to the inventory:
+
+- **Entry point:**  
+  The user launches the app and lands on the **Home** screen, where they see an overview of expiring items and savings. From there, they can tap the **Pantry** icon in the bottom navigation bar.
+
+- **Main task flow:**  
+  1. **Pantry screen:** The user views their current inventory. To add a new item, they tap the floating action button (**+**).  
+  2. **Add options:** A modal appears with two choices: **Scan with camera** or **Enter manually**.  
+  3. **Scanning:** If the user selects scan, the camera opens. The app detects food items (e.g., milk, tomatoes) and displays a preview list.  
+  4. **Confirmation:** The user selects the correct items and confirms the details (expiration date, quantity).  
+  5. **Inventory update:** The items are added to the inventory, and the user returns to the Pantry screen with the updated list.
+
+- **Exit or confirmation flow:**  
+  After successful addition, a brief success message (toast) appears: *"Items added to pantry"*. The user remains in the Pantry screen, ready to continue managing their inventory.
+
+---
 
 ### Usability Considerations
-- Minimized steps
-- Clear feedback
-- Error prevention
-- Consistency across screens
+
+The navigation design incorporates key usability principles to enhance the user experience:
+
+- **Minimized steps:**  
+  - Scanning reduces manual entry to a single confirmation step.  
+  - Floating action buttons provide direct access to primary actions.  
+  - Bottom navigation eliminates the need for back buttons to switch sections.
+
+- **Clear feedback:**  
+  - Every user action (add, delete, consume) triggers immediate visual feedback (toast messages, color changes).  
+  - Items approaching expiration are color-coded (green: fresh, yellow: soon, red: expiring today).  
+  - Loading indicators appear during scanning or data synchronization.
+
+- **Error prevention:**  
+  - Before deleting an item, a confirmation dialog prevents accidental loss.  
+  - Expiration dates are validated to avoid past dates.  
+  - If scanning fails, the app offers manual entry as a fallback.
+
+- **Consistency across screens:**  
+  - All primary action buttons use the same green color (#379634).  
+  - Delete actions consistently use red (#F04438).  
+  - Bottom navigation icons remain in the same order throughout the app.  
+  - Typography hierarchy (headings, body, captions) is uniform across all sections.
+
+These patterns ensure that users can navigate the app effortlessly, focus on their goals, and build confidence in using the tool daily.
