@@ -146,8 +146,10 @@ Encourages responsible consumption habits that contribute to environmental impac
 ## 2.4 UI Prototype
 
 ### Low-Fidelity Prototype
-- Description:
-- Purpose:
+- Description: A low-fidelity UI prototype presented as a draft wireframe board. Screens are simplified using basic shapes, placeholders, short labels, and generic icons. It does not focus on visual polish; its goal is to communicate layout, hierarchy, and user flow.
+
+- Purpose: Quickly validate whether the app supports the value proposition of reducing household food waste, saving money, and improving daily organization. It is used to test the main user flows, confirm the information architecture and content placement across screens, and check visual hierarchy to ensure users notice the most important elements first. It also ensures consistency with the UI/UX definition, including green tones for trust and sustainability, clear Success/Warning/Error feedback, readable Montserrat/Roboto typography, and minimalist rounded icons. Finally, it helps identify usability issues early, such as unnecessary steps, unclear labels, or cognitive overload, before moving to a high-fidelity prototype.
+
 - Key screens included:
 
 ### High-Fidelity Prototype
