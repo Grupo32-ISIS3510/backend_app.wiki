@@ -106,19 +106,19 @@ Explain:
 ## 2.2 Typography (Fonts)
 
 ### Primary Font
-- **Font name:**
-- **Usage:** (headings, titles, buttons)
-- **Reason for selection:**
+- **Font name:** Roboto
+- **Usage:** (headings, titles, buttons) Body text, captions, descriptions, and supporting information
+- **Reason for selection:** Roboto was chosen for body text due to its high legibility and optimization for digital screens. Designed specifically for user interfaces, it performs well at smaller sizes and in dense content areas. Its neutral and balanced character ensures readability while allowing the primary font (Montserrat) to maintain visual hierarchy and emphasis.
 
 ### Secondary Font
-- **Font name:**
-- **Usage:** (body text, captions)
-- **Reason for selection:**
+- **Font name:** Montserrat
+- **Usage:** (body text, captions) Headings, section titles, buttons, and key interface elements
+- **Reason for selection:** Montserrat was selected as the primary font because of its geometric structure and strong visual presence, which makes it highly effective for establishing hierarchy in the interface. Its modern and clean aesthetic aligns well with contemporary mobile app design, helping the app feel structured, professional, and visually consistent. The slightly wider letterforms enhance clarity in titles and call-to-action elements without overwhelming the layout.
 
 ### Accessibility Considerations
-- Font size hierarchy
-- Line spacing
-- Readability for target users
+- Font size hierarchy: A clear typographic scale is implemented to reinforce hierarchy and readability. Headings use larger weights and sizes (e.g., 24–32px), subheadings are moderately scaled (18–22px), and body text remains within an accessible range (14–16px) to ensure clarity across devices.
+- Line spacing: Body text maintains a line-height of approximately 1.4–1.6 to improve scanning and reduce visual fatigue, especially on mobile screens.
+- Readability for target users: Both Montserrat and Roboto are sans-serif fonts optimized for screen display, ensuring high contrast, clean letterforms, and good legibility for users across different age groups and device resolutions. The combination supports accessibility best practices by avoiding overly decorative typography and maintaining consistent visual rhythm.
 
 ---
 
