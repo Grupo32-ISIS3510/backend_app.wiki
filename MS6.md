@@ -150,7 +150,8 @@ Encourages responsible consumption habits that contribute to environmental impac
 
 - Purpose: Quickly validate whether the app supports the value proposition of reducing household food waste, saving money, and improving daily organization. It is used to test the main user flows, confirm the information architecture and content placement across screens, and check visual hierarchy to ensure users notice the most important elements first. It also ensures consistency with the UI/UX definition, including green tones for trust and sustainability, clear Success/Warning/Error feedback, readable Montserrat/Roboto typography, and minimalist rounded icons. Finally, it helps identify usability issues early, such as unnecessary steps, unclear labels, or cognitive overload, before moving to a high-fidelity prototype.
 
-- Key screens included:
+- Key screens included: https://miro.com/welcomeonboard/b1dJZVBCd25PUEVnZTdsU3VDMzAyWS9hY2VhYXRBRDFKY3hCZ0loby82QldsTWFIbnozT2RrT3RDWm55T3dSUlB1RlFjanAwUis3RnZnREFpQVZVcms1TDNCR25kWVlrMjNjQmtKZEFQazc2T3BKYk9tdTYxUDNBN0FmV2RGSHJyVmtkMG5hNDA3dVlncnBvRVB2ZXBnPT0hdjE=?share_link_id=64714190335
+
 
 ### High-Fidelity Prototype
 - Tool used: Figma
