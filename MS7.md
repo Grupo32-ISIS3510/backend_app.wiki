@@ -35,13 +35,31 @@ At this point, all important UI/UX aspects have been defined (colour palette, fo
 ### 2.1 UI/UX Design System
 
 #### Colour Palette
-<!-- TODO: Add colour palette with rationale -->
+<img width="783" height="292" alt="imagen" src="https://github.com/user-attachments/assets/36dd3458-729d-4c82-8773-60a29742e908" />
+The color palette of Second Serving was selected to visually communicate sustainability, freshness, and food awareness while maintaining a warm and approachable user experience. The different shades of green (#386641, #6a994e, #a7c957) represent nature, freshness, and environmental responsibility, reinforcing the app’s goal of reducing food waste and promoting sustainable consumption habits. The neutral beige tone (#f2e8cf) provides visual balance and creates a clean, soft background that improves readability and usability across the interface. Finally, the orange accent (#eb5e28) introduces warmth and energy, symbolizing food, action, and urgency—particularly useful for highlighting important elements such as expiring items or alerts. Together, this palette creates a visual identity that connects sustainability with everyday food management while maintaining a friendly and modern aesthetic.
 
 #### Fonts
 <!-- TODO: Add font choices -->
+<img width="417" height="628" alt="imagen" src="https://github.com/user-attachments/assets/1cda939c-2bf1-4230-943b-09932a1f43da" />
+
+### Primary Font
+- **Font name:** Roboto
+- **Usage:** (headings, titles, buttons) Body text, captions, descriptions, and supporting information
+- **Reason for selection:** Roboto was chosen for body text due to its high legibility and optimization for digital screens. Designed specifically for user interfaces, it performs well at smaller sizes and in dense content areas. Its neutral and balanced character ensures readability while allowing the primary font (Montserrat) to maintain visual hierarchy and emphasis.
+
+### Secondary Font
+- **Font name:** Montserrat
+- **Usage:** (body text, captions) Headings, section titles, buttons, and key interface elements
+- **Reason for selection:** Montserrat was selected as the primary font because of its geometric structure and strong visual presence, which makes it highly effective for establishing hierarchy in the interface. Its modern and clean aesthetic aligns well with contemporary mobile app design, helping the app feel structured, professional, and visually consistent. The slightly wider letterforms enhance clarity in titles and call-to-action elements without overwhelming the layout.
+
+The typography of Second Serving combines Roboto and Montserrat to create a modern, clear, and user-friendly visual identity. Roboto is used as the primary font for body text and interface elements because of its high readability on digital screens and its balanced geometric structure, which makes it ideal for mobile applications where clarity and usability are essential. Montserrat, on the other hand, is used for headings and titles due to its bold and distinctive style, helping key information stand out while giving the app a modern and approachable personality. Together, these fonts create a clear visual hierarchy that improves readability and enhances the overall user experience, ensuring that users can quickly understand information such as notifications, food inventory, and expiration alerts.
+
 
 #### Icons
 <!-- TODO: Add icon set description -->
+<img width="781" height="248" alt="imagen" src="https://github.com/user-attachments/assets/ceb3c788-541c-4973-8b99-3a1ad793e3d7" />
+
+The footer icons of Second Serving were selected to provide clear and intuitive navigation across the main sections of the application. Each icon represents a core functionality of the app—such as the home dashboard, food inventory, recipes or meal suggestions, and analytics or insights—allowing users to quickly access the most important features with minimal cognitive effort. The icons follow a simple and modern visual style that aligns with the overall design language of the app and ensures consistency with the color palette and typography. By using recognizable symbols and maintaining visual simplicity, the footer navigation supports usability and accessibility, helping users easily understand where they are in the application and move efficiently between key tasks related to food management and waste reduction.
 
 #### Images & Illustrations
 <!-- TODO: Add illustration style description -->
