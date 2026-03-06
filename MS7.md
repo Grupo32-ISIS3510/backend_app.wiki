@@ -59,13 +59,90 @@ The typography of Second Serving combines Roboto and Montserrat to create a mode
 <!-- TODO: Add icon set description -->
 <img width="781" height="248" alt="imagen" src="https://github.com/user-attachments/assets/ceb3c788-541c-4973-8b99-3a1ad793e3d7" />
 
-The footer icons of Second Serving were selected to provide clear and intuitive navigation across the main sections of the application. Each icon represents a core functionality of the app—such as the home dashboard, food inventory, recipes or meal suggestions, and analytics or insights—allowing users to quickly access the most important features with minimal cognitive effort. The icons follow a simple and modern visual style that aligns with the overall design language of the app and ensures consistency with the color palette and typography. By using recognizable symbols and maintaining visual simplicity, the footer navigation supports usability and accessibility, helping users easily understand where they are in the application and move efficiently between key tasks related to food management and waste reduction.
+The footer icons of Second Serving were selected to provide clear and intuitive navigation across the main sections of the application. Each icon represents a core functionality of the app—such as the home dashboard, food inventory, recipes or meal suggestions, and the users profile allowing users to quickly access the most important features with minimal cognitive effort. The icons follow a simple and modern visual style that aligns with the overall design language of the app and ensures consistency with the color palette and typography. By using recognizable symbols and maintaining visual simplicity, the footer navigation supports usability and accessibility, helping users easily understand where they are in the application and move efficiently between key tasks related to food management and waste reduction.
 
 #### Images & Illustrations
 <!-- TODO: Add illustration style description -->
+<img width="411" height="611" alt="imagen" src="https://github.com/user-attachments/assets/dd05027f-644c-4bd5-91d7-72cdd2f72ba3" />
+<img width="278" height="444" alt="imagen" src="https://github.com/user-attachments/assets/cef72a4f-1b16-4f6a-9848-5d04c9f0c5ce" />
+<img width="288" height="370" alt="imagen" src="https://github.com/user-attachments/assets/eaa6670c-2dd0-42a7-b45b-2b84efe316f0" />
+
+The illustrations and images used in Second Serving were chosen to create a friendly, intuitive, and food-centered visual experience. The onboarding illustrations use a simple flat style with warm colors and recognizable grocery items to clearly communicate core actions such as scanning products and managing food inventory. These visuals help new users quickly understand how the app works without relying heavily on text. For the product and recipe sections, realistic food photography is used to make ingredients and meals visually appealing and easy to recognize. This combination of playful illustrations and clean food images helps maintain a balance between approachability and clarity, reinforcing the app’s focus on everyday food management while making the interface engaging and easy to navigate.
+
 
 #### Navigational Patterns
 <!-- TODO: Add navigation pattern description (e.g., bottom tab bar, stack navigation) -->
+The application employs a **hybrid navigation model** combining bottom navigation, tab navigation, and modal screens to ensure intuitive and efficient user interaction.
+
+- **Bottom Navigation Bar:**  
+  Located at the bottom of the screen for easy thumb access, it provides persistent access to the four core sections of the app:
+  - **Home:** Dashboard with summary of expiring items, money saved, CO2 avoided, and quick actions.
+  - **Pantry:** Digital inventory of all food items, with options to add, view, and manage products.
+  - **Chef:** Recipe suggestions based on current inventory, especially items close to expiration.
+  - **Profile:** User settings, preferences, and account management.
+
+- **Tab Navigation:**  
+  Within the Pantry section, tabs allow users to filter items efficiently:
+  - **All items:** Complete list of inventoried products.
+  - **Expiring soon:** Items that need immediate attention.
+  - **Consumed:** History of consumed items (optional, depending on design).
+
+- **Modal Screens:**  
+  For focused tasks, modal overlays are used to avoid losing context:
+  - **Scanning screen:** Camera-based food recognition.
+  - **Add item manually:** Form for manual entry.
+  - **Recipe details:** Full recipe view with instructions.
+
+**Reason for selection:**  
+Bottom navigation ensures that core features are always one tap away, reducing cognitive load. Tabs within Pantry allow quick filtering without navigating away. Modal screens keep the user focused on the current task while preserving the underlying navigation state.
+
+---
+
+### User Flow
+
+To illustrate the navigation logic, here is the primary flow for adding a new item to the inventory:
+
+- **Entry point:**  
+  The user launches the app and lands on the **Home** screen, where they see an overview of expiring items and savings. From there, they can tap the **Pantry** icon in the bottom navigation bar.
+
+- **Main task flow:**  
+  1. **Pantry screen:** The user views their current inventory. To add a new item, they tap the floating action button (**+**).  
+  2. **Add options:** A modal appears with two choices: **Scan with camera** or **Enter manually**.  
+  3. **Scanning:** If the user selects scan, the camera opens. The app detects food items (e.g., milk, tomatoes) and displays a preview list.  
+  4. **Confirmation:** The user selects the correct items and confirms the details (expiration date, quantity).  
+  5. **Inventory update:** The items are added to the inventory, and the user returns to the Pantry screen with the updated list.
+
+- **Exit or confirmation flow:**  
+  After successful addition, a brief success message (toast) appears: *"Items added to pantry"*. The user remains in the Pantry screen, ready to continue managing their inventory.
+
+---
+
+### Usability Considerations
+
+The navigation design incorporates key usability principles to enhance the user experience:
+
+- **Minimized steps:**  
+  - Scanning reduces manual entry to a single confirmation step.  
+  - Floating action buttons provide direct access to primary actions.  
+  - Bottom navigation eliminates the need for back buttons to switch sections.
+
+- **Clear feedback:**  
+  - Every user action (add, delete, consume) triggers immediate visual feedback (toast messages, color changes).  
+  - Items approaching expiration are color-coded (green: fresh, yellow: soon, red: expiring today).  
+  - Loading indicators appear during scanning or data synchronization.
+
+- **Error prevention:**  
+  - Before deleting an item, a confirmation dialog prevents accidental loss.  
+  - Expiration dates are validated to avoid past dates.  
+  - If scanning fails, the app offers manual entry as a fallback.
+
+- **Consistency across screens:**  
+  - All primary action buttons use the same green color (#379634).  
+  - Delete actions consistently use red (#F04438).  
+  - Bottom navigation icons remain in the same order throughout the app.  
+  - Typography hierarchy (headings, body, captions) is uniform across all sections.
+
+These patterns ensure that users can navigate the app effortlessly, focus on their goals, and build confidence in using the tool daily.
 
 ---
 
