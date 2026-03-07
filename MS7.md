@@ -148,7 +148,8 @@ These patterns ensure that users can navigate the app effortlessly, focus on the
 
 ### 2.2 Mockup Views
 
-<img width="412" height="917" alt="Splash screen" src="https://github.com/user-attachments/assets/108aacba-9229-464e-99a4-aad93b173c8c" />
+<img width="412" height="917" alt="Splash screen(1)" src="https://github.com/user-attachments/assets/9cd4b4be-66b5-4826-9444-227206507839" />
+
 
 #### Views 1–2: Onboarding & Login (Felipe)
 <!-- TODO: Add mockup images -->
