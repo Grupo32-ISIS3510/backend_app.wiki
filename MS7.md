@@ -148,8 +148,22 @@ These patterns ensure that users can navigate the app effortlessly, focus on the
 
 ### 2.2 Mockup Views
 
+<img width="412" height="917" alt="Splash screen" src="https://github.com/user-attachments/assets/108aacba-9229-464e-99a4-aad93b173c8c" />
+
 #### Views 1–2: Onboarding & Login (Felipe)
 <!-- TODO: Add mockup images -->
+<img width="412" height="917" alt="Onboarding screen" src="https://github.com/user-attachments/assets/50ebe620-6ef9-484a-81c1-5ed87a18f5de" />
+<img width="412" height="917" alt="Create Account-1" src="https://github.com/user-attachments/assets/505e67a3-c524-4a7a-8bd3-1e15276306fd" />
+<img width="412" height="917" alt="Create Account-2" src="https://github.com/user-attachments/assets/e88c25ac-95e1-4ee6-aec0-2602b6663a02" />
+<img width="412" height="917" alt="Create Account-2(1)" src="https://github.com/user-attachments/assets/634a6f8b-631f-4a67-b1e5-7cd624cb7fb5" />
+<img width="412" height="917" alt="Onboarding screen-1" src="https://github.com/user-attachments/assets/a9cca3a9-3152-44a8-8833-160b6fb89e27" />
+<img width="412" height="917" alt="Onboarding screen-2" src="https://github.com/user-attachments/assets/c5a18fc9-fdec-49d2-ab96-9964630fb8b0" />
+<img width="412" height="917" alt="Onboarding screen-3" src="https://github.com/user-attachments/assets/05c24dad-3741-4e29-8de6-f71ba423b960" />
+
+
+
+
+
 
 ---
 
