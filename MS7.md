@@ -169,26 +169,33 @@ These patterns ensure that users can navigate the app effortlessly, focus on the
 ---
 
 #### Views 3–4: Home Dashboard & Notifications (Jesed)
-<!-- TODO: Add mockup images -->
+<img width="706" height="1600" alt="image" src="https://github.com/user-attachments/assets/4bc4d89f-44f4-4bd8-ae87-61eaff6b326e" />
+<img width="706" height="1600" alt="image" src="https://github.com/user-attachments/assets/9cdba36f-7944-4daf-98e6-1e8051bb3b80" />
 
 ---
 
 #### Views 5–6: Add Food Item & Inventory List (Gabriela)
-<!-- TODO: Add mockup images -->
+<img width="590" height="1600" alt="image" src="https://github.com/user-attachments/assets/ee5a5140-55af-4200-9a66-48328e8b8fd7" />
+<img width="706" height="1600" alt="image" src="https://github.com/user-attachments/assets/6d6cd40d-16ae-4f2c-a912-d1ad54186946" />
 
 ---
 
 #### Views 7–8: Food Detail & Preservation Tips (Juan)
-<!-- TODO: Add mockup images -->
+<img width="592" height="1600" alt="image" src="https://github.com/user-attachments/assets/70ee2de8-7a91-42f5-9fc2-06bb4b719b27" />
+<img width="498" height="1600" alt="image" src="https://github.com/user-attachments/assets/382c00b1-4071-4048-8f16-cd02089b560c" />
+
 
 ---
 
 #### Views 9–10: Recipe Suggestions & Recipe Detail (Jerónimo)
-<!-- TODO: Add mockup images -->
+<img width="417" height="1600" alt="image" src="https://github.com/user-attachments/assets/98d924fe-a18a-4a7b-803a-a36c655a6be7" />
+<img width="555" height="1600" alt="image" src="https://github.com/user-attachments/assets/99f82594-6934-4dcc-93b2-121c7b3a3d14" />
+
 
 ---
 
 #### Views 11–12: Waste Reports & Profile/Settings (Miguel)
-<!-- TODO: Add mockup images -->
+<img width="706" height="1600" alt="image" src="https://github.com/user-attachments/assets/1a623c89-43f6-41f9-903f-59e2f708c980" />
+<img width="584" height="1600" alt="image" src="https://github.com/user-attachments/assets/38bb10c3-cfb3-458a-9a44-38fe22a3f6d3" />
 
 ---
