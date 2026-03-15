@@ -16,21 +16,18 @@
 
 ### 2.2 Pipeline Description
 
-The analytics pipeline collects user interaction events from both 
-mobile platforms (Kotlin/Android and Flutter), sends them to the 
-backend, processes them through an analytics engine, and stores 
-the results to answer the defined business questions.
+The analytics pipeline captures user interaction events from both mobile clients 
+(Kotlin and Flutter), sends them to the backend via REST API, where they are stored 
+and aggregated in PostgreSQL. The analytics module exposes dedicated endpoints 
+(`/api/v1/analytics/`) that the mobile apps consume to display BQ answers in the UI.
 
 **Stages:**
-1. **Capture** – Mobile app logs user events (item added, recipe viewed, 
-   alert dismissed, item consumed/discarded).
-2. **Transport** – Events sent to backend via REST API (authenticated 
-   with Auth0 token).
-3. **Process** – Backend aggregates and computes metrics 
-   (days remaining, savings, recipe match score).
-4. **Store** – Results persisted in database, queryable per user.
-5. **Consume** – Mobile app queries processed data to answer BQs 
-   and render views.
+1. **Capture** – Mobile app records events (item added, consumed, discarded, recipe viewed)
+2. **Transport** – Retrofit (Kotlin) / Dio (Flutter) send events to the backend over HTTPS
+3. **Store** – Backend persists events in PostgreSQL via SQLAlchemy
+4. **Aggregate** – Analytics service computes savings, waste trends, recipe effectiveness
+5. **Consume** – Mobile apps query `/analytics/` endpoints and display results in views
+
 
 ---
 
