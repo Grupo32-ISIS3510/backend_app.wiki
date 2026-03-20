@@ -268,8 +268,6 @@ Mobile apps consume processed metrics through dedicated endpoints:
 
 ## 3. Architectural Design
 
-> Complete architecture documentation covering styles, patterns, and quality tactics. Every diagram must include a rationale — a diagram without rationale is not valid.
-
 ### 3.1 Architectural Styles
 
 The solution combines three architectural styles:
@@ -320,35 +318,8 @@ The solution combines three architectural styles:
 
 ### 3.3 Architecture Diagram
 
-> **TODO:** Insert full mobile architecture diagram image here (View → ViewModel → Repository → Room | RemoteDataSource → Retrofit → Backend). Export as PNG at 2x resolution.
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        Mobile Client                            │
-│           Android (Kotlin)          Flutter (Android/Android)       │
-│                                                                 │
-│  ┌──────────────┐   observes   ┌──────────────────────────┐    │
-│  │     View     │◄─────────────│       ViewModel          │    │
-│  │  (Composable │              │  StateFlow / LiveData    │    │
-│  │   / Widget)  │              │  ChangeNotifier/Provider │    │
-│  └──────────────┘              └────────────┬─────────────┘    │
-│                                             │ calls            │
-│                                ┌────────────▼─────────────┐    │
-│                                │       Repository         │    │
-│                                │  (single source of truth)│    │
-│                                └──────┬──────────┬────────┘    │
-│                                       │          │             │
-│                            ┌──────────▼──┐  ┌────▼──────────┐ │
-│                            │ Local Cache │  │RemoteDataSrc  │ │
-│                            │ Room / Hive │  │Retrofit / Dio │ │
-│                            └─────────────┘  └──────┬────────┘ │
-└────────────────────────────────────────────────────┼───────────┘
-                                                      │ HTTPS / JWT
-┌─────────────────────────────────────────────────────▼───────────┐
-│                        FastAPI Backend                          │
-│            Router → Service → ORM (SQLAlchemy) → PostgreSQL     │
-└─────────────────────────────────────────────────────────────────┘
-```
+<img width="567" height="591" alt="ArchitectureDiagram drawio" src="https://github.com/user-attachments/assets/4568e24c-2163-48f8-9aaf-5e5ad905d80e" />
+<img width="567" height="591" alt="ArchitectureDiagram drawio" src="https://github.com/user-attachments/assets/4568e24c-2163-48f8-9aaf-5e5ad905d80e" />
 
 ### 3.4 Rationale
 
