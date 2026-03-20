@@ -4,7 +4,29 @@
 
 ## 1. Business Questions to Implement
 
-<!-- Se llena después -->
+## BQ T1.2: What is the crash rate of the application when the user attempts to use camera-based food recognition?
+
+**Type:** 1
+
+**Tool:** Google ML Kit (Text Recognition) + Flutter image_picker
+
+**Rationale:**
+
+This question helps us identify stability issues in the camera-based food recognition module. Since OCR scanning of purchase receipts is a core feature of the app — allowing users to bulk-add products to their digital pantry — any crash or failure during this flow directly impacts user trust and adoption. Monitoring the crash rate lets us prioritize bug fixes and ensure a smooth, reliable experience even when the device camera, permissions, or text recognition produce unexpected results.
+
+### Implementation:
+
+- The camera module is implemented using the `image_picker` Flutter package, which handles camera access and photo capture on Android. Camera permissions are requested at runtime using the `permission_handler` package, and the Android Manifest declares `<uses-permission android:name="android.permission.CAMERA" />`.
+
+- Once the user captures a photo of their purchase receipt, the image is processed locally on the device using Google ML Kit's `TextRecognizer` (`google_mlkit_text_recognition` package). This extracts raw text from the receipt image without sending any data to external servers.
+
+- A custom receipt parser (`ReceiptScannerService`) applies regex-based heuristics to identify product names, quantities, and prices from the raw OCR text. Each detected product is categorized automatically using keyword matching against known food categories (dairy, meat, vegetables, fruits, grains, etc.).
+
+- The extracted products are presented in a review screen (`ScannedItemsReviewScreen`) where the user can select, edit, or delete items before confirming. This pre-filled bulk-add form satisfies the requirement of user confirmation before saving to inventory.
+
+- If the OCR fails, returns no results, or the camera permission is denied, the app immediately falls back to the manual entry form (`AddItemScreen`) without crashing, showing a descriptive snackbar message. This fallback occurs within less than 2 seconds as required by QS_9.
+
+- Error handling wraps every stage of the pipeline (permission request → camera capture → text extraction → parsing) with try-catch blocks, ensuring that any failure at any point gracefully returns the user to manual entry rather than causing an application crash.
 
 ---
 
