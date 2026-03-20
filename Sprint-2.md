@@ -28,6 +28,32 @@ This question helps us identify stability issues in the camera-based food recogn
 
 - Error handling wraps every stage of the pipeline (permission request → camera capture → text extraction → parsing) with try-catch blocks, ensuring that any failure at any point gracefully returns the user to manual entry rather than causing an application crash.
 
+
+## BQ T2.3: Which recipes are recommended most often based on the user's current inventory?
+
+**Type:** 4
+
+**Tool:** FastAPI backend (scoring algorithm) + Flutter frontend (Provider)
+
+**Rationale:**
+
+This question allows us to evaluate how effectively the application leverages the user's existing pantry to suggest relevant recipes, directly reducing food waste and saving money. By analyzing which recipes are recommended most frequently, we can validate that the scoring algorithm correctly prioritizes ingredients that are close to expiring. This is a core "smart feature" of the app — turning raw inventory data into actionable meal suggestions — and its effectiveness is critical for user engagement and the overall value proposition of Second Serving.
+
+### Implementation:
+
+- The backend exposes `GET /api/v1/recipes/suggestions?limit=10`, which runs a scoring algorithm that compares each recipe's ingredient list against the authenticated user's active inventory. Recipes are ranked by the number of matching ingredients, with additional priority given to recipes that use ingredients closest to their expiry date.
+
+- The Flutter frontend consumes this endpoint through `RecipeServiceImpl`, which calls the API and deserializes the JSON response into `RecipeSummary` objects. State management is handled via `RecipeProvider` (using the Provider package), which stores the suggestions list and notifies the UI of any changes.
+
+- The recipes screen (`RecipesScreen`) displays a horizontal row of "expiring ingredient" chips at the top, giving the user a quick visual of which pantry items are driving the recommendations. Below, a vertically scrollable list of `RecipeCard` widgets shows each suggestion with its name, preparation time, servings, and the number of inventory matches.
+
+- Tapping "Ver receta" navigates to `RecipeDetailScreen`, which calls `GET /api/v1/recipes/{id}` and displays the full ingredient list, step-by-step preparation instructions, and a prominent "Cocinar esta receta" button.
+
+- The "Cocinar esta receta" button triggers `POST /api/v1/recipes/{id}/interact` with `{"action": "cooked"}`, which tells the backend to consume the corresponding ingredients from the user's inventory. After confirmation, the frontend refreshes the local inventory state to reflect the updated quantities.
+
+- An empty state is handled gracefully: when no recipes match the current inventory, the screen displays a friendly message encouraging the user to add products to their pantry first, rather than showing a blank screen.
+
+- The 15 seed recipes in the database cover multiple categories (breakfast, lunch, dinner) and a diverse range of common ingredients, ensuring that most users with a reasonably stocked pantry will receive at least a few relevant suggestions.
 ---
 
 ## 2. Analytics Pipeline
