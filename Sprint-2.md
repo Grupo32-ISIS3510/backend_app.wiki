@@ -320,7 +320,7 @@ The solution combines three architectural styles:
 
 ### 3.3 Architecture Diagram
 
-> 📌 **TODO:** Insert full mobile architecture diagram image here (View → ViewModel → Repository → Room | RemoteDataSource → Retrofit → Backend). Export as PNG at 2x resolution.
+> **TODO:** Insert full mobile architecture diagram image here (View → ViewModel → Repository → Room | RemoteDataSource → Retrofit → Backend). Export as PNG at 2x resolution.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -395,12 +395,12 @@ Authentication underpins every API call. The flow is:
 
 | Category | Android | Flutter/Android |
 |----------|---------|-------------|
-| Sensor | ✅ Camera — receipt scanning with OCR | ✅ Camera — receipt scanning with OCR |
-| Type 2 question | ✅ Inventory list with days-remaining indicator | ✅ Inventory list with days-remaining indicator |
-| Context-aware | ✅ Storage recommendations based on weather/location | ✅ Storage recommendations based on weather/location |
-| Smart feature | ✅ Recipe recommendations ranked by expiry urgency | ✅ Recipe recommendations ranked by expiry urgency |
-| Authentication | ✅ User registration and login with JWT | ✅ User registration and login with JWT |
-| External service | ✅ FCM push notification reception | ✅ FCM push notification reception |
+| Sensor | Camera -- receipt scanning with OCR | Camera -- receipt scanning with OCR |
+| Type 2 question | Inventory list with days-remaining indicator | Inventory list with days-remaining indicator |
+| Context-aware | Storage recommendations based on weather/location | Storage recommendations based on weather/location |
+| Smart feature | Recipe recommendations ranked by expiry urgency | Recipe recommendations ranked by expiry urgency |
+| Authentication | User registration and login with JWT | User registration and login with JWT |
+| External service | FCM push notification reception | FCM push notification reception |
 
 ---
 
@@ -431,3 +431,5 @@ Authentication underpins every API call. The flow is:
 | 6 | FCM push notification reception | External service | T1.1 | `firebase_messaging` package. APNs configured for Android target. Permission requested at runtime. FCM token registered post-login. Foreground: `onMessage` stream. Background/terminated: `onMessageOpenedApp`. Tap deep-links to expiring items screen. |
 | 7 | Add inventory item (manual) | Supporting | T2.1 | Reactive form with per-field validation. `POST /inventory` with JWT. SnackBar confirmation on success. Reachable from main nav and as OCR failure fallback. |
 | 8 | Recipe impact on waste reduction tracking | Analytics | T3.2 | `recipe_cooked` events correlated with `item_consumed` vs `item_discarded` to compute waste reduction impact. Metric surfaced in dashboard to answer BQ T3.2. |
+
+---
