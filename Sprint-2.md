@@ -12,7 +12,7 @@
 
 ### 2.1 Pipeline Diagram
 
-<!-- Insertar diagrama -->
+![analytics](https://github.com/user-attachments/assets/81364423-5e41-48e8-82ca-0e654543bfe5)
 
 ### 2.2 Pipeline Description
 
