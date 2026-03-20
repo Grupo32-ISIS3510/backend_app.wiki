@@ -434,12 +434,28 @@ Authentication underpins every API call. The flow is:
 ## Flutter
 ### Functionality that uses at least one sensor in the phone
 **Feature 1:** *Receipt scanning for bulk product registration using camera-based OCR*
+
 **Explanation:** The app uses the phone's **camera sensor** to capture images of purchase receipts. The captured image is then processed locally on the device using Google ML Kit's text recognition engine to extract product names, quantities, and prices. A custom parser analyzes the raw OCR output, filters out noise (store metadata, totals, dates), categorizes each detected product, and presents them in an editable review screen before saving to the user's digital pantry in bulk.
+
 **Justification:** This directly uses the smartphone's camera hardware sensor to transform a physical receipt into structured digital data. The camera captures the image, the on-device ML Kit processes it without requiring an internet connection, and the custom parsing logic converts unstructured text into actionable inventory entries — reducing manual data entry from minutes to seconds and leveraging the device's native capabilities for a practical, real-world use case.
 
 ![WhatsApp Image 2026-03-20 at 12 07 49 PM(1)](https://github.com/user-attachments/assets/71f380a1-7517-4702-bd26-4f010b596955)
 ![WhatsApp Image 2026-03-20 at 12 07 49 PM(3)](https://github.com/user-attachments/assets/b8a38e98-7346-4e56-84a9-0d6cc9a32967)
 ![WhatsApp Image 2026-03-20 at 12 07 50 PM](https://github.com/user-attachments/assets/448b7683-1d74-4429-9351-df34520b7700)
+
+### Functionality considered a smart feature
+
+**Feature:** *Smart recipe suggestions based on current pantry inventory*
+
+**Explanation:** The system analyzes the user's current pantry inventory and suggests recipes that prioritize ingredients closest to their expiry date. A backend scoring algorithm compares each recipe's ingredient list against the user's active inventory, ranks them by the number of matching ingredients, and gives additional weight to items about to expire. The frontend displays these ranked suggestions with matched ingredient counts, expiring ingredient chips, and a "Cook this recipe" action that automatically consumes the used ingredients from the digital pantry.
+
+**Justification:** This is a data-driven smart feature that transforms raw inventory data (product names, quantities, expiry dates) into actionable meal recommendations. Rather than simply displaying stored information, the system applies an intelligent scoring algorithm to generate personalized suggestions that directly reduce food waste and help users save money — making decisions on behalf of the user based on the urgency and relevance of their available ingredients.
+
+![WhatsApp Image 2026-03-20 at 12 07 48 PM](https://github.com/user-attachments/assets/5c98619d-085e-43be-a062-7be0d67b5931)
+![WhatsApp Image 2026-03-20 at 12 07 48 PM(1)](https://github.com/user-attachments/assets/ea378ba5-4aee-4941-acd8-e2d22055e553)
+![WhatsApp Image 2026-03-20 at 12 07 48 PM(2)](https://github.com/user-attachments/assets/0e4cc4e2-b98d-407c-ae73-a048a86f251b)
+![WhatsApp Image 2026-03-20 at 12 07 49 PM](https://github.com/user-attachments/assets/7a0da8fa-bba5-4a82-b833-c46349fecfd4)
+
 
 
 
