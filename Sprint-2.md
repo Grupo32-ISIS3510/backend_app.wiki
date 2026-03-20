@@ -16,8 +16,8 @@
 
 The following 6 Business Questions were selected for Sprint 2 — two per team member (according to subgropu. All of them were part of the original Sprint 1 BQ list.
 
-| ID | Business Question | Type | Implemented by |
-|----|-------------------|------|----------------|
+| ID | Business Question | Type |
+|----|-------------------|------|
 | T1.1 | What is the average response time of the expiry alert system after registering a product? | T1 — Telemetry |
 | T1.2 | What is the crash rate when using camera-based food recognition? | T1 — Telemetry |
 | T2.1 | How many days are left for each item in the inventory? | T2 — User Experience |
