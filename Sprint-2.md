@@ -1,8 +1,4 @@
 # Sprint 2 — App Implementation Wiki
-
-> **Deadline:** March 14th, 19:00 GMT-5  
-> **Evaluated here:** Business Questions · Analytics Pipeline · Architectural Design · Implemented Features List
-
 ---
 
 ## Table of Contents
