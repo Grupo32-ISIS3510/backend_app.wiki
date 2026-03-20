@@ -14,16 +14,16 @@
 
 > This section is a mandatory gate for the Viva Voce. Every BQ listed here must be implemented in the analytics system.
 
-The following 6 Business Questions were selected for Sprint 2 — one per team member. All of them were part of the original Sprint 1 BQ list.
+The following 6 Business Questions were selected for Sprint 2 — two per team member (according to subgropu. All of them were part of the original Sprint 1 BQ list.
 
 | ID | Business Question | Type | Implemented by |
 |----|-------------------|------|----------------|
-| T1.1 | What is the average response time of the expiry alert system after registering a product? | T1 — Telemetry | [Member name] |
-| T1.2 | What is the crash rate when using camera-based food recognition? | T1 — Telemetry | [Member name] |
-| T2.1 | How many days are left for each item in the inventory? | T2 — User Experience | [Member name] |
-| T2.3 | What recipes are most recommended based on the current inventory? | T2 — User Experience | [Member name] |
-| T3.1 | What is the weekly usage distribution per feature? | T3 — Feature Analysis | [Member name] |
-| T5.1 | What is the optimal time to remind the user to consume an item based on their historical consumption rate? | T5 — Mixed Impact | [Member name] |
+| T1.1 | What is the average response time of the expiry alert system after registering a product? | T1 — Telemetry |
+| T1.2 | What is the crash rate when using camera-based food recognition? | T1 — Telemetry |
+| T2.1 | How many days are left for each item in the inventory? | T2 — User Experience |
+| T2.3 | What recipes are most recommended based on the current inventory? | T2 — User Experience |
+| T3.1 | What is the weekly usage distribution per feature? | T3 — Feature Analysis |
+| T5.1 | What is the optimal time to remind the user to consume an item based on their historical consumption rate? | T5 — Mixed Impact |
 
 > **Note:** No BQs were changed from the Sprint 1 list. If any feedback was received and changes were made, a comment will be added here.
 
