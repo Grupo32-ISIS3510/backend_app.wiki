@@ -417,8 +417,8 @@ Authentication underpins every API call. The flow is:
 | 7 | Add inventory item (manual) | Supporting | T2.1 | Form with fields: name, category, quantity, purchase date, expiry date. Validates before `POST /inventory`. Also serves as OCR fallback. |
 | 8 | Weekly feature usage event tracking | Analytics | T3.1 | Instruments: `screen_view`, `item_added`, `recipe_cooked`, `notification_tapped`, `ocr_scan_attempted`, `ocr_scan_failed`. Events sent to `POST /analytics/events`. |
 
-## Android (Kotlin)
-### Functionality that uses at least one sensor in the phone
+### Android (Kotlin)
+#### Functionality that uses at least one sensor in the phone
 **Feature:** *Receipt scanning for bulk product registration using camera-based OCR*
 
 **Explanation:** The app uses the phone's **camera sensor** to capture images of purchase receipts. The captured image is processed locally on-device using ML Kit's text recognition engine to extract product names, quantities, and prices. A custom parser filters noise, categorizes each detected product, and presents them in an editable review screen before saving to the pantry in bulk.
@@ -429,7 +429,7 @@ Authentication underpins every API call. The flow is:
 
 ---
 
-### Functionality that answers type 2 questions
+#### Functionality that answers type 2 questions
 **Feature:** *Inventory list with days-remaining indicator (BQ T2.1)*
 
 **Explanation:** The inventory screen consumes `GET /api/v1/inventory` and calculates days remaining client-side using `ChronoUnit.DAYS.between(today, expiryDate)`. Items are color-coded by urgency: green (>7 days), yellow (3–7 days), red (<3 days). The list refreshes automatically on screen resume via `LifecycleEventObserver`.
@@ -440,7 +440,7 @@ Authentication underpins every API call. The flow is:
 
 ---
 
-### Functionality that is context-aware
+#### Functionality that is context-aware
 **Feature:** *Storage recommendations based on real-time weather and location (BQ T5.1)*
 
 **Explanation:** The app uses `FusedLocationProviderClient` to obtain the device's current GPS coordinates, then calls the OpenWeatherMap API to fetch real-time temperature and humidity. A `WeatherService` generates personalized storage tips per inventory item based on current conditions (e.g., "🌡️ High temperature today — refrigerate Sandia to make it last longer"). Results are cached locally for 1 hour via `SharedPreferences` to avoid excessive API calls. If location permission is denied or the API fails, the feature degrades gracefully.
@@ -451,7 +451,7 @@ Authentication underpins every API call. The flow is:
 
 ---
 
-### Functionality that uses external services
+#### Functionality that uses external services
 **Feature:** *FCM push notification reception (BQ T1.1)*
 
 **Explanation:** Firebase Cloud Messaging is integrated via the Firebase Android SDK. On login, the app retrieves the FCM token via `FirebaseMessaging.getInstance().token` and registers it with the backend via `POST /api/v1/notifications/token`. A custom `SecondServingMessagingService` extends `FirebaseMessagingService` to handle both foreground (in-app notification channel) and background (system tray) notifications. Tapping a notification deep-links to the inventory screen. Token rotation is handled via `onNewToken()`.
@@ -462,7 +462,7 @@ Authentication underpins every API call. The flow is:
 
 ---
 
-### Functionality that allows user authentication
+#### Functionality that allows user authentication
 **Feature:** *User registration and login with JWT*
 
 **Explanation:** `LoginActivity` and its associated `LoginViewModel` consume `POST /auth/login` and `POST /auth/register` via Retrofit. The JWT token returned by the backend is stored securely in `SessionManager` (EncryptedSharedPreferences). An `AuthInterceptor` automatically attaches the `Authorization: Bearer {token}` header to every protected request. The app auto-navigates to `MainActivity` on successful login and redirects back to `LoginActivity` on 401 responses.
