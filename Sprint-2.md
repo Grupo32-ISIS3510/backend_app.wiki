@@ -431,5 +431,18 @@ Authentication underpins every API call. The flow is:
 | 6 | FCM push notification reception | External service | T1.1 | `firebase_messaging` package. APNs configured for Android target. Permission requested at runtime. FCM token registered post-login. Foreground: `onMessage` stream. Background/terminated: `onMessageOpenedApp`. Tap deep-links to expiring items screen. |
 | 7 | Add inventory item (manual) | Supporting | T2.1 | Reactive form with per-field validation. `POST /inventory` with JWT. SnackBar confirmation on success. Reachable from main nav and as OCR failure fallback. |
 | 8 | Recipe impact on waste reduction tracking | Analytics | T3.2 | `recipe_cooked` events correlated with `item_consumed` vs `item_discarded` to compute waste reduction impact. Metric surfaced in dashboard to answer BQ T3.2. |
+## Flutter
+### Functionality that uses at least one sensor in the phone
+**Feature 1:** *Receipt scanning for bulk product registration using camera-based OCR*
+**Explanation:** The app uses the phone's **camera sensor** to capture images of purchase receipts. The captured image is then processed locally on the device using Google ML Kit's text recognition engine to extract product names, quantities, and prices. A custom parser analyzes the raw OCR output, filters out noise (store metadata, totals, dates), categorizes each detected product, and presents them in an editable review screen before saving to the user's digital pantry in bulk.
+**Justification:** This directly uses the smartphone's camera hardware sensor to transform a physical receipt into structured digital data. The camera captures the image, the on-device ML Kit processes it without requiring an internet connection, and the custom parsing logic converts unstructured text into actionable inventory entries — reducing manual data entry from minutes to seconds and leveraging the device's native capabilities for a practical, real-world use case.
+
+![WhatsApp Image 2026-03-20 at 12 07 49 PM(1)](https://github.com/user-attachments/assets/71f380a1-7517-4702-bd26-4f010b596955)
+![WhatsApp Image 2026-03-20 at 12 07 49 PM(3)](https://github.com/user-attachments/assets/b8a38e98-7346-4e56-84a9-0d6cc9a32967)
+![WhatsApp Image 2026-03-20 at 12 07 50 PM](https://github.com/user-attachments/assets/448b7683-1d74-4429-9351-df34520b7700)
+
+
+
+
 
 ---
