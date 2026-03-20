@@ -476,7 +476,9 @@ Authentication underpins every API call. The flow is:
 
 **Justification:** Authentication is the foundation of all other features — inventory, notifications, and weather recommendations all require a valid JWT. The implementation follows Android security best practices by storing tokens in EncryptedSharedPreferences and handling token expiry transparently via interceptor.
 
-[Inserta aquí pantallazos del login y registro]
+![WhatsApp Image 2026-03-20 at 23 31 47](https://github.com/user-attachments/assets/3435f6f8-9569-48cb-b577-71880348e4be)
+![WhatsApp Image 2026-03-20 at 23 31 48](https://github.com/user-attachments/assets/1ab8a377-700d-48f9-aed4-507c2a2e0868)
+
 
 ---
 
