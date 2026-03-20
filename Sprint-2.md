@@ -436,7 +436,11 @@ Authentication underpins every API call. The flow is:
 
 **Justification:** This directly answers BQ T2.1 — "How many days are left for each item in the inventory?" — by transforming raw expiry date data into a visual, actionable urgency system that helps users prioritize consumption and reduce waste.
 
-[Inserta aquí pantallazos del inventario con los badges de días]
+![WhatsApp Image 2026-03-20 at 23 31 43](https://github.com/user-attachments/assets/db704195-dda9-4d95-a354-64c38b591266)
+![WhatsApp Image 2026-03-20 at 23 31 43](https://github.com/user-attachments/assets/837bf965-89ce-46b3-b7d1-9af1c3125fef)
+![WhatsApp Image 2026-03-20 at 23 31 43](https://github.com/user-attachments/assets/e0f5e89d-c7a4-45d0-b392-386dff7510e8)
+![WhatsApp Image 2026-03-20 at 23 31 46](https://github.com/user-attachments/assets/635f1d50-4cb4-4b2b-8e13-2a2418859206)
+
 
 ---
 
