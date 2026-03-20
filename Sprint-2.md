@@ -445,9 +445,11 @@ Authentication underpins every API call. The flow is:
 
 **Explanation:** The app uses `FusedLocationProviderClient` to obtain the device's current GPS coordinates, then calls the OpenWeatherMap API to fetch real-time temperature and humidity. A `WeatherService` generates personalized storage tips per inventory item based on current conditions (e.g., "🌡️ High temperature today — refrigerate Sandia to make it last longer"). Results are cached locally for 1 hour via `SharedPreferences` to avoid excessive API calls. If location permission is denied or the API fails, the feature degrades gracefully.
 
-**Justification:** The feature is explicitly context-aware: the same item produces a different storage recommendation on a hot day vs. a cold or humid day. It combines two real-time context signals — the user's physical location and current weather — to provide personalized, actionable advice that static apps cannot offer.
+**Justification:** The feature is explicitly context-aware: the same item produces a different storage recommendation on a hot day vs. a cold or humid day. It combines two real-time context signals (the user's physical location and current weather) to provide personalized, actionable advice that static apps cannot offer.
 
-[Inserta aquí el pantallazo con el banner del clima y los tips en las cards]
+![WhatsApp Image 2026-03-20 at 5 36 23 PM](https://github.com/user-attachments/assets/b83b59d5-f2f9-4d3a-bf28-efe066409e46)
+![WhatsApp Image 2026-03-20 at 5 40 07 PM](https://github.com/user-attachments/assets/d44a5bfc-912a-42c0-b17d-c594b125e4f0)
+
 
 ---
 
@@ -456,9 +458,10 @@ Authentication underpins every API call. The flow is:
 
 **Explanation:** Firebase Cloud Messaging is integrated via the Firebase Android SDK. On login, the app retrieves the FCM token via `FirebaseMessaging.getInstance().token` and registers it with the backend via `POST /api/v1/notifications/token`. A custom `SecondServingMessagingService` extends `FirebaseMessagingService` to handle both foreground (in-app notification channel) and background (system tray) notifications. Tapping a notification deep-links to the inventory screen. Token rotation is handled via `onNewToken()`.
 
-**Justification:** This uses Firebase Cloud Messaging as a documented external service to deliver server-initiated push notifications. The backend's APScheduler sends hourly expiry alerts via FCM — the Android client receives and displays them regardless of whether the app is in the foreground or background, completing the full notification pipeline required by BQ T1.1.
+**Justification:** This uses Firebase Cloud Messaging as a documented external service to deliver server-initiated push notifications. The backend's APScheduler sends hourly expiry alerts via FCM, the Android client receives and displays them regardless of whether the app is in the foreground or background, completing the full notification pipeline required by BQ T1.1.
 
-[Inserta aquí el pantallazo de la notificación y el logcat mostrando "Token registrado en backend"]
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/f150d3b0-c818-4020-b669-3976f6a565ff" />
+
 
 ---
 
