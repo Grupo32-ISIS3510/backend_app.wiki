@@ -31,7 +31,7 @@ This question helps us identify stability issues in the camera-based food recogn
 
 ## BQ T2.3: Which recipes are recommended most often based on the user's current inventory?
 
-**Type:** 4
+**Type:** 2
 
 **Tool:** FastAPI backend (scoring algorithm) + Flutter frontend (Provider)
 
