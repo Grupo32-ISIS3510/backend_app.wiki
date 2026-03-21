@@ -512,13 +512,10 @@ Explanation: The inventory screen consumes GET /api/v1/inventory and calculates 
 
 Justification: This directly answers BQ T2.1 — "How many days are left for each item in the inventory?" — by transforming raw expiry date data into a visual, actionable urgency system that helps users prioritize consumption and reduce waste.
 
-![WhatsApp Image 2026-03-20 at 8 4
-![WhatsApp Image 2026-03-20 at 8 47 53 PM(1)](https://github.com/user-attachments/assets/1fb9f28f-8f3b-4496-be45-778a0a8fff32)
-7 53 PM](https://github.com/user-attachmen
-![WhatsApp Image 2026-03-20 at 8 47 54 PM](https://github.com/user-attachments/assets/bb33af38-41c9-401e-9669-4751e00c8b90)
-ts/assets/d6205467-c90f-45e4-b118-b7990520c839)
-![WhatsApp Image 2026-03-20 at 8 47 54 PM(1)](https://github.com/user-attachments/assets/a217ae2d-7953-4d6f-8735-954a67788333)
-
+![WhatsApp Image 2026-03-20 at 8 47 53 PM](https://github.com/user-attachments/assets/4d4ac595-1d71-4efe-a11d-8bf562272b74)
+![WhatsApp Image 2026-03-20 at 8 47 53 PM(1)](https://github.com/user-attachments/assets/f68a1dad-7d28-4852-b95a-a68e716d3241)
+![WhatsApp Image 2026-03-20 at 8 47 54 PM](https://github.com/user-attachments/assets/7bccf490-9521-4da8-ad77-8b7f78935334)
+![WhatsApp Image 2026-03-20 at 8 47 54 PM(1)](https://github.com/user-attachments/assets/0b53cafe-b87c-471a-aadb-4f4fa9f502d4)
 
 
 ## 5. Ethics video
