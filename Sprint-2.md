@@ -318,8 +318,8 @@ The solution combines three architectural styles:
 
 ### 3.3 Architecture Diagram
 
-<img width="567" height="591" alt="ArchitectureDiagram drawio" src="https://github.com/user-attachments/assets/4568e24c-2163-48f8-9aaf-5e5ad905d80e" />
-<img width="567" height="591" alt="ArchitectureDiagram drawio" src="https://github.com/user-attachments/assets/4568e24c-2163-48f8-9aaf-5e5ad905d80e" />
+<img width="569" height="593" alt="arquitectura drawio" src="https://github.com/user-attachments/assets/64982ee8-3092-4369-9ad8-88c714dcc0b5" />
+
 
 ### 3.4 Rationale
 
