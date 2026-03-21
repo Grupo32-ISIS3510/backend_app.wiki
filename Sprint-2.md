@@ -8,6 +8,7 @@
 3. [Architectural Design](#3-architectural-design)
 4. [Implemented Features List](#4-implemented-features-list)
 5. [Ethics video](#5-ethics-video)
+6. [link al backlog]
 
 ---
 
@@ -501,5 +502,7 @@ Authentication underpins every API call. The flow is:
 
 https://youtu.be/SvEBlKfQNyw
 
+## 6. Link al backlog
 
+https://github.com/orgs/Grupo32-ISIS3510/projects/1/views/1
 ---
