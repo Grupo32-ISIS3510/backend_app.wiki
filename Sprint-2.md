@@ -439,6 +439,7 @@ Authentication underpins every API call. The flow is:
 **Justification:** This uses Firebase Cloud Messaging as a documented external service to deliver server-initiated push notifications. The backend's APScheduler sends hourly expiry alerts via FCM, the Android client receives and displays them regardless of whether the app is in the foreground or background, completing the full notification pipeline required by BQ T1.1.
 
 <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/f150d3b0-c818-4020-b669-3976f6a565ff" />
+<img width="1080" height="2400" alt="Screenshot_20260320_202658" src="https://github.com/user-attachments/assets/76d46b5e-5a04-4ae6-b030-bbfb22f84242" />
 
 
 ---
