@@ -496,7 +496,9 @@ Authentication underpins every API call. The flow is:
 
 
 
+## 5. Ethics video
 
+https://youtu.be/SvEBlKfQNyw
 
 
 ---
