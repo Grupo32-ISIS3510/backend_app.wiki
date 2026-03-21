@@ -540,6 +540,16 @@ Justification: This feature is classified as supporting because it does not requ
 <img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/dbd9d3a9-d06c-451c-9382-e9f35c9daff2" />
 <img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/256db05c-1f61-42b9-807f-80f116401efe" />
 
+### External service
+Feature: FCM push notification reception (BQ T1.1)
+
+Explanation: The app integrates Firebase Cloud Messaging (FCM) as an external service to receive expiry alerts. On startup/login, the client retrieves the device FCM token and synchronizes it with the backend (POST /api/v1/notifications/device). Notification preferences are also managed through backend APIs (e.g., days_before_expiry, push_enabled). The app then receives push messages in background/terminated states via the Firebase messaging pipeline, and supports foreground handling logic for in-app behavior.
+
+Justification: This feature relies on a documented external service (Firebase Cloud Messaging) to deliver server-initiated notifications at scale. It enables real-time user alerts for expiring inventory items, independent of direct user interaction, and completes the end-to-end notification flow required by BQ T1.1 (token registration, backend targeting, and device delivery).
+
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/7ae05cdb-29f7-4466-8e14-c33770548f06" />
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/b2a15103-9b3f-4587-ba7a-1b4cd69ebd01" />
+
 
 
 ## 5. Ethics video
