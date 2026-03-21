@@ -517,6 +517,28 @@ Justification: This directly answers BQ T2.1 — "How many days are left for eac
 ![WhatsApp Image 2026-03-20 at 8 47 54 PM](https://github.com/user-attachments/assets/7bccf490-9521-4da8-ad77-8b7f78935334)
 ![WhatsApp Image 2026-03-20 at 8 47 54 PM(1)](https://github.com/user-attachments/assets/0b53cafe-b87c-471a-aadb-4f4fa9f502d4)
 
+### Functionality considered a Context-aware
+
+Feature: Context-aware storage recommendations based on local weather
+Explanation: The app uses the phone’s location sensor (GPS/network location) to detect the user’s current city/coordinates and retrieve local weather conditions (temperature and humidity). With this context, the recommendation engine adjusts food storage guidance dynamically (e.g., refrigeration urgency, storage mode, and freshness risk), and displays personalized tips in the product detail view.
+
+Justification: This feature directly leverages a native smartphone sensor (location) to produce real-time, context-dependent behavior. Instead of static rules, recommendations are adapted to the user’s environment, making guidance more accurate and actionable for reducing spoilage in real-world conditions.
+
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/ff085435-3cb4-4daf-a4e6-b21108a11790" />
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/059b16b2-f567-4cff-883e-48cf4a116841" />
+
+### Functionality considered basic 
+Feature: Add inventory item (manual) — Supporting
+Explanation: The app provides a manual form to register items with name, category, quantity, unit, purchase date, expiry date, and location. Inputs are validated and sanitized, then persisted to the backend in real time. After saving, inventory/home views refresh to reflect the new item immediately.
+
+Justification: This feature is classified as supporting because it does not require direct sensor input. Its role is to guarantee reliable data capture/editing when sensor-based flows are not used, ensuring continuity of the inventory workflow and backend consistency.
+
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/8e004f86-eca7-48ed-a830-544040aa49cc" />
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/dad1f345-3f07-429e-b3e3-7b48d3617f1d" />
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/dbd9d3a9-d06c-451c-9382-e9f35c9daff2" />
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/256db05c-1f61-42b9-807f-80f116401efe" />
+
+
 
 ## 5. Ethics video
 
