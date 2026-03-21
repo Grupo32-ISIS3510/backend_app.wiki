@@ -504,6 +504,10 @@ Explanation: LoginActivity and its associated LoginViewModel consume POST /auth/
 
 Justification: Authentication is the foundation of all other features — inventory, notifications, and weather recommendations all require a valid JWT. The implementation follows Android security best practices by storing tokens in EncryptedSharedPreferences and handling token expiry transparently via interceptor.
 
+
+<img width="384" height="854" alt="Captura de pantalla 2026-03-20 232203" src="https://github.com/user-attachments/assets/91f82d14-9b86-441a-bf8d-20e8c5fe2e0a" />
+<img width="380" height="858" alt="Captura de pantalla 2026-03-20 232258" src="https://github.com/user-attachments/assets/fc3eebfe-dbae-4527-bd1b-80f69d88ce6e" />
+
 ### Functionality that answers type 2 questions
 
 Feature: Inventory list with days-remaining indicator (BQ T2.1)
