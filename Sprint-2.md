@@ -8,7 +8,7 @@
 3. [Architectural Design](#3-architectural-design)
 4. [Implemented Features List](#4-implemented-features-list)
 5. [Ethics video](#5-ethics-video)
-6. [link al backlog]
+6. [link al backlog](#6-link-backlog)
 
 ---
 
