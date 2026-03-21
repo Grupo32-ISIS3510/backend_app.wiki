@@ -496,6 +496,14 @@ Authentication underpins every API call. The flow is:
 ![WhatsApp Image 2026-03-20 at 12 07 48 PM(2)](https://github.com/user-attachments/assets/0e4cc4e2-b98d-407c-ae73-a048a86f251b)
 ![WhatsApp Image 2026-03-20 at 12 07 49 PM](https://github.com/user-attachments/assets/7a0da8fa-bba5-4a82-b833-c46349fecfd4)
 
+### Functionality that allows user authentication
+
+Feature: User registration and login with JWT
+
+Explanation: LoginActivity and its associated LoginViewModel consume POST /auth/login and POST /auth/register via Retrofit. The JWT token returned by the backend is stored securely in SessionManager (EncryptedSharedPreferences). An AuthInterceptor automatically attaches the Authorization: Bearer {token} header to every protected request. The app auto-navigates to MainActivity on successful login and redirects back to LoginActivity on 401 responses.
+
+Justification: Authentication is the foundation of all other features — inventory, notifications, and weather recommendations all require a valid JWT. The implementation follows Android security best practices by storing tokens in EncryptedSharedPreferences and handling token expiry transparently via interceptor.
+
 
 
 ## 5. Ethics video
