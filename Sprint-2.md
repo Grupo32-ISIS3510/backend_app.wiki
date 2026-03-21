@@ -520,6 +520,7 @@ Justification: This directly answers BQ T2.1 — "How many days are left for eac
 ### Functionality considered a Context-aware
 
 Feature: Context-aware storage recommendations based on local weather
+
 Explanation: The app uses the phone’s location sensor (GPS/network location) to detect the user’s current city/coordinates and retrieve local weather conditions (temperature and humidity). With this context, the recommendation engine adjusts food storage guidance dynamically (e.g., refrigeration urgency, storage mode, and freshness risk), and displays personalized tips in the product detail view.
 
 Justification: This feature directly leverages a native smartphone sensor (location) to produce real-time, context-dependent behavior. Instead of static rules, recommendations are adapted to the user’s environment, making guidance more accurate and actionable for reducing spoilage in real-world conditions.
@@ -529,6 +530,7 @@ Justification: This feature directly leverages a native smartphone sensor (locat
 
 ### Functionality considered basic 
 Feature: Add inventory item (manual) — Supporting
+
 Explanation: The app provides a manual form to register items with name, category, quantity, unit, purchase date, expiry date, and location. Inputs are validated and sanitized, then persisted to the backend in real time. After saving, inventory/home views refresh to reflect the new item immediately.
 
 Justification: This feature is classified as supporting because it does not require direct sensor input. Its role is to guarantee reliable data capture/editing when sensor-based flows are not used, ensuring continuity of the inventory workflow and backend consistency.
