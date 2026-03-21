@@ -504,6 +504,21 @@ Explanation: LoginActivity and its associated LoginViewModel consume POST /auth/
 
 Justification: Authentication is the foundation of all other features — inventory, notifications, and weather recommendations all require a valid JWT. The implementation follows Android security best practices by storing tokens in EncryptedSharedPreferences and handling token expiry transparently via interceptor.
 
+### Functionality that answers type 2 questions
+
+Feature: Inventory list with days-remaining indicator (BQ T2.1)
+
+Explanation: The inventory screen consumes GET /api/v1/inventory and calculates days remaining client-side using ChronoUnit.DAYS.between(today, expiryDate). Items are color-coded by urgency: green (>7 days), yellow (3–7 days), red (<3 days). The list refreshes automatically on screen resume via LifecycleEventObserver.
+
+Justification: This directly answers BQ T2.1 — "How many days are left for each item in the inventory?" — by transforming raw expiry date data into a visual, actionable urgency system that helps users prioritize consumption and reduce waste.
+
+![WhatsApp Image 2026-03-20 at 8 4
+![WhatsApp Image 2026-03-20 at 8 47 53 PM(1)](https://github.com/user-attachments/assets/1fb9f28f-8f3b-4496-be45-778a0a8fff32)
+7 53 PM](https://github.com/user-attachmen
+![WhatsApp Image 2026-03-20 at 8 47 54 PM](https://github.com/user-attachments/assets/bb33af38-41c9-401e-9669-4751e00c8b90)
+ts/assets/d6205467-c90f-45e4-b118-b7990520c839)
+![WhatsApp Image 2026-03-20 at 8 47 54 PM(1)](https://github.com/user-attachments/assets/a217ae2d-7953-4d6f-8735-954a67788333)
+
 
 
 ## 5. Ethics video
