@@ -424,6 +424,9 @@ Authentication underpins every API call. The flow is:
 
 ![WhatsApp Image 2026-03-20 at 5 36 23 PM](https://github.com/user-attachments/assets/b83b59d5-f2f9-4d3a-bf28-efe066409e46)
 ![WhatsApp Image 2026-03-20 at 5 40 07 PM](https://github.com/user-attachments/assets/d44a5bfc-912a-42c0-b17d-c594b125e4f0)
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/207a9879-169d-48ca-85d6-f128ad998b54" />
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/31067a8a-867e-4451-944c-ade45b03d9b6" />
+
 
 
 ---
