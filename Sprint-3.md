@@ -22,9 +22,9 @@
 
 | Pair | Kotlin | Flutter |
 |---|---|---|
-| Pair A | Gabriela | Jessed |
-| Pair B | Jerónimo | Miguel |
-| Pair C | Juan | Felipe |
+| Pair A | Juan| Jessed |
+| Pair B | Gabriela | Miguel |
+| Pair C | Jerónimo | Felipe |
 
 ### 1.3 Work Distribution Rule
 
@@ -44,21 +44,12 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 
 | BQ ID | Business Question | Type | Pair | Kotlin Owner | Flutter Owner | Status |
 |---|---|---|---|---|---|---|
-| T2.2 | How much money has the user saved this month by consuming food before expiration? | T2 | Pair A | Gabriela | Jessed | TODO |
-| T3.4 | What is the distribution of response times to expiration alerts among users who take action? | T3 | Pair A | Gabriela | Jessed | TODO |
-| T3.2 | What is the distribution of recipe recommendation impact on waste reduction by recipe type/category? | T3 | Pair B | Jerónimo | Miguel | TODO |
-| T4.1 | What behavioral patterns distinguish Passive vs Proactive users? | T4 | Pair B | Jerónimo | Miguel | TODO |
-| T3.3 | How does OCR expiration-date recognition accuracy vary by product category? | T3 | Pair C | Juan | Felipe | TODO |
-| T3.5 | What is the abandonment rate distribution across food logging screens? | T3 | Pair C | Juan | Felipe | TODO |
-
-### 2.3 Per-member BQ Contribution
-
-- **Gabriela:** T2.2, T3.4 (Kotlin)
-- **Jessed:** T2.2, T3.4 (Flutter)
-- **Jerónimo:** T3.2, T4.1 (Kotlin)
-- **Miguel:** T3.2, T4.1 (Flutter)
-- **Juan:** T3.3, T3.5 (Kotlin)
-- **Felipe:** T3.3, T3.5 (Flutter)
+| T2.2 | How much money has the user saved this month by consuming food before expiration? | T2 | Pair A | Juan | Jessed | TODO |
+| T3.4 | What is the distribution of response times to expiration alerts among users who take action? | T3 | Pair A | Juan | Jessed | TODO |
+| T3.2 | What is the distribution of recipe recommendation impact on waste reduction by recipe type/category? | T3 | Pair B | Gabriela | Miguel | TODO |
+| T4.1 | What behavioral patterns distinguish Passive vs Proactive users? | T4 | Pair B | Gabriela | Miguel | TODO |
+| T3.3 | How does OCR expiration-date recognition accuracy vary by product category? | T3 | Pair C | Jeronimo| Felipe | TODO |
+| T3.5 | What is the abandonment rate distribution across food logging screens? | T3 | Pair C | Jeronimo | Felipe | TODO |
 
 ---
 
