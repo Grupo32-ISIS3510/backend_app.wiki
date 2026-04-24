@@ -271,12 +271,32 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 
 ### 7.2 Flutter/Android
 
-- **Cache target:** TODO
-- **Policy:** TODO
-- **Invalidation triggers:** TODO
-- **Impact:** TODO
+- **Cache target:** Context-aware weather snapshot and storage recommendation inputs: temperature, humidity, GPS coordinates, and `fetchedAt`, stored through `WeatherCacheService`.
+
+  - **Policy:** TTL-based cache using `SharedPreferences`. `WeatherCacheService.readValidSnapshot()` returns cached weather only if it is less than **1 hour** old; otherwise, `ContextAwareService`
+  requests fresh weather through `LocationService` + `WeatherService`.
+
+  | Layer | Store | TTL | Invalidation trigger |
+  |---|---|---|---|
+  | L1 — In-memory UI state | `ContextAwareState` inside `ProductDetailContextPage` | Screen lifetime | Cleared when the page is disposed |
+  | L2 — Persistent weather | `WeatherCacheService` (`SharedPreferences`, key `contextAware.weatherSnapshot`) | 1 hour | TTL expiry only |
+  | L2 — Sync status | `WeatherSyncCacheService` (`SharedPreferences`) | Until next sync state update | `markSynced()`, `markPending()`, or `clear()` |
+  | L3 — Network | `WeatherService` via Open-Meteo API | N/A | Used when no valid cached snapshot exists |
+
+  - **Cache decision logic in `ContextAwareService`:**
+    1. If `WeatherCacheService.readValidSnapshot()` returns a fresh snapshot, build recommendations immediately from cache.
+    2. If cache is missing or expired, get GPS location through `LocationService`, fetch weather through `WeatherService`, save it with `saveSnapshot()`, and mark sync as completed.
+    3. If network/location fails, call `WeatherSyncCacheService.markPending()` and fall back to `readAnySnapshot()` if any stale weather exists.
+    4. When connectivity returns, `retryPendingSync()` refreshes the pending weather sync automatically.
+
+  - **Invalidation triggers:** Weather cache is invalidated by TTL only. Sync metadata is updated when a fetch succeeds, fails, or is manually cleared.
+
+  - **Impact:** Product detail recommendations load faster on repeat visits because recent weather is served from local storage. If the user is offline, the app can still show the last available
+  weather-based recommendation instead of failing completely.
 
 ### 7.3 Evidence
 
 - Kotlin: `SavingsCache.kt` (TTL logic, `isValid()`, `invalidate()`); `HomeViewModel.kt` (three-branch cache decision); `InventoryRepository.kt` (local-first with `getLatestUpdateTimestamp()` freshness check); `WeatherService.kt` (`getCachedWeatherIfFresh()`); `SessionManager.kt` (55-minute token TTL).
-- Flutter cache hit/miss logs: TODO
+- Flutter: `WeatherCacheService` (`readValidSnapshot()`, `saveSnapshot()`, 1-hour TTL); `WeatherSyncCacheService` (`markSynced()`, `markPending()`, `clear()`); `ContextAwareService` (cache-first
+  decision, stale fallback, connectivity retry); `ProductDetailContextPage` (`ContextAwareState` in-memory UI state); `WeatherService` (network weather fetch); `StorageRecommendationEngine` (weather-
+  based storage advice).
