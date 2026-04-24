@@ -72,10 +72,10 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 | Feature | Kotlin | Flutter | Notes |
 |---|---|---|---|
 | Eventual connectivity coverage for all flows | Done. Local-first `InventoryRepository` with Room fallback on network failure; `ExpirationCheckWorker` retries via `Result.retry()`. | TODO | |
-| New BQ implementation (6 total) | In progress. T2.2 and T3.4 owned by Juan (Pair A); T3.2 and T4.1 by Gabriela (Pair B); T3.3 and T3.5 by Jeronimo (Pair C). | TODO | |
+| New BQ implementation (6 total) | In progress. T2.2 and T3.4 owned by Juan (Pair A); T3.2 and T4.1 by Gabriela (Pair B); T3.3 and T3.5 by Jeronimo (Pair C). | In progress. T2.2 and T3.4 owned by Jesed (Pair A); T3.2 and T4.1 by Miguel (Pair B); T3.3 and T3.5 by Felipe (Pair C). | |
 | Concurrency strategy integrated | Done. Coroutines (`viewModelScope`, `Dispatchers.IO`, `Flow`, `StateFlow`) and `CoroutineWorker` via WorkManager. | TODO | |
 | Local storage strategy integrated | Done. Room database (`FoodItemEntity` / `FoodItemDao`) and SharedPreferences for session, analytics cache, weather cache, and notification deduplication. | TODO | |
-| Caching strategy integrated | Done. Three-layer TTL cache: in-memory `StateFlow` -> `SavingsCache` (24 h) -> network. | TODO | |
+| Caching strategy integrated | Done. Three-layer TTL cache: in-memory `StateFlow` -> `SavingsCache` (24 h) -> network. | Done. Context-aware weather cache uses `WeatherCacheService` / `WeatherSyncCacheService` with a 1-hour TTL before requesting fresh weather data. | |
 
 ---
 
