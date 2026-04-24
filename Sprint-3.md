@@ -22,7 +22,7 @@
 
 | Pair | Kotlin | Flutter |
 |---|---|---|
-| Pair A | Juan | Jessed |
+| Pair A | Juan | Jesed |
 | Pair B | Gabriela | Miguel |
 | Pair C | Jeronimo | Felipe |
 
