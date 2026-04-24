@@ -105,14 +105,14 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 
 ### 4.3 Behavior per Scenario
 
-| Scenario | Expected App Behavior | Kotlin Evidence | Flutter Evidence |
-|---|---|---|---|
-| Offline — read inventory | Last cached items are shown from Room; no empty screen, no crash | `InventoryRepository.getInventory()` returns `localItems` inside the `catch` block; `FoodItemDao.getAllItems()` returns `Flow<List<FoodItemEntity>>` | TODO |
-| Offline — create item | Error UiState is emitted; user is prompted to retry | `InventoryViewModel` catches the network exception inside `viewModelScope.launch`; `addItemState` is set to `Error(message)` | TODO |
-| Network failure on analytics | Home screen shows the last valid cached savings data | `HomeViewModel` checks `SavingsCache.isValid()` before any network call; stale cache is still served if the request fails | TODO |
-| Background expiration check fails | Worker retries automatically with exponential backoff | `ExpirationCheckWorker.doWork()` returns `Result.retry()` in the `catch` block; worker is registered with `ExistingPeriodicWorkPolicy.KEEP` | TODO |
-| Reconnect | Next user action triggers a fresh fetch; background worker resumes normally | `forceRefresh = true` path in `InventoryRepository`; WorkManager reschedules the worker when connectivity is restored | TODO |
-| Permanent failure | Error state is displayed with a descriptive message; no crash | `unwrapNetworkCause()` in ViewModels traverses the exception cause chain and converts it to a readable string | TODO |
+| Scenario | Expected App Behavior | Kotlin Evidence |
+|---|---|---|
+| Offline — read inventory | Last cached items are shown from Room; no empty screen, no crash | `InventoryRepository.getInventory()` returns `localItems` inside the `catch` block; `FoodItemDao.getAllItems()` returns `Flow<List<FoodItemEntity>>`  
+| Offline — create item | Error UiState is emitted; user is prompted to retry | `InventoryViewModel` catches the network exception inside `viewModelScope.launch`; `addItemState` is set to `Error(message)` 
+| Network failure on analytics | Home screen shows the last valid cached savings data | `HomeViewModel` checks `SavingsCache.isValid()` before any network call; stale cache is still served if the request fails 
+| Background expiration check fails | Worker retries automatically with exponential backoff | `ExpirationCheckWorker.doWork()` returns `Result.retry()` in the `catch` block; worker is registered with `ExistingPeriodicWorkPolicy.KEEP` 
+| Reconnect | Next user action triggers a fresh fetch; background worker resumes normally | `forceRefresh = true` path in `InventoryRepository`; WorkManager reschedules the worker when connectivity is restored 
+| Permanent failure | Error state is displayed with a descriptive message; no crash | `unwrapNetworkCause()` in ViewModels traverses the exception cause chain and converts it to a readable string 
 
 ---
 
