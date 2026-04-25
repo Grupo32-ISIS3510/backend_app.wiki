@@ -54,6 +54,7 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 | T3.3 | How does OCR expiration-date recognition accuracy vary by product category? | T3 | Pair C | Jeronimo | Felipe | Done|
 | T3.5 | What is the abandonment rate distribution across food logging screens? | T3 | Pair C | Jeronimo | Felipe | Done|
 
+
 ---
 
 ## 3. Implemented Features List (Sprint 2 + Sprint 3)
