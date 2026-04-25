@@ -13,6 +13,8 @@
 
 ## 1. Team Organization
 
+https://github.com/orgs/Grupo32-ISIS3510/projects/1
+
 ### 1.1 Subgroups by Platform
 
 - **Kotlin/Android:** Gabriela, Jeronimo, Juan
