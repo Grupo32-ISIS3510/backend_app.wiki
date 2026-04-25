@@ -44,8 +44,8 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 
 | BQ ID | Business Question | Type | Pair | Kotlin Owner | Flutter Owner | Status |
 |---|---|---|---|---|---|---|
-| T2.2 | How much money has the user saved this month by consuming food before expiration? | T2 | Pair A | Juan | Jesed | TODO |
-| T4.2 | Which food products or categories show the highest consumption frequency and repurchase rate across users? | T3 | Pair A | Juan | Jesed | TODO |
+| T2.2 | How much money has the user saved this month by consuming food before expiration? | T2 | Pair A | Juan | Jesed | DONE |
+| T4.2 | Which food products or categories show the highest consumption frequency and repurchase rate across users? | T3 | Pair A | Juan | Jesed | DONE |
 | T3.2 | What is the distribution of recipe recommendation impact on waste reduction by recipe type/category? | T3 | Pair B | Gabriela | Miguel | DONE |
 | T4.1 | What behavioral patterns distinguish Passive vs Proactive users? | T4 | Pair B | Gabriela | Miguel | DONE |
 | T3.3 | How does OCR expiration-date recognition accuracy vary by product category? | T3 | Pair C | Jeronimo | Felipe | Done|
