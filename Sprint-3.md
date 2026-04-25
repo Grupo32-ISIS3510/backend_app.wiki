@@ -124,13 +124,18 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 
 | Scenario | Expected App Behavior | Kotlin Evidence |
 |---|---|---|
-| Offline — read inventory | Last cached items are shown from Room; no empty screen, no crash | `InventoryRepository.getInventory()` returns `localItems` inside the `catch` block; `FoodItemDao.getAllItems()` returns `Flow<List<FoodItemEntity>>`  
-| Offline — create item | Error UiState is emitted; user is prompted to retry | `InventoryViewModel` catches the network exception inside `viewModelScope.launch`; `addItemState` is set to `Error(message)` 
-| Network failure on analytics | Home screen shows the last valid cached savings data | `HomeViewModel` checks `SavingsCache.isValid()` before any network call; stale cache is still served if the request fails 
-| Background expiration check fails | Worker retries automatically with exponential backoff | `ExpirationCheckWorker.doWork()` returns `Result.retry()` in the `catch` block; worker is registered with `ExistingPeriodicWorkPolicy.KEEP` 
-| Reconnect | Next user action triggers a fresh fetch; background worker resumes normally | `forceRefresh = true` path in `InventoryRepository`; WorkManager reschedules the worker when connectivity is restored 
-| Permanent failure | Error state is displayed with a descriptive message; no crash | `unwrapNetworkCause()` in ViewModels traverses the exception cause chain and converts it to a readable string 
-
+| Offline — read inventory | Last cached items are shown from Room; no empty screen, no crash | `InventoryRepository.getInventory()` returns `localItems` inside the `catch` block; `FoodItemDao.getAllItems()` returns `Flow<List<FoodItemEntity>>` |
+| Offline — create item | Error UiState is emitted; user is prompted to retry | `InventoryViewModel` catches the network exception inside `viewModelScope.launch`; `addItemState` is set to `Error(message)` |
+| Offline — consume / discard | Action is rejected with a friendly error dialog; the item stays in inventory | `InventoryViewModel.consumeItem` / `discardItem` set `_actionState` to `Error(message)`; `ItemDetailScreen` shows the error in an `AlertDialog` |
+| Offline — recipe suggestions | `RecipeRepository` returns `Result.Error`; the screen shows an error state with retry | `RecipeRepository.getRecommendedRecipes()` wraps the call in try/catch and surfaces the exception message |
+| Network failure on user segment (T4.1) | Screen shows error state with retry; the home teaser card is still tappable | `UserSegmentViewModel.loadSegment()` sets `_uiState` to `Error(message)` |
+| Network failure on waste analytics (T3.2) | Screen shows error state with retry | `RecipeImpactViewModel.loadImpact()` sets `_uiState` to `Error(message)` |
+| Network failure on analytics events | Logged silently to logcat; UI is never blocked | `AnalyticsRepository.logEvent()` catches exceptions inside `externalScope.launch` and only calls `Log.w(TAG, ...)` |
+| Network failure on analytics | Home screen shows the last valid cached savings data | `HomeViewModel` checks `SavingsCache.isValid()` before any network call; stale cache is still served if the request fails |
+| Background expiration check fails | Worker retries automatically with exponential backoff | `ExpirationCheckWorker.doWork()` returns `Result.retry()` in the `catch` block; worker is registered with `ExistingPeriodicWorkPolicy.KEEP` |
+| Airplane mode toggled in foreground | Red banner appears within ~1 second; disappears automatically when connectivity returns | `NetworkMonitor.callback.onLost` / `onAvailable` recomputes `_isOnline`; `OfflineBanner` collects the `StateFlow` with `collectAsStateWithLifecycle()` |
+| Reconnect | Next user action triggers a fresh fetch; banner disappears | `forceRefresh = true` path in `InventoryRepository`; `OfflineBanner` re-hides automatically when `isOnline` flips back to `true` |
+| Permanent failure | Error state is displayed with a descriptive message; no crash | `InventoryViewModel.getUserFriendlyMessage()` traverses the exception cause chain and converts it to a readable string |
 
 ## 4.1 Scenarios Managed - Flutter
 
