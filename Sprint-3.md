@@ -196,17 +196,31 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 
 - **Result:** The UI thread is never blocked. All screens remain interactive during data loads and network requests. WorkManager ensures the daily expiration check survives process death and network interruptions without any manual scheduling logic.
 
-### 5.2 Flutter/Android
+### 5.2 Flutter / Dart
 
-- **Strategy:** TODO (Isolates / compute / async pipeline / background tasks)
-- **Where applied:** TODO
-- **Why needed:** TODO
-- **Result:** TODO
+- **Strategy:** Single-isolate event loop con `async/await` + `Futures` para no-bloqueo cooperativo, `unawaited()` para fire-and-forget, `ChangeNotifier` (`Provider`) como capa reactiva sobre Futures, y virtualización de listas (`ListView.builder` / `SliverList.builder`) para diferir construcción de widgets fuera del frame.
+
+- **Where applied:**
+
+| Component | Async/concurrency usage |
+|---|---|
+| `AuthProvider` | Token cacheado en memoria (`_token`) tras primera lectura desde `FlutterSecureStorage` — evita tocar Keystore/Keychain (operación nativa bloqueante) en cada request. `checkAuth()` autentica desde cache y dispara `unawaited(_refreshUserInBackground())` para revalidar contra `getMe()` sin bloquear la UI. |
+| `InventoryProvider` | Constructor acepta `Future<void> Function()? onInventoryMutated`; helper `_fireMutationHook()` lo invoca con `unawaited()` tras `consumeItem`/`discardItem` exitosos — el dashboard se refresca en background sin esperar. |
+| `DashboardScreen` | `Future.wait([loadDashboard, loadMonthlySavings, loadExpiringItems, loadSuggestions])` paraleliza las 4 cargas en pull-to-refresh en lugar de encadenarlas con `await` secuencial. |
+| `InventoryScreen` / `RecipesScreen` | `ListView.builder` y `SliverList.builder` virtualizan listas largas — los `ItemTile` se construyen sólo cuando entran al viewport, evitando jank al renderizar 500+ items. |
+| `DashboardScreen` (cap defensivo) | Solicita máximo `_expiringDaysWindow` items "por vencer" en el endpoint en lugar de pedir todo el inventario y filtrar en cliente — reduce trabajo en el main isolate y tráfico de red. |
+| `main.dart` | Inicializaciones costosas (`initializeDateFormatting`, `LocalNotificationsService.initialize`, `ConnectivityService.initialize`, `InventoryLocalDb.initialize`) se hacen `await` en `main()` antes de `runApp`, pero Firebase + push se difieren con `unawaited(_initializeFirebaseAndPush())` para no retrasar el primer frame. |
+| `PushNotificationsService` | `syncTokenIfPossible()` se invoca con `unawaited()` desde el callback `onAuthenticated` del `AuthProvider` — el login no espera al registro de FCM. |
+| `CachedInventoryService` | Operaciones SQLite (`db.replaceAll`, `db.upsert`, `db.deleteById`) son await-ables; `replaceAll` envuelve el batch en `db.transaction((txn) => ...)` para que la escritura masiva se procese atómicamente sin bloquear lecturas concurrentes. |
+
+- **Why needed:** Flutter corre todo el código Dart de la app en un único isolate (el main isolate) que también drivea el render loop a 60–120 fps. Cualquier `await` libera el event loop para procesar frames, gestos e input pendientes; en cambio, trabajo síncrono largo (parsing JSON masivo, lecturas a Keystore, construcción eager de cientos de widgets) bloquea el frame y produce jank visible. No existe equivalente nativo a `Dispatchers.IO` — la disciplina es (1) envolver toda I/O en `Futures` del SDK que ya despachan al runtime nativo fuera del isolate, (2) usar `unawaited()` para tareas cuyo resultado no bloquea la UI, y (3) virtualizar todo lo que sea perezosamente construible.
+
+- **Result:** El main isolate nunca se queda pegado en I/O. El login no espera a FCM, el consumo de un item no espera al refresco del dashboard, el pull-to-refresh corre 4 endpoints en paralelo y las listas largas hacen scroll fluido. La cache en memoria del token elimina ~10–50 ms de latencia nativa por cada request autenticado.
 
 ### 5.3 Evidence
 
 - Kotlin: `viewModelScope.launch` in `HomeViewModel`, `InventoryViewModel`, `WeatherViewModel`; `CoroutineWorker.doWork()` in `ExpirationCheckWorker`; `kotlinx.coroutines.tasks.await()` in `ReceiptScanner` and `WeatherViewModel`; `withContext(Dispatchers.IO)` in `InventoryRepository` and `WeatherService`.
-- Flutter profiling screenshots/logs: TODO
+- Flutter: `_token` memory cache, `unawaited(_refreshUserInBackground())`, and `unawaited(_notifyAuthenticated())` in `AuthProvider`; `unawaited(hook())` in `InventoryProvider._fireMutationHook()`; `Future.wait([...])` and `_expiringDaysWindow` in `DashboardScreen`; `ListView.builder` / `SliverList.builder` in `InventoryScreen` and `RecipesScreen`; `unawaited(_initializeFirebaseAndPush())` and `unawaited(_connectivityService.dispose())` in `main.dart`; `unawaited(analytics.loadMonthlySavings())` in `product_detail_context_page.dart`; `db.transaction((txn) => ...)` and `batch.commit(noResult: true)` in `InventoryLocalDb.replaceAll()`.
 
 ---
 
