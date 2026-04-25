@@ -92,8 +92,14 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 
 - Offline while browsing or reading inventory items
 - Network failure during savings analytics load on the home screen
+- Network failure during user segment load (BQ T4.1 screen)
+- Network failure during waste analytics load (BQ T3.2 screen)
 - Network failure when creating a new inventory item (manual entry or OCR)
+- Network failure when marking an item as consumed or discarded (PATCH /inventory/{id}/consume or /discard)
+- Network failure when fetching recipe suggestions or recipe detail
+- Network failure when posting `notification_received` / `notification_opened` events to the backend
 - Temporary network loss during the background daily expiration check
+- Live connectivity changes (airplane mode toggled while the app is in the foreground) detected via `ConnectivityManager.registerNetworkCallback`
 - Reconnection with automatic re-sync triggered by the next user action
 
 ### 4.2 Strategy Design — Kotlin/Android
