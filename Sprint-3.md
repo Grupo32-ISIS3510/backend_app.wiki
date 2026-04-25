@@ -212,6 +212,7 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 | `WeatherService` | `withContext(Dispatchers.IO)` isolates the OpenWeatherMap HTTP call from the caller's dispatcher. |
 | `ReceiptScanner` | `suspend fun scanReceipt()` uses `kotlinx.coroutines.tasks.await()` on the ML Kit `InputImage` processing task. |
 | `ExpirationCheckWorker` | Extends `CoroutineWorker`; `doWork()` is a `suspend` function executed off the main thread by WorkManager. |
+| `AnalyticsRepository` | Owns its own `CoroutineScope(SupervisorJob() + Dispatchers.IO)`. `SupervisorJob` ensures that a failure logging one event does not cancel the scope or prevent later events from being posted. Each `logEvent()` call uses `externalScope.launch { ... }` and catches all exceptions internally so failures never propagate up to the UI. |
 | `SecondServingApp` | Application-level `CoroutineScope(SupervisorJob() + Dispatchers.IO)` for startup tasks such as FCM token registration. Scope is cancelled in `onTerminate()`. |
 
 - **Why needed:** Android enforces strict mode on the main thread and throws `NetworkOnMainThreadException` for any network or disk I/O performed on it. Structured concurrency also guarantees that all coroutines launched inside `viewModelScope` are cancelled automatically when the ViewModel is cleared, preventing memory leaks and dangling callbacks.
