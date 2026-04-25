@@ -106,13 +106,19 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 
 - **Local-first reads:** `InventoryRepository.getInventory()` always queries the local Room database first. A network call is issued only when the local cache is stale (older than 24 hours) or when `forceRefresh = true` is explicitly passed. If the network call fails, the cached Room data is returned transparently to the UI, so the user never sees an empty screen.
 
-- **Write-through on connectivity:** `createInventoryItem()` calls the backend first, then persists the returned object to Room. If the backend is unreachable the exception is caught and an `Error` UiState is emitted, allowing the user to retry manually.
+- **Write-through on connectivity:** `createInventoryItem()`, `consumeInventoryItem()` and `discardInventoryItem()` call the backend first, then persist the result to Room and call `SavingsCache.invalidate()` because `saved_cop` / `wasted_cop` change with every consume/discard. If the backend is unreachable the exception is caught and an `Error` UiState is emitted, allowing the user to retry manually.
+
+- **Live connectivity awareness:** `data/NetworkMonitor.kt` is a singleton built on `ConnectivityManager.registerNetworkCallback`. The course document `Conectivity 2.0.pdf` recommends this API over the legacy `BroadcastReceiver` with `CONNECTIVITY_ACTION`, which Android N+ ignores when registered in the manifest. The monitor exposes a `StateFlow<Boolean> isOnline` collected by the UI via `collectAsStateWithLifecycle()`. Required permission: `ACCESS_NETWORK_STATE` (declared in `AndroidManifest.xml`).
+
+- **Reusable offline banner:** `ui/components/OfflineBanner.kt` is mounted at the top of `HomeScreen` and `InventoryScreen`. It uses `AnimatedVisibility` with `expandVertically` / `shrinkVertically` so the layout doesn't jump when connectivity changes. Spanish copy: *"Sin conexión — algunos datos pueden no estar al día."*
+
+- **Fire-and-forget event logging:** `data/AnalyticsRepository.kt` posts `notification_received` and `notification_opened` events to `POST /analytics/events` from a dedicated `CoroutineScope(SupervisorJob() + Dispatchers.IO)`. If the request fails the error is logged via `android.util.Log` and the user is never blocked. This is the *minimum-viable* offline strategy for telemetry; the durable Room queue + `Result.retry()` sync worker is documented as planned work for the next iteration.
 
 - **Retry policy via WorkManager:** `ExpirationCheckWorker` (a `CoroutineWorker`) returns `Result.retry()` on any exception. WorkManager applies exponential backoff automatically and re-schedules the task once connectivity is restored.
 
-- **Conflict resolution — Last-Write-Wins:** On a successful network sync, `InventoryRepository` executes an atomic `deleteAllItems()` followed by `insertItems()` inside a Room transaction. This ensures the local state always mirrors the authoritative backend state.
+- **Conflict resolution — Last-Write-Wins:** On a successful network sync, `InventoryRepository` executes an atomic `dao.deleteAllItems()` followed by `dao.insertAllItems(remote)` inside a Room transaction. This ensures the local state always mirrors the authoritative backend state.
 
-- **User feedback states:** `InventoryUiState` and `HomeUiState` are sealed classes with `Loading`, `Success`, and `Error` variants. The error branch distinguishes network-specific causes (`UnknownHostException`, `SocketTimeoutException`, `ConnectException`) from general exceptions and surfaces user-friendly Spanish error messages.
+- **User feedback states:** `InventoryUiState`, `HomeUiState`, `RecipesUiState`, `UserSegmentUiState`, `RecipeImpactUiState` and `ItemActionState` are sealed classes with `Loading`, `Success` and `Error` variants. The error branch distinguishes network-specific causes (`UnknownHostException`, `SocketTimeoutException`, `ConnectException`) from general exceptions and surfaces user-friendly Spanish messages (`InventoryViewModel.getUserFriendlyMessage`).
 
 ### 4.3 Behavior per Scenario
 
