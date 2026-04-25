@@ -8,6 +8,7 @@
 5. [Concurrency / Multi-threading Strategy](#5-concurrency--multi-threading-strategy)
 6. [Local Storage Strategy](#6-local-storage-strategy)
 7. [Caching Strategy](#7-caching-strategy)
+8. [Ethics Video](#8-ethics-video)
 
 ---
 
@@ -371,3 +372,7 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 - Flutter: `WeatherCacheService` (`readValidSnapshot()`, `saveSnapshot()`, 1-hour TTL); `WeatherSyncCacheService` (`markSynced()`, `markPending()`, `clear()`); `ContextAwareService` (cache-first
   decision, stale fallback, connectivity retry); `ProductDetailContextPage` (`ContextAwareState` in-memory UI state); `WeatherService` (network weather fetch); `StorageRecommendationEngine` (weather-
   based storage advice).
+
+
+## 8. Ethics video
+https://youtu.be/Fjvwf3wUcHo
