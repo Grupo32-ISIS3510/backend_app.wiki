@@ -115,39 +115,59 @@ Each mirror pair implements the same 2 BQs in both platforms to keep feature par
 | Permanent failure | Error state is displayed with a descriptive message; no crash | `unwrapNetworkCause()` in ViewModels traverses the exception cause chain and converts it to a readable string 
 
 
-## 4.1 Scenarios Managed — Flutter
+## 4.1 Scenarios Managed - Flutter
 
 - Offline while browsing or loading recipe suggestions
 - Offline while browsing inventory items on the home screen
 - Network failure when saving scanned items from OCR (camera receipt scan)
 - Network failure when manually creating an inventory item
 - Network failure when recording telemetry events (scan, expiry accuracy, screen analytics)
-- Reconnection with automatic re-sync triggered by `ConnectivityProvider`
+- Offline while loading context-aware product storage recommendations
+- Network, GPS, or Open-Meteo failure while fetching real-time weather for context-aware recommendations
+- Firebase/FCM unavailable while obtaining or refreshing the device push token
+- Backend unavailable while registering the device token or updating push notification preferences
+- Notification tap received before the app route listener is attached
+- Reconnection with automatic re-sync triggered by `ConnectivityProvider`, `ContextAwareService`, and push sync retry triggers
 
-## 4.2 Strategy Design — Flutter
+## 4.2 Strategy Design - Flutter
 
-- **Local-first reads:** `InventoryProvider.loadItems()` always queries local SQLite via `LocalInventoryService` first. `RecipeProvider.loadSuggestions()` reads from `LocalRecipeCacheService` (SharedPreferences) first. A network call is issued immediately after; if it succeeds, the local store and UI are updated. If it fails, the UI keeps showing cached data — the user never sees an empty screen.
+- **Local-first reads:** `InventoryProvider.loadItems()` always queries local SQLite via `LocalInventoryService` first. `RecipeProvider.loadSuggestions()` reads from `LocalRecipeCacheService` (SharedPreferences) first. `ContextAwareService.loadContextAwareState()` reads from `WeatherCacheService.readValidSnapshot()` (SharedPreferences) first. A network call is issued immediately after; if it succeeds, the local store/cache and UI are updated. If it fails, the UI keeps showing cached data - the user never sees an empty screen when cache exists.
 
-- **Write-through on connectivity:** `InventoryProvider.addItem()` calls the backend first, then persists the returned object to SQLite via `LocalInventoryService.upsertItem()`. If the backend is unreachable, the operation is enqueued in the `pending_operations` table (SQLite) and the UI shows an orange snackbar: "Guardado localmente — se sincronizará cuando haya conexión". Returns `'synced'` or `'queued'` so the UI can distinguish both cases.
+- **Write-through on connectivity:** `InventoryProvider.addItem()` calls the backend first, then persists the returned object to SQLite via `LocalInventoryService.upsertItem()`. If the backend is unreachable, the operation is enqueued in the `pending_operations` table (SQLite) and the UI shows an orange snackbar: "Guardado localmente - se sincronizara cuando haya conexion". Returns `'synced'` or `'queued'` so the UI can distinguish both cases.
 
-- **Retry policy via ConnectivityProvider:** `ConnectivityService` (Singleton, `connectivity_plus`) emits a `Stream<bool>` on every network change. `ConnectivityProvider` listens to this stream; on any offline→online transition, it automatically executes `syncPendingOperations()` (FIFO replay from SQLite), `flushToBackend()` on all telemetry services, and `loadItems()` to refresh with backend data.
+- **Context-aware cache and fallback:** `ContextAwareService.loadContextAwareState()` uses cached weather snapshots for personalized storage tips. If GPS, network, or Open-Meteo fails, it calls `WeatherSyncCacheService.markPending()` and then falls back to `WeatherCacheService.readAnySnapshot()`. If stale weather exists, recommendations remain personalized and the state is marked `isStale`; if no weather exists, `StorageRecommendationEngine.buildForWeather(null)` returns neutral conservation advice instead of blocking the screen.
 
-- **Conflict resolution — Last-Write-Wins:** On a successful network sync, `InventoryProvider` executes `upsertAll(response.items)` on the local SQLite database, replacing stale local data with the authoritative backend state.
+- **External service integration - weather:** `WeatherService.fetchCurrentWeather()` calls `api.open-meteo.com/v1/forecast` with GPS latitude/longitude and requests `temperature_2m` plus `relative_humidity_2m`. Non-2xx responses or incomplete payloads throw `WeatherException`, so `ContextAwareService` can persist pending sync state and continue with cached or fallback recommendations.
 
-- **User feedback states:** `ConnectivityProvider` exposes `isOnline` and `isSyncing` to the UI. `_OfflineBanner` in `HomeScreen` shows a grey bar ("Sin conexión — los cambios se guardarán localmente") when offline, an orange bar with spinner ("Reconectado — sincronizando cambios...") when syncing, and disappears when online. `ScannedItemsReviewScreen` and `AddItemScreen` show context-aware snackbar messages distinguishing synced vs. queued items.
+- **External service integration - push notifications:** `PushNotificationsService.syncTokenIfPossible()` obtains the Firebase Cloud Messaging token with an 8-second timeout. `_registerTokenIfPossible()` then calls `NotificationsApiService.registerDevice()` and `NotificationsApiService.updatePreferences()` against the backend. If Firebase, auth, or backend fails, `PushSyncCacheService.markPending(token, error: ...)` persists the token, pending timestamp, and last error in SharedPreferences.
+
+- **Retry policy via connectivity and app lifecycle triggers:** `ConnectivityService` (Singleton, `connectivity_plus`) emits a `Stream<bool>` on every network change. `ConnectivityProvider` listens to this stream; on any offline->online transition, it automatically executes `syncPendingOperations()` (FIFO replay from SQLite), `flushToBackend()` on all telemetry services, and `loadItems()` to refresh with backend data. `ContextAwareService` listens to `Connectivity.onConnectivityChanged` and runs `retryPendingSync()` when the device comes online. `PushNotificationsService` retries pending token registration during app startup, after authentication via `AuthProvider(onAuthenticated: _syncPushTokenAfterAuth)`, on FCM token refresh, and after foreground push reception.
+
+- **Conflict resolution - Last-Write-Wins:** On a successful network sync, `InventoryProvider` executes `upsertAll(response.items)` on the local SQLite database, replacing stale local data with the authoritative backend state. Context-aware weather uses the newest successful `WeatherSnapshot` saved by `WeatherCacheService.saveSnapshot()`. Push notification registration is idempotent: the latest FCM token stored in `PushSyncCacheService` is replayed and then marked `synced`.
+
+- **User feedback states:** `ConnectivityProvider` exposes `isOnline` and `isSyncing` to the UI. `_OfflineBanner` in `HomeScreen` shows a grey bar ("Sin conexion - los cambios se guardaran localmente") when offline, an orange bar with spinner ("Reconectado - sincronizando cambios...") when syncing, and disappears when online. `ScannedItemsReviewScreen` and `AddItemScreen` show context-aware snackbar messages distinguishing synced vs. queued items. `ProductDetailContextPage` shows context-aware recommendation messages such as cached weather, stale weather, or fallback conservation advice, and subscribes to `ContextAwareService.onSyncStatusChanged` to reload when weather sync becomes `synced`. `PushNotificationsService` exposes `onNotificationTap` and `consumePendingTapRoute()` so notification taps still navigate through `GoRouter` even if the tap arrives before listeners are attached.
 
 ## 4.3 Behavior per Scenario
 
 | Scenario | Expected App Behavior | Flutter Evidence |
-|----------|----------------------|-----------------|
-| Offline — read inventory | Last cached items are shown from SQLite; no empty screen, no crash | `InventoryProvider.loadItems()` reads from `LocalInventoryService.getAllItems()` inside the first `try` block; if network fails, `_items` retains local data |
-| Offline — read recipes | Last cached suggestions shown from SharedPreferences; only recipes with `inventoryMatches > 0` displayed | `RecipeProvider.loadSuggestions()` reads from `LocalRecipeCacheService.getCachedSuggestions()` first; filters by `inventoryMatches > 0` |
-| Offline — save scanned items (OCR) | Items enqueued locally; orange snackbar informs user | `InventoryProvider.addItem()` catches network exception, calls `LocalInventoryService.enqueuePendingOperation()`, returns `'queued'`; `ScannedItemsReviewScreen` shows "guardados localmente — se sincronizarán con conexión" |
-| Offline — create item manually | Item enqueued locally; orange snackbar informs user | `AddItemScreen._save()` checks return value `'queued'` and shows orange SnackBar: "Guardado localmente — se sincronizará cuando haya conexión" |
-| Offline — telemetry recording | Events saved to SharedPreferences, backend push fails silently | `ScanTelemetryService._saveLocally()`, `ExpiryTelemetryService._saveLocally()`, `ScreenAnalyticsService._saveLocally()` always persist first; `_tryPushToBackend()` catches exceptions silently |
-| Reconnect | Automatic sync: pending CRUD replayed, telemetry flushed, inventory refreshed | `ConnectivityProvider._syncAll()` calls `syncPendingOperations()`, then `Future.wait([flushPendingToBackend(), flushToBackend(), flushToBackend()])`, then `loadItems()` |
-| Permanent failure | Cached data remains visible; error message only if no cache exists | `RecipeProvider`: `_error` is set only `if (_suggestions.isEmpty)`; `InventoryProvider`: `_error` set only `if (_items.isEmpty)` — otherwise UI shows cached data |
-
+|---|---|---|
+| Offline - read inventory | Last cached items are shown from SQLite; no empty screen, no crash | `InventoryProvider.loadItems()` reads from `LocalInventoryService.getAllItems()` inside the first `try` block; if network fails, `_items` retains local data |
+| Offline - read recipes | Last cached suggestions shown from SharedPreferences; only recipes with `inventoryMatches > 0` displayed | `RecipeProvider.loadSuggestions()` reads from `LocalRecipeCacheService.getCachedSuggestions()` first; filters by `inventoryMatches > 0` |
+| Offline - save scanned items (OCR) | Items enqueued locally; orange snackbar informs user | `InventoryProvider.addItem()` catches network exception, calls `LocalInventoryService.enqueuePendingOperation()`, returns `'queued'`; `ScannedItemsReviewScreen` shows "guardados localmente - se sincronizaran con conexion" |
+| Offline - create item manually | Item enqueued locally; orange snackbar informs user | `AddItemScreen._save()` checks return value `'queued'` and shows orange SnackBar: "Guardado localmente - se sincronizara cuando haya conexion" |
+| Offline - telemetry recording | Events saved to SharedPreferences, backend push fails silently | `ScanTelemetryService._saveLocally()`, `ExpiryTelemetryService._saveLocally()`, `ScreenAnalyticsService._saveLocally()` always persist first; `_tryPushToBackend()` catches exceptions silently |
+| Offline - context-aware recommendations with fresh cache | Product detail shows cached weather-based storage recommendation; no empty state | `ContextAwareService.loadContextAwareState()` calls `WeatherCacheService.readValidSnapshot()` first and returns `fromCache: true`, `isStale: false` |
+| Offline - context-aware recommendations with stale cache | Product detail remains usable, shows stale weather recommendations, and informs that it will update when connection returns | Catch block calls `WeatherSyncCacheService.markPending()`, then `WeatherCacheService.readAnySnapshot()` and returns `fromCache: true`, `isStale: true` |
+| Offline - context-aware recommendations without cache | Product detail shows neutral conservation advice instead of crashing | `StorageRecommendationEngine.buildForWeather(null)` returns standard recommendations and `ContextAwareState` sets `usingFallback: true` |
+| Weather API or GPS failure | Error is converted into pending sync and cache/fallback behavior | `WeatherService.fetchCurrentWeather()` throws `WeatherException` on non-2xx or incomplete Open-Meteo responses; `LocationService.getCurrentPosition()` throws `LocationException` on disabled/denied location; `ContextAwareService` catches both and calls `WeatherSyncCacheService.markPending()` |
+| Firebase/FCM unavailable | App continues running; pending token sync is retried later | `PushNotificationsService.syncTokenIfPossible()` catches `getToken()` failures and calls `retryPendingSync()` |
+| Backend unavailable while registering push token | FCM token is persisted locally with pending status and error details | `_registerTokenIfPossible()` catches backend errors and calls `PushSyncCacheService.markPending(token, error: error.toString())` |
+| User logs in after push sync failed | Pending token registration is retried once the auth token exists | `AuthProvider(onAuthenticated: _syncPushTokenAfterAuth)` calls `PushNotificationsService.syncTokenIfPossible()` |
+| FCM token refresh while app is active | New token is registered if possible; otherwise it is queued for retry | `FirebaseMessaging.onTokenRefresh.listen()` calls `_registerTokenIfPossible(token)` |
+| Foreground push received with pending sync | App shows local notification and uses the network event to drain pending push registration | `FirebaseMessaging.onMessage.listen()` calls `LocalNotificationsService.showForegroundPushNotification()` and `unawaited(retryPendingSync())` |
+| Notification tap before route listener is ready | Route is stored and consumed later so navigation is not lost | `_emitTapRoute()` stores `_pendingTapRoute`; `main.dart` calls `consumePendingTapRoute()` and routes with `_router.go(route)` |
+| Reconnect | Automatic sync: pending CRUD replayed, telemetry flushed, inventory refreshed, context-aware weather refreshed, pending push registration retried | `ConnectivityProvider._syncAll()` calls `syncPendingOperations()`, then `Future.wait([flushPendingToBackend(), flushToBackend(), flushToBackend()])`, then `loadItems()`; `ContextAwareService.retryPendingSync()` refreshes weather; `PushNotificationsService.retryPendingSync()` replays pending FCM token |
+| Permanent failure | Cached data remains visible; error message only if no cache exists | `RecipeProvider`: `_error` is set only `if (_suggestions.isEmpty)`; `InventoryProvider`: `_error` set only `if (_items.isEmpty)`; `ContextAwareService` returns stale weather or neutral fallback when live context fails |
 
 ---
 
