@@ -1,0 +1,238 @@
+# Sprint 4 — App Implementation and Definition
+
+## Table of Contents
+1. [Team Organization](#1-team-organization)
+2. [Sprint 4 Business Questions (New)](#2-sprint-4-business-questions-new)
+3. [Implemented Features List (Sprint 2 + Sprint 3 + Sprint 4)](#3-implemented-features-list)
+4. [Eventual Connectivity Strategy](#4-eventual-connectivity-strategy)
+5. [Concurrency / Multi-threading Strategy](#5-concurrency--multi-threading-strategy)
+6. [Local Storage Strategy](#6-local-storage-strategy)
+7. [Caching Strategy](#7-caching-strategy)
+8. [Ethics video](#8-ethics-video)
+
+---
+
+## 1. Team Organization
+
+
+https://github.com/orgs/Grupo32-ISIS3510/projects/1
+
+### 1.1 Subgroups by Platform
+
+- **Kotlin/Android:** Gabriela, Jeronimo, Juan
+- **Flutter/Android:** Jesed, Miguel, Felipe
+
+### 1.2 Mirror Pairs (Cross-platform parity)
+
+| Pair | Kotlin | Flutter |
+|---|---|---|
+| Pair A | Juan | Jesed | 
+| Pair B | Gabriela | Miguel | 
+| Pair C | Jeronimo | Felipe | 
+
+### 1.3 Work Distribution Rule
+
+Each mirror pair implements the same BQ on both platforms to keep feature parity
+and simplify Viva Voce defense.
+
+---
+
+## 2. Sprint 4 Business Questions (New)
+
+> **Important:** All BQs below are different from Sprint 2 and Sprint 3 BQs.
+
+### 2.1 Sprint 2 + Sprint 3 BQs (for traceability, not repeated)
+
+Sprint 2: T1.1, T1.2, T2.1, T2.3, T3.1, T5.1  
+Sprint 3: T2.2, T4.2 (Pair A) · T3.2, T4.1 (Pair B) · T3.3, T3.5 (Pair C)
+
+### 2.2 Sprint 4 BQs
+
+| BQ ID | Business Question | Type | Pair | Kotlin Owner | Flutter Owner |
+|---|---|---|---|---|---|
+| T2.4 | What has been the monthly trend of value saved vs. value lost by the user over the last 3 months, and which food categories represent the greatest waste reduction opportunity? | T2 | Pair A | Juan | Jesed |
+| T3.4 | What is the distribution of response times (in minutes/hours) to expiration alerts among users who take action? | T3 | Pair A | — | — | 
+| [T_B] | [BQ Gabriela/Miguel] | [Type] | Pair B | Gabriela | Miguel |
+| [T_C] | [BQ Jeronimo/Felipe] | [Type] | Pair C | Jeronimo | Felipe | 
+
+---
+
+### 2.3 BQ Justifications
+
+#### T2.4 — New Question (Sprint 4 addition to T2 type)
+
+**Full question:** *"What has been the monthly trend of value saved vs. value lost
+by the user over the last 3 months, and which food categories represent the greatest
+waste reduction opportunity?"*
+
+**Type:** T2 — Direct user experience improvement
+
+**Why this is a T2 question:**  
+T2 questions focus on improving the daily experience of individual users through
+personalized, actionable data visible inside the app. T2.2 (Sprint 3) answered
+*"how much did I save this month?"* as a single scalar. T2.4 extends that with
+a temporal trend (last 3 months) and a category breakdown. Both serve the same
+user motivation goal: reinforcing financial awareness and behavioral change.
+
+**Why it was not in Sprint 1:**  
+Sprint 1's T2 enumeration captured the most atomic form of each question within
+scope constraints. The Sprint 1 solution description (§1.2) explicitly states
+*"monthly waste trends"* and *"types of food most frequently discarded"* as
+platform features, but they were not broken out as a standalone BQ because the
+temporal/category decomposition was considered implementation detail of T2.2
+at that stage. Sprint 4 formalizes this dimension as a separate, measurable BQ.
+
+**Why it is not a duplicate of T2.2:**  
+T2.2 answers: scalar amount saved in the current calendar month.  
+T2.4 answers: directional trend over 3 months + which categories drive the loss.  
+These are complementary: T2.2 is a snapshot, T2.4 is a trend with root-cause analysis.
+
+**Data source:** `GET /analytics/waste?months=3` (value_lost_cop grouped by month
+and food category) + `GET /analytics/savings?month=M&year=Y` per month.
+
+**Answered by:** SavingsDetailScreen (Kotlin) / equivalent screen (Flutter).
+
+---
+
+#### T3.4 — From Sprint 1 (first implementation in Sprint 4)
+
+**Full question:** *"What is the distribution of response times (in minutes/hours)
+to expiration alerts among users who take action?"*
+
+**Type:** T3 — Features analysis
+
+**Status in previous sprints:** Defined in Sprint 1, not implemented in Sprint 2
+or Sprint 3. The backend started logging the required events (notification_received,
+notification_opened, consumed, discarded) in Sprint 3.
+
+**Why T3:** T3 questions analyze the *distribution* of a behavioral or performance
+metric to inform a product decision. T3.4 produces a histogram of user response
+times that directly informs *when* notifications should be sent (e.g., earlier
+for categories where users take > 24h to act).
+
+**Data source:** `GET /api/v1/analytics/alert-response-times?days=30`
+(delta between notification_received/opened event and the subsequent consumed/discarded
+inventory event, per user, grouped into time buckets).
+
+**Answered by:** AlertResponseTimeCard in the web Dashboard.
+
+---
+
+## 3. Implemented Features List
+
+### 3.1 Sprint 2 Features (Baseline)
+Feature | Kotlin | Flutter
+-- | -- | --
+Authentication | Done. Email/password login and registration via LoginViewModel and LoginDataSource. Token persisted in SessionManager (SharedPreferences) with a 55-minute TTL. AuthInterceptor injects the Bearer token on every protected request. | Done. Email/password login and registration via AuthProvider and AuthServiceImpl. Token persisted in FlutterSecureStorage (Keystore on Android, Keychain on iOS) under the auth_token key. ApiClient.setToken() injects the Bearer token on every protected request via the Authorization header. Logout clears the token and resets the ApiClient state.
+Sensor feature | Done. Camera-based OCR receipt scanner (ReceiptScanner.kt)  using ML Kit Text Recognition. Extracts product names, prices, and  expiry dates, then auto-categorizes items into 10 food categories.  GPS/location sensor used in WeatherViewModel via Google Play Services fusedLocationClient. | Done. Camera-based OCR receipt scanner (ReceiptScannerService —  Facade pattern) using ML Kit Text Recognition via  google_mlkit_text_recognition. Extracts product names, prices, and  expiry dates through ReceiptParserService with regex-based parsing, then  auto-categorizes items into 10 food categories. GPS/location sensor  used in AddItemScreen via geolocator package for context-aware item  tagging. Weather data fetched via WeatherCacheService with 1-hour TTL in  SharedPreferences.
+Type 2 feature | Done. Savings analytics dashboard (HomeViewModel + SavingsAnalyticsResponse) queries GET /analytics/savings for monthly saved_cop and wasted_cop amounts, displayed on the home screen with cached results. | Done. The InventoryItem data model directly maps the daysRemaining integer from the API response and utilizes convenience getters (such as isExpiringSoon, isExpired, and totalValue) to quickly evaluate item status and cost. To manage this data, the InventoryProvider fetches items nearing expiration via a dedicated API endpoint and supplies the results to the DashboardScreen.  The UI then leverages this state to render a "Comer Primero" (Eat  First) section, where users can filter inventory using category-based ChoiceChips and visually track the expiration urgency of each item through a LinearProgressIndicator Also, there is an initial implementation of Monthly Savings, but these section is not fetching from backend.
+Context-aware feature | Done. WeatherService fetches real-time temperature and  humidity from OpenWeatherMap API using the device's current GPS  coordinates, then provides per-category storage recommendations (e.g.,  "Alta humedad (75%) -> guarda en lugar seco o nevera"). Results are  cached for 24 hours to avoid redundant API calls. | Done. Flutter uses WeatherService together with the device location flow (LocationService  / location permission handling) to fetch real-time weather data such as  temperature and humidity from OpenWeatherMap. That context is then used  by the context-aware recommendation layer, including ContextAwareService,WeatherCacheService, and StorageRecommendationEngine,  to generate per-category storage advice for inventory items, such as  recommending dry storage, refrigeration, or avoiding high humidity.  Weather results are cached to reduce repeated API calls and keep the  feature responsive.
+Smart feature | Done. ShelfLifePredictor: rule-based shelf-life  estimator covering 10 food categories across 3 storage types  (refrigerado, congelado, ambiente). Calculates remaining shelf-life  percentage and applies per-category safety margins (e.g., meat/fish: 0  days, canned goods: 30 days). | Smart Recipes (Strategy pattern): recipe suggestion engine that  matches user inventory ingredients against a backend recipe database.  Implements 3 interchangeable sorting strategies at runtime: by  ingredient match count, by shortest prep time, and by expiry urgency  (composite score). Only shows recipes with at least 1 matching  ingredient. Uses cache-then-network for offline-first responsiveness.
+External service integration | Done. OpenWeatherMap REST API for weather and humidity data. Firebase Cloud Messaging (FCM) for push notifications; SecondServingMessagingService registers the device token at POST /notifications/token. ML Kit for on-device OCR processing. | Done. Flutter integrates external services needed by the app experience: OpenWeatherMap through WeatherService for weather and humidity data, Firebase Cloud Messaging through PushNotificationsService and NotificationsApiService for push notifications and device-token sync, and ML Kit through ReceiptScannerService  for OCR-based receipt processing. These integrations allow the app to  combine backend communication, notifications, weather context, and  on-device text recognition inside the Flutter workflow.
+
+
+### 3.2 Sprint 3 Features
+
+Feature | Kotlin | Flutter | 
+-- | -- | -- |
+Eventual connectivity coverage for all flows | Done. Local-first InventoryRepository reads Room first and only hits  the network when the cache is stale (TTL 24 h) or forceRefresh is  requested; on network failure it transparently returns cached data so  the UI never goes blank. ExpirationCheckWorker (CoroutineWorker) returns  Result.retry() on any exception so WorkManager applies exponential  backoff automatically. New in Sprint 3: NetworkMonitor is a singleton  built on ConnectivityManager.registerNetworkCallback (the API  recommended by Conectivity 2.0 for Android N+, since the legacy  BroadcastReceiver with CONNECTIVITY_ACTION is ignored when declared in  the manifest), exposing a StateFlow of isOnline. A reusable  OfflineBanner Composable is mounted on top of HomeScreen and  InventoryScreen and uses AnimatedVisibility so the layout doesn't jump  when connectivity changes. AnalyticsRepository posts  notification_received and notification_opened events fire-and-forget  against POST /analytics/events from a dedicated CoroutineScope with  SupervisorJob and Dispatchers.IO; failures are logged silently and never  block the UI. Permission ACCESS_NETWORK_STATE was added to  AndroidManifest.xml; without it the network callbacks never fire.  Durable Room queue plus Result.retry sync worker for telemetry is  documented as planned next-iteration work in section 4. | The application implements a robust "eventual connectivity"  architecture to ensure seamless offline functionality and resilient  authentication. A singleton ConnectivityService monitors the network state, triggering a ConnectivityProvider  to synchronize queued SQLite operations and batch-send telemetry upon  reconnection, while the UI provides real-time feedback via an offline  banner. Core features operate independently of the network: OCR  processing runs entirely on-device via ML Kit, recipes utilize a  cache-then-network strategy, and inventory actions return immediate sync  statuses. Authentication is optimized through an optimistic UI  approach, where the user session is instantly hydrated from FlutterSecureStorage  and revalidated in the background, allowing direct app access without  an internet connection. Furthermore, the system intelligently  distinguishes between network errors (preserving the session) and 401  unauthorized responses (triggering a hard logout and wiping the SQLite  cache), while utilizing an in-memory token cache to minimize expensive  secure storage reads. |  
+New BQ implementation (6 total) | Done. T2.2 and T3.4 owned by Juan (Pair A); T3.2 and T4.1 by  Gabriela (Pair B); T3.3 and T3.5 by Jeronimo (Pair C). Pair B  implementation: T3.2 shows hand-drawn horizontal box plots, one per food  category, displaying min, Q1, median, Q3 and max of monthly  value_lost_cop observations from GET /analytics/waste; the box is drawn  with Compose Canvas primitives (no chart library) and quantiles use  linear interpolation in BoxPlotStats. Caveat: the backend aggregates by  food category, not by recipe category as the BQ asks; closing that gap  requires CQRS from recipe_interactions and inventory_events, planned for  the next iteration. T4.1 shows a cluster diagram with three circular  nodes (Passive, Neutral, Proactive) where the user's current cluster is  highlighted; the Kotlin client only consumes GET /analytics/segment and  the formula (proactive if open_rate ≥ 0.6 and recipes_cooked ≥ 3;  passive if open_rate < 0.2 and recipes_cooked == 0) is computed  server-side. Three logging hooks feed the formula: ExpirationNotifier  and SecondServingMessagingService post notification_received after local  and FCM notifications respectively, and MainActivity.onCreate posts  notification_opened when the launching intent carries a notification  extra. Recipe interactions are also logged via POST  /recipes/{id}/interact (action viewed on detail open, cooked on cook  button), which is what populates recipe_interactions for the formula.  Both BQs are answered from the per-user perspective inside the app. The  cross-cohort reading (e.g., what fraction of all users are Proactive, or  how waste distributes across the entire user base) would require  admin-level endpoints aggregating across users; those are not exposed by  the AWS backend and are documented as planned work. | Done. T2.2 AddItemScreen captures unit_price (optional decimal  input, validated ≥ 0). Marking an item as consumed  (product_detail_context_page.dart → _handleConsume() →  InventoryProvider.consumeItem) triggers  AnalyticsProvider.loadMonthlySavings() automatically via the  onInventoryMutated callback wired in main.dart. The dashboard reads  "Ahorrado este mes" from the dedicated backend endpoint GET  /analytics/savings?month=M&year=Y (Bearer token) and renders  savings.savedCop in DashboardScreen._buildStatsCard, T3.4 Backend was  adjust to respond this BQ; T3.2 and T4.1 by Miguel (Pair B); T3.3 and  T3.5 by Felipe (Pair C). |  
+Concurrency strategy integrated | Done. Coroutines (viewModelScope, Dispatchers.IO, Flow, StateFlow) and CoroutineWorker via WorkManager. | Done. Concurrency strategy integrated with async/await, Future.wait(), and unawaited(): AuthProvider caches the token and revalidates in the background, InventoryProvider triggers dashboard refreshes without blocking the UI, DashboardScreen parallelizes dashboard loads, long lists use ListView.builder / SliverList.builder, and SQLite operations run as Futures with transactions to avoid jank on the main isolate. 
+Local storage strategy integrated | Done. Room database (FoodItemEntity / FoodItemDao) and SharedPreferences for session, analytics cache, weather cache, and notification deduplication. | Done. SQLite via sqflite (AppDatabase Singleton /  LocalInventoryService DAO) for structured inventory data and offline  queue (pending_operations table). SharedPreferences for telemetry  events, recipe cache, and weather cache. flutter_secure_storage (AES on  Android, Keychain on iOS) for JWT token in AuthProvider.  cached_network_image for recipe image disk cache. |  
+Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -> SavingsCache (24 h) -> network. | Done. Context-aware weather cache uses WeatherCacheService / WeatherSyncCacheService with a 1-hour TTL before requesting fresh weather data.
+
+
+### 3.3 Sprint 4 New Implementations
+
+| Feature | Kotlin | Flutter | Dashboard | Notes |
+|---|---|---|---|---|
+| **SavingsDetailScreen — BQ T2.4** | Done. Clickable savings card on HomeScreen opens SavingsDetailScreen. Calls GET /analytics/savings and GET /analytics/waste in parallel (async/awaitAll). Shows 3-month trend and top waste categories. WasteCache (SharedPreferences, 24h TTL) + OfflineBanner. | TODO | — | Answers T2.4 |
+| **AlertResponseTimeCard — BQ T3.4** | — | — | Done. New card in DashboardGrid showing avg/p50/p95 response time from notification to consume/discard. Histogram with Recharts BarChart. | Answers T3.4 |
+| **[Feature Pair B]** | TODO | TODO | — | [BQ] |
+| **[Feature Pair C]** | TODO | TODO | — | [BQ] |
+
+---
+
+## 4. Eventual Connectivity Strategy
+
+> Required by Sprint 4.
+
+### 4.1 Scenarios Managed — Kotlin/Android (Sprint 4 additions)
+
+- Network failure during SavingsDetailScreen load (waste trend + savings parallel calls)
+- Offline while navigating to SavingsDetailScreen (serve WasteCache data)
+
+### 4.2 Strategy Design — Kotlin/Android (Sprint 4 additions)
+
+<!-- Describe SavingsDetailViewModel cache-first strategy + OfflineBanner behavior -->
+
+### 4.3 Behavior per Scenario
+
+| Scenario | Expected App Behavior | Kotlin Evidence |
+|---|---|---|
+| Offline — open SavingsDetailScreen | Last cached waste trend shown from WasteCache; OfflineBanner visible | `SavingsDetailViewModel` checks WasteCache before network call; OfflineBanner collects `NetworkMonitor.isOnline` |
+| Network failure on parallel load | Error state shown with retry button; banner visible | `async { } + awaitAll()` wrapped in try/catch; `_uiState` set to `Error(message)` |
+| Reconnect | User taps retry; fresh data fetched; cache updated | Retry button calls `loadData(forceRefresh = true)` |
+
+<!-- Pair B and C add their scenarios below -->
+
+---
+
+## 5. Concurrency / Multi-threading Strategy
+
+### 5.1 Kotlin/Android (Sprint 4 additions)
+
+- **New pattern:** `async { } + awaitAll()` in `SavingsDetailViewModel.loadData()`
+  launches two independent network calls in parallel:
+  `val savingsDeferred = async { repo.getSavings(month, year) }`
+  `val wasteDeferred   = async { repo.getWasteTrend(months = 3) }`
+  `val (savings, waste) = awaitAll(savingsDeferred, wasteDeferred)`
+  This reduces total load time vs. sequential `await` calls.
+
+<!-- Pair B and C add their concurrency patterns below -->
+
+### 5.2 Flutter/Dart (Sprint 4 additions)
+<!-- TODO: Jesed/Miguel/Felipe -->
+
+### 5.3 Evidence
+<!-- Fill with file references once implemented -->
+
+---
+
+## 6. Local Storage Strategy
+
+### 6.1 Kotlin/Android (Sprint 4 additions)
+
+| Store | Technology | Contents | TTL |
+|---|---|---|---|
+| `waste_trend_cache` | SharedPreferences | waste trend JSON (month, category, value_lost_cop), cached_months, cached_at_ms | 24 hours |
+
+<!-- Pair B and C add their storage below -->
+
+### 6.2 Flutter/Android (Sprint 4 additions)
+<!-- TODO -->
+
+### 6.3 Evidence
+<!-- Fill with file references once implemented -->
+
+---
+
+## 7. Caching Strategy
+
+### 7.1 Kotlin/Android (Sprint 4 additions)
+
+- **New cache:** `WasteCache` (SharedPreferences) for SavingsDetailScreen waste trend data.
+- **Policy:** TTL 24h. Invalidated when user consumes/discards a food item
+  (same trigger as SavingsCache.invalidate()).
+- **Decision logic in SavingsDetailViewModel:**
+  1. If StateFlow already holds Success + WasteCache.isValid() → return immediately
+  2. If StateFlow empty but WasteCache.isValid() → populate from cache, no spinner
+  3. If cache stale or forceRefresh → show spinner, fetch in parallel, store in cache
+
+### 7.2 Flutter/Android (Sprint 4 additions)
+<!-- TODO -->
+
+### 7.3 Evidence
+<!-- Fill with file references once implemented -->
+
+## 8. Ethics video
