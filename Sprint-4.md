@@ -140,16 +140,10 @@ prioritize — distinct from T2.3 (system-recommended recipes), T3.2 (waste-redu
 impact) and T5.2 (recipe-to-consumption conversion), because it measures *explicit
 intent*, not algorithmic output or consumption.
 
-**Data source:** Computed fully on-device from the local SQLite table
-`favorite_recipes` (no backend endpoint). The aggregation runs as
-`SELECT category, COUNT(*) AS total FROM favorite_recipes GROUP BY category
-ORDER BY total DESC` in `FavoritesLocalDb.categoryDistribution()`, exposed to the
-UI through `FavoritesProvider.categoryBreakdown` / `topCategory`. Because it reads
-only local storage, the question is answerable offline.
+**Data source**: Computed fully on-device from the local `favorite_recipes` table (no backend endpoint). The aggregation `SELECT category, COUNT(*) AS total FROM favorite_recipes GROUP BY category ORDER BY total DESC` runs in `FavoritesLocalDb.categoryDistribution()` (Flutter / sqflite) and is available via `FavoriteRecipeDao.categoryDistribution()` (Kotlin / Room, with an index `idx_fav_category` for the GROUP BY). On Kotlin the aggregation actually shown on screen is computed client-side from the favorites list with `state.favorites.groupingBy { it.category }.eachCount()` wrapped in `remember(state.favorites)` so it only recomputes when the favorites list changes (see micro-optimization §8). Because it reads only local storage, the question is answerable offline on both platforms.
 
-**Answered by:** The `_BqInsightCard` widget inside `FavoritesScreen` in the mobile
-app (Android & iOS), rendering the dominant category plus a per-category bar chart
-with counts and percentages.
+**Answered by**: The `_BqInsightCard` widget inside `FavoritesScreen` (Flutter, Android & iOS) and the `CategoryDistributionChart` composable inside the Favoritos chip-tab of `RecipeScreen` (Kotlin/Android). Both render the dominant category plus a per-category horizontal bar chart with counts and percentages.
+
 
 ---
 
@@ -199,7 +193,7 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 |---|---|---|---|---|
 | **SavingsDetailScreen — BQ T2.4** | Done. Clickable savings card on HomeScreen opens SavingsDetailScreen. Calls GET /analytics/savings and GET /analytics/waste in parallel (async/awaitAll). Shows 3-month trend and top waste categories. WasteCache (SharedPreferences, 24h TTL) + OfflineBanner. | TODO | — | Answers T2.4 |
 | **AlertResponseTimeCard — BQ T3.4** | — | — | Done. New card in DashboardGrid showing avg/p50/p95 response time from notification to consume/discard. Histogram with Recharts BarChart. | Answers T3.4 |
-| **[Feature Pair B]** | TODO | TODO | — | [BQ] |
+| **FavoritesScreen — BQ T3.6** | Done. New "Favoritos" chip-filter inside `RecipeScreen` that swaps between recipe suggestions ("Todas") and the user's favorites ("Favoritos"). Room v3 → v5 with `FavoriteRecipeEntity` + `FavoriteRecipeDao` (schema mirrored 1-to-1 with Miguel's sqflite table), plus 2 Kotlin-only columns `ingredients_json` + `instructions` for progressive cache of the detail (Gson serializer, no new dep). `FavoriteRecipeRepository` is local-only — favorites never hit the network. `FavoritesViewModel` exposes `combine(favorites, favoriteIds)` as a single `StateFlow<FavoritesUiState>` consumed by `FavoritesSection`. BQ T3.6 chart drawn with `CategoryDistributionChart` (Box-based bars + combo category emojis aligned with Miguel's `RecipeCategory` enum) and memoized via `remember(state.favorites)`. Heart toggle wired in `RecipeDetailScreen` TopAppBar and in each `RecipeCard` of the suggestions list. Favorites are cleared in `performLogout`. Cache-first detail loading in `RecipeViewModel.loadRecipeDetail`: emits the cached `Recipe` immediately if id is in the favorites table, then refreshes from `/recipes/{id}` and updates the cache via `updateCachedDetail` for offline reading next time. | TODO | — | [BQ] |
 | **SmartShoppingListScreen — BQ T3.1** | TODO | Done. Local-first shopping list accessible from a shortcut card on the HomeScreen. Persists to SQLite (shopping_list_items) with an offline queue (pending_operations) flushed by ConnectivityProvider on reconnect. Includes intelligent suggestions (ShoppingSuggestionsService) sourced from consumed inventory and missing recipe ingredients, with an in-memory cache (5 min TTL + content-hash invalidation). Tracks feature usage via FeatureUsageTelemetryService.recordFeatureUse(FeatureIds.shoppingList).| Done. New FeatureUsageCard in DashboardGrid showing total uses, active users, avg uses/user and a horizontal Recharts BarChart with the 1 / 2-5 / 6-10 / 11+ distribution per feature for the current week.| Answers T3.1 |
 
 ---
@@ -212,10 +206,27 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 
 - Network failure during SavingsDetailScreen load (waste trend + savings parallel calls)
 - Offline while navigating to SavingsDetailScreen (serve WasteCache data)
+- Heart-toggle a recipe in `RecipeScreen` or `RecipeDetailScreen` while offline (no network call ever made)
+- Open the Favoritos chip-tab while offline (BQ chart + favorites list rendered from Room, no spinner, no error)
+- Open a favorited recipe's detail while offline (ingredientes e instrucciones servidos desde cache local si la receta se abrió alguna vez online)
+- App killed and reopened while still offline (favorites and their cached detail survive process death)
+- Logout while offline (favorites cleared locally without network round-trip)
 
 ### 4.2 Strategy Design — Kotlin/Android (Sprint 4 additions)
 
-<!-- Describe SavingsDetailViewModel cache-first strategy + OfflineBanner behavior -->
+The Favorites feature uses a **local-only + progressive detail cache** strategy:
+
+1. **Local-only writes.** Every mutation (`toggle`, `remove`, `clear`) goes through `FavoriteRecipeRepository` → `FavoriteRecipeDao` (Room). No backend round-trip — the network is irrelevant for this feature.
+2. **Reactive UI.** The DAO exposes `Flow<List<FavoriteRecipeEntity>>` and `Flow<List<String>>` (ids). `FavoritesViewModel.observeAll()` combines them into a single `StateFlow<FavoritesUiState>`. Compose re-renders automatically when the user toggles a heart, with no manual refresh.
+3. **Cache-first detail loading.** `RecipeViewModel.loadRecipeDetail(id)`:
+   - Step 1: emit `favoriteRepository.getFavoriteAsRecipe(id)` if the id is in `favorite_recipes` (instant — no spinner).
+   - Step 2: try `GET /recipes/{id}`.
+   - Step 3 success: overwrite state with the fresh `Recipe` and call `updateCachedDetail` to refresh `ingredients_json` + `instructions` for next time.
+   - Step 3 failure: keep what step 1 emitted; if there was no cache, fall back to the lightweight `Recipe` passed in.
+4. **Logout cleanup.** `MainActivity.performLogout` calls `favoritesViewModel.clearAll()` before clearing the session — prevents leaking favorites between accounts on the same device.
+
+> **Trade-off** Favorites do not sync to backend in this sprint. Reinstalling the app or switching device loses them. A future iteration could enqueue `favorite_added` events through a `PendingOperationEntity` (same pattern as inventory writes) and drain them on reconnect.
+
 
 ### 4.3 Behavior per Scenario
 
@@ -224,6 +235,7 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 | Offline — open SavingsDetailScreen | Last cached waste trend shown from WasteCache; OfflineBanner visible | `SavingsDetailViewModel` checks WasteCache before network call; OfflineBanner collects `NetworkMonitor.isOnline` |
 | Network failure on parallel load | Error state shown with retry button; banner visible | `async { } + awaitAll()` wrapped in try/catch; `_uiState` set to `Error(message)` |
 | Reconnect | User taps retry; fresh data fetched; cache updated | Retry button calls `loadData(forceRefresh = true)` |
+
 
 ### 4.4 Scenarios Managed — Flutter (Sprint 4 additions)
 - Add an item to the shopping list while offline (manual entry or from a suggestion)
