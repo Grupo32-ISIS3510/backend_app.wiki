@@ -153,6 +153,22 @@ with counts and percentages.
 
 ---
 
+#### T3.1 — New in Sprint 4
+
+**Full question:** *"How frequently do users interact with each of the app's main features during a typical week, and how is that usage distributed across the user base?"*
+
+**Type:** T3 — Features analysis
+
+**Status in previous sprints:** Introduced in Sprint 3 together with the new *Smart Shopping List* feature and the broader feature-set the app now exposes (Inventory, Receipt Scan, Recipes, Shopping List, Analytics, Notifications). Not defined or implemented in Sprint 2 — there was no per-feature usage signal before this sprint, so the data did not exist. Event collection (one row per feature interaction, with its `feature` id and `timestamp`) begins in Sprint 3.
+
+**Why T3:** T3 questions analyze the *distribution* of a behavioral metric to inform a product decision. T3.1 produces a per-feature weekly histogram of how many distinct users invoke each feature and how concentrated that usage is (the `1 / 2-5 / 6-10 / 11+` buckets), a direct signal of feature adoption and engagement. It informs which features deserve more investment or onboarding effort — distinct from T3.3 (OCR expiration-date recognition accuracy, which measures *quality* of a single feature) and T3.5 (abandonment-rate distribution, which measures *churn*), because T3.1 measures *active engagement intensity* per feature, not output quality nor user retention.
+
+**Data source:** Events are produced on-device by `FeatureUsageTelemetryService.recordFeatureUse(featureId)` at the entry point of each feature (`inventory`, `scan_receipt`, `recipes`, `shopping_list`, `analytics`, `notifications` — see `FeatureIds`). Each event is persisted locally in `SharedPreferences` under the key `telemetry.feature_usage` and pushed opportunistically to the backend endpoint `POST /api/v1/telemetry/feature-events` (single) or `/feature-events/batch` (flushed by `ConnectivityProvider` on reconnect). The backend stores them in the `feature_usage_events` table and aggregates them with `get_feature_usage_stats()`, which groups by `(user_id, feature)` over the current week and bucketizes the per-user counts into `1`, `2-5`, `6-10`, `11+`. Because every event is also kept locally, the question is partially answerable offline through `getLocalCountsLastDays(days: 7)`.
+
+**Answered by:** The `FeatureUsageCard` widget inside the dashboard project (`Dashboard_Mov`), rendering for each tracked feature: total uses in the week, number of active users, average uses per user, and a horizontal bar chart with the distribution of users across the four usage-frequency buckets.
+
+---
+
 ## 3. Implemented Features List
 
 ### 3.1 Sprint 2 Features (Baseline)
