@@ -8,7 +8,7 @@
 5. [Concurrency / Multi-threading Strategy](#5-concurrency--multi-threading-strategy)
 6. [Local Storage Strategy](#6-local-storage-strategy)
 7. [Caching Strategy](#7-caching-strategy)
-8. [Micro-optimization Implementation](#9-micro-optimization)
+8. [Micro-optimization](#9-micro-optimization)
 9. [Ethics video](#8-ethics-video)
 
 ---
@@ -270,7 +270,7 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 ### 7.3 Evidence
 <!-- Fill with file references once implemented -->
 
-## 8. Micro-optimization implementation
+## 8. Micro-optimization
 
 ### Kotlin
 
@@ -338,7 +338,7 @@ await FavoritesLocalDb.instance.initialize();      InventoryLocalDb.instance.ini
 | `timeToFirstFrameRasterizedMicros` | 775.22 ms | 626.02 ms | **−149.20 ms (−19.2 %)** |
 | `timeToFirstFrameMicros` | 432.16 ms | 360.71 ms | −71.45 ms (−16.5 %) |
 
-**Conclusions:**
+**Conclusions of this micro-optimization:**
 - **Framework init dropped ~20 %** (645 → 517 ms) — this is the phase where the six
   `await` calls lived; overlapping their I/O waits shortens the pre-`runApp()` window.
 - **Time to pixels on screen dropped ~19 %** (775 → 626 ms), so the init improvement
@@ -348,10 +348,5 @@ await FavoritesLocalDb.instance.initialize();      InventoryLocalDb.instance.ini
   dominates the `Future.wait`; even so, the ~130–150 ms cut is consistent across runs.
 - **No regressions:** all initializations still complete before `runApp()`, preserving
   the `initState()` dependencies. `flutter analyze` → *No issues found*.
-
-> **Note on DevTools → Performance (Frames view):** that view measures per-frame
-> build/raster time **after** the first frame, so it does **not** reflect this
-> startup optimization. The valid evidence for PPoF #2 is the `start_up_info.json`
-> timings above. The initial jank seen in the Frames view is normal for a cold start.
 
 ## 9. Ethics video
