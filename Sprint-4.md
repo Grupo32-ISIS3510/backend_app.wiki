@@ -225,7 +225,7 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 | Network failure on parallel load | Error state shown with retry button; banner visible | `async { } + awaitAll()` wrapped in try/catch; `_uiState` set to `Error(message)` |
 | Reconnect | User taps retry; fresh data fetched; cache updated | Retry button calls `loadData(forceRefresh = true)` |
 
-### 4.4 Scenarios Managed — Flutter (Sprint 3 additions)
+### 4.4 Scenarios Managed — Flutter (Sprint 4 additions)
 - Add an item to the shopping list while offline (manual entry or from a suggestion)
 - Toggle an item as purchased / un-purchased while offline
 - Remove an item / clear all purchased items while offline
@@ -233,7 +233,7 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 - Recovery from offline → online (queue must drain automatically, no user action required)
 - Feature usage events recorded while offline (BQ T3.1 telemetry)
 
-### 4.5 Strategy Design — Flutter (Sprint 3 additions)
+### 4.5 Strategy Design — Flutter (Sprint 4 additions)
 The Smart Shopping List follows the **local-first + offline queue** pattern already established for the Inventory module, extended end-to-end to a new feature:
 1. **Local-first writes.** Every mutation in `ShoppingListProvider` (`addManual`, `addFromSuggestion`, `togglePurchased`, `remove`, `clearPurchased`) is persisted to SQLite (`shopping_list_items`) by `LocalShoppingListService.upsert` / `.delete` **before** the UI is notified. The user never blocks on the network.
 2. **Offline queue.** Right after each local write, the same provider calls `LocalShoppingListService.enqueuePendingOperation(operation, itemId, payload)` which inserts a row in the shared `pending_operations` table with `table_name = 'shopping_list_items'`, the operation type (`create | update | delete`), the item id and the JSON payload.
@@ -309,11 +309,177 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
 ### 7.3 Evidence
 <!-- Fill with file references once implemented -->
 
+### 7.4 Flutter (Sprint  additions)
+
+- **Cache target:** Shopping list suggestions output: a deduplicated list of `ShoppingSuggestion` objects derived from the active inventory, recently consumed items, the ingredients of nearby recipes, and the current shopping list.
+
+  - **Policy:** TTL-based in-memory cache with **content-hash invalidation**. `ShoppingSuggestionsService.generate()` hashes its four input collections; if the hash matches the last computation **and** the cached entry is younger than 5 minutes, the memoized result is returned without recomputing. Otherwise the engine recomputes and stores a new entry. The cache is **explicitly invalidated** by `ShoppingListProvider` on every mutation (`addManual`, `addFromSuggestion`, `togglePurchased`, `remove`, `clearPurchased`).
+
+  | Layer | Store | TTL | Invalidation trigger |
+  |---|---|---|---|
+  | L1 — In-memory UI state | `_currentSuggestions` inside `ShoppingListProvider` | Screen lifetime | Cleared when the provider is disposed |
+  | L2 — In-memory memoization | `_cache` (`_CacheEntry`) inside `ShoppingSuggestionsService` | 5 minutes (`defaultTtl`) | TTL expiry, content-hash mismatch, or explicit `invalidateCache()` |
+  | L2 — Source data | `shopping_list_items` (SQLite via `LocalShoppingListService`) | Persistent | Local-first writes + offline queue (`pending_operations`) |
+  | L3 — Network | Backend AWS (`/api/v1/shopping-list/*`) | N/A | Used only as the sync sink when connectivity returns |
+
+  - **Cache decision logic in `ShoppingSuggestionsService.generate()`:**
+    a. Compute hash `H` over `(inventory ids+quantities, recently-consumed ids+names, recipe ids, current-list ids+purchased flags)`.
+    b. If `_cache != null` AND not expired (`now − createdAt ≤ 5 min`) AND `_cache.inputsHash == H`, increment `cacheHits++` and return the memoized list.
+    c. Otherwise increment `cacheMisses++`, call `_compute(...)` (the actual deduplication + per-source iteration), and store the new entry with `createdAt = now` and `inputsHash = H`.
+    d. When the user mutates the list, the provider calls `_suggestions.invalidateCache()` so the next `refreshSuggestions` always reflects the latest local state — even before the offline queue is drained to the backend.
+
+  - **Invalidation triggers:** The suggestions cache is invalidated by (1) TTL expiry (5 min), (2) content-hash mismatch (inventory, recipes or the list itself changed), or (3) explicit `invalidateCache()` from `ShoppingListProvider` after every write. The cache lives in memory only, so it is naturally cleared on cold start — no stale cross-session state can survive.
+
+  - **Impact:** Opening the shopping list, pulling to refresh, or returning from background no longer triggers a recomputation of suggestions when nothing has changed: the second call onwards is served from memory in O(1). When the user is offline, the same cached suggestions are still shown (the engine reads only local data), so the feature remains fully usable without connectivity. Cache effectiveness is observable through `cacheHits` / `cacheMisses` counters exposed by the service.
+
+### 7.5 Evidence
+
+- **Flutter (Sprint 3):** `ShoppingSuggestionsService.dart` (`generate()` with hit/miss decision, `_compute()`, `invalidateCache()`, `cacheHits` / `cacheMisses`, `_computeInputsHash()`, 5-minute `defaultTtl`); `ShoppingListProvider.dart` (calls `_suggestions.invalidateCache()` on `addManual`, `addFromSuggestion`, `togglePurchased`, `remove`, `clearPurchased`); `LocalShoppingListService.dart` (SQLite source of truth for the cache inputs, `getAll()`, `upsert()`, `enqueuePendingOperation()`); `AppDatabase.dart` (`shopping_list_items` table at `_dbVersion = 2`).
+
+
 ## 8. Micro-optimization
 
-### Kotlin
+## Kotlin
 
-### Flutter
+## Flutter
+
+### PPoF #1 — dashboard_screen.dart excesive rebuild
+
+Diagnosis (BEFORE)
+
+App launched with `flutter run --profile` and inspected with Flutter DevTools → Performance tab.
+
+### Evidence captured
+<img width="1904" height="829" alt="Captura de pantalla 2026-05-22 145900" src="https://github.com/user-attachments/assets/8d72a0a1-2c0a-45d6-94ed-6ba81792f83d" />
+<img width="1904" height="848" alt="Captura de pantalla 2026-05-22 145926" src="https://github.com/user-attachments/assets/f52f32dd-0fe8-4740-a205-fa24864ccff4" />
+<img width="1908" height="566" alt="Captura de pantalla 2026-05-22 145938" src="https://github.com/user-attachments/assets/2075b96c-7569-468d-82f7-d8656151ecad" />
+<img width="1914" height="934" alt="Captura de pantalla 2026-05-22 145952" src="https://github.com/user-attachments/assets/411b1761-2290-4201-b808-eedfc46e5e1b" />
+
+
+
+| Indicator | Value |
+|---|---|
+| Average FPS | **52 FPS** |
+| Build phase | 7.9 ms |
+| Paint phase | **16.1 ms** |
+| Raster phase | **19.9 ms** |
+| DevTools warnings | `UI Jank Detected` + `Raster Jank Detected` |
+| Rebuild Stats (selected frame) | `0` for every widget |
+
+### Interpretation
+
+- The **Build phase was not the bottleneck** → excessive rebuilds (PPoF #1) was **discarded** as the root cause.
+- The bottleneck was clearly on the **paint/raster side**, which points directly to **PPoF #4: Overdraw** — the GPU is repainting too many overlapping opaque layers per frame.
+
+### Code smell found
+
+The dashboard used the same anti-pattern repeated in 4 places:
+
+```dart
+Container(
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(16),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withValues(alpha: 0.06),
+        blurRadius: 16,
+        offset: const Offset(0, 4),
+      ),
+    ],
+  ),
+  child: ...,
+)
+```
+
+Each `BoxShadow` with `blurRadius` forces the GPU to perform a `saveLayer` + Gaussian blur, which is expensive and scales with the painted area. With several of these stacked on top of a gradient background and a `RefreshIndicator`, the raster thread was missing the 16 ms budget per frame.
+
+## 3. Micro-optimization applied
+
+All changes were made in `lib/features/home/screens/dashboard_screen.dart`.
+
+| # | Location | Before | After | Rationale |
+|---|---|---|---|---|
+| 1 | `_buildStatsCard` (savings / CO₂ card) | `Container + BoxDecoration + boxShadow blur:16` | `Material + elevation:2` | Native compositor shadows instead of GPU blur |
+| 2 | `_ExpiringItemCard` (× N items in carousel) | `Container + BoxDecoration + boxShadow blur:10` | `RepaintBoundary` + `Material + elevation:2` + `DecoratedBox` for the badge | Isolate repaint per card + cheaper shadow + flatter hierarchy |
+| 3 | "Plan de hoy" recipe card | `Container + BoxDecoration + boxShadow blur:12` | `Material + elevation:2` | Same rationale as #1 |
+| 4 | Empty-state container ("No hay plan") | `Container + BoxDecoration` (redundant) | Plain `Material` | Remove a redundant render layer |
+
+### Why this works (techniques from class)
+
+- **Material elevation** uses native Skia shadow primitives instead of a `saveLayer` + Gaussian blur → much cheaper for the GPU.
+- **`RepaintBoundary`** isolates each card in its own layer: scrolling or animating one card does not invalidate the others.
+- **`DecoratedBox + Padding`** instead of `Container` removes one `RenderObject` from the tree → flatter hierarchy, shorter layout/paint walk.
+
+### Example diff (representative)
+
+```dart
+// BEFORE
+Container(
+  padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(20),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withValues(alpha: 0.06),
+        blurRadius: 16,
+        offset: const Offset(0, 4),
+      ),
+    ],
+  ),
+  child: Row(...),
+)
+
+// AFTER
+Material(
+  color: Colors.white,
+  elevation: 2,
+  shadowColor: Colors.black.withValues(alpha: 0.12),
+  borderRadius: BorderRadius.circular(20),
+  child: Padding(
+    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
+    child: Row(...),
+  ),
+)
+```
+
+## 4. Results (AFTER)
+
+Same device, same scenario (scroll up/down on the dashboard for ~3 seconds), same DevTools setup.
+
+<img width="1886" height="789" alt="Captura de pantalla 2026-05-22 151048" src="https://github.com/user-attachments/assets/bb3b56a9-7efd-4ecf-a3ea-e6fe287571e4" />
+<img width="1918" height="660" alt="Captura de pantalla 2026-05-22 151110" src="https://github.com/user-attachments/assets/b9653836-d80e-416d-9eeb-016e91fae606" />
+<img width="1915" height="554" alt="Captura de pantalla 2026-05-22 151120" src="https://github.com/user-attachments/assets/7643403f-19cf-4694-9fed-3622564227ad" />
+<img width="1902" height="549" alt="Captura de pantalla 2026-05-22 151129" src="https://github.com/user-attachments/assets/92c98dee-dc47-49f7-8236-1b60207e2909" />
+
+
+| Metric | BEFORE | AFTER | Δ |
+|---|---|---|---|
+| Average FPS | 52 | **57** | **+9.6 %** |
+| Build phase | 7.9 ms | **1.4 ms** | **−82 %** |
+| Paint + Raster | 16.1 + 19.9 ms | **20.2 ms** (combined) | **≈ −44 %** |
+| `UI Jank Detected` | Yes | **No** | Removed |
+| `Raster Jank Detected` | Yes | Yes (reduced) | Partially resolved |
+| `_ExpiringItemCard` rebuilds on selected frame | n/a | **0 / 24 instances** | `RepaintBoundary` working |
+
+## 5. Honest conclusions
+
+- The micro-optimization **achieved a measurable improvement** with a minimal, surgical change (only one file touched).
+- The **UI thread bottleneck disappeared** (UI Jank gone, Build down 82 %).
+- A **residual Raster Jank** remains, caused by other overdraw sources we deliberately left out of scope (background gradient, `RefreshIndicator`, image layers). This confirms the lesson from class: *micro-optimizations have a real but bounded impact; always measure before and after, and keep iterating only where the data justifies it*.
+
+## 6. PPoF checklist mapping
+
+| Pitfall (class notes) | Status in this exercise |
+|---|---|
+| #1 Excessive rebuilds | Discarded by Rebuild Stats evidence |
+| #2 Heavy `build()` methods | Not relevant (build = 1.4 ms after) |
+| #3 Object allocation in hot paths | Already addressed with `const` constructors |
+| **#4 Overdraw** | **Root cause — fixed in this PR** |
+| #5 Large lists without recycling | Already using `ListView.builder` |
+
+
 
 #### PPoF #2 — Sequential `await` calls during startup
 
