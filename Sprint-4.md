@@ -8,8 +8,8 @@
 5. [Concurrency / Multi-threading Strategy](#5-concurrency--multi-threading-strategy)
 6. [Local Storage Strategy](#6-local-storage-strategy)
 7. [Caching Strategy](#7-caching-strategy)
-8. [Micro-optimization](#9-micro-optimization)
-9. [Ethics video](#8-ethics-video)
+8. [Micro-optimization](#8-micro-optimization)
+9. [Ethics video](#9-ethics-video)
 
 ---
 
