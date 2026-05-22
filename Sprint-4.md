@@ -208,7 +208,7 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 - Offline while navigating to SavingsDetailScreen (serve WasteCache data)
 - Heart-toggle a recipe in `RecipeScreen` or `RecipeDetailScreen` while offline (no network call ever made)
 - Open the Favoritos chip-tab while offline (BQ chart + favorites list rendered from Room, no spinner, no error)
-- Open a favorited recipe's detail while offline (ingredientes e instrucciones servidos desde cache local si la receta se abrió alguna vez online)
+- Open a favorited recipe's detail while offline (ingredients and instructions served from local cache if the recipe was ever opened online)
 - App killed and reopened while still offline (favorites and their cached detail survive process death)
 - Logout while offline (favorites cleared locally without network round-trip)
 
@@ -435,6 +435,48 @@ val distribution = remember(state.favorites) {
         .map { (cat, count) -> FavoriteCategoryCount(cat, count) }
         .sortedByDescending { it.total }
 }
+
+**AFTER — delta observable in compose_reports:**
+
+| Type / Composable | Before | After |
+|-------------------|--------|-------|
+| `FavoriteRecipeUi` | stable + `<runtime stability> = Stable` marker | stable (no marker — declared via `@Immutable`) |
+| `FavoriteListItem.onRemove` | `Function0<Unit>` (inline lambda) | `Function1<String, Unit>` (hoisted lambda) |
+| Skippability of the rest | restartable skippable | restartable skippable (preserved) |
+
+**Honest interpretation.** The Compose Compiler had already correctly inferred the stability of `FavoriteRecipeUi` (all fields are stable types), so the delta in `compose_reports` is small — the `@Immutable` annotation only removes the runtime stability check. The **real win is at runtime**, observable in Layout Inspector → "Show Recomposition Counts":
+
+- `key=` preserves identity: when toggling a favorite in the middle of the list, only that row recomposes, not all of them.
+- `contentType=` enables type-based recycling in `LazyListLayout`.
+- `remember(state.favorites)` avoids recomputing the aggregation on every parent recomposition.
+
+**Visual evidence:** Layout Inspector BEFORE/AFTER screenshots — `before_favoritos_recomp.png` and `after_favoritos_recomp.png` (captured manually on the test device).
+
+**Test script** (same device, same actions, before and after):
+
+1. Cold start + login.
+2. Mark 4–6 recipes as favorites (varying categories).
+3. Activate the "Favoritos" chip.
+4. Scroll the list end-to-end.
+5. Toggle a favorite in the middle of the list, then re-mark it.
+6. Capture the "Recompositions" column from Layout Inspector.
+
+**Honest conclusions:**
+
+- Declarative annotations (`@Immutable`) did not move the needle because the compiler already inferred correctly — but they document the contract.
+- The measurable wins are at runtime, not in the static report. This is the class lesson: measure before and after, do not assume.
+- The `composeCompiler` block is left in `build.gradle.kts` for future iterations (harmless at runtime).
+
+### PPoF checklist mapping (Kotlin)
+
+| Pitfall (class notes) | Status in this exercise |
+|-----------------------|-------------------------|
+| #1 Excessive recompositions | Root cause — addressed with `key=`, `contentType=`, `remember(...)` |
+| #2 Heavy build()/composition | Not relevant (Compose builds are cheap when skippable) |
+| #3 Object allocation in hot paths | Reduced via hoisted lambdas (no per-row closure) |
+| #4 Overdraw | Out of scope — Juan/Jeronimo cover this in their respective micro-ops |
+| #5 Large lists without recycling | LazyColumn already uses lazy layout; reinforced with `contentType=` |
+
 
 
 ## Flutter
