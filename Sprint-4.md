@@ -200,7 +200,7 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 | **SavingsDetailScreen — BQ T2.4** | Done. Clickable savings card on HomeScreen opens SavingsDetailScreen. Calls GET /analytics/savings and GET /analytics/waste in parallel (async/awaitAll). Shows 3-month trend and top waste categories. WasteCache (SharedPreferences, 24h TTL) + OfflineBanner. | TODO | — | Answers T2.4 |
 | **AlertResponseTimeCard — BQ T3.4** | — | — | Done. New card in DashboardGrid showing avg/p50/p95 response time from notification to consume/discard. Histogram with Recharts BarChart. | Answers T3.4 |
 | **[Feature Pair B]** | TODO | TODO | — | [BQ] |
-| **[Feature Pair C]** | TODO | TODO | — | [BQ] |
+| **SmartShoppingListScreen — BQ T3.1** | TODO | Done. Local-first shopping list accessible from a shortcut card on the HomeScreen. Persists to SQLite (shopping_list_items) with an offline queue (pending_operations) flushed by ConnectivityProvider on reconnect. Includes intelligent suggestions (ShoppingSuggestionsService) sourced from consumed inventory and missing recipe ingredients, with an in-memory cache (5 min TTL + content-hash invalidation). Tracks feature usage via FeatureUsageTelemetryService.recordFeatureUse(FeatureIds.shoppingList).| Done. New FeatureUsageCard in DashboardGrid showing total uses, active users, avg uses/user and a horizontal Recharts BarChart with the 1 / 2-5 / 6-10 / 11+ distribution per feature for the current week.| Answers T3.1 |
 
 ---
 
@@ -225,8 +225,31 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 | Network failure on parallel load | Error state shown with retry button; banner visible | `async { } + awaitAll()` wrapped in try/catch; `_uiState` set to `Error(message)` |
 | Reconnect | User taps retry; fresh data fetched; cache updated | Retry button calls `loadData(forceRefresh = true)` |
 
-<!-- Pair B and C add their scenarios below -->
+### 4.4 Scenarios Managed — Flutter (Sprint 3 additions)
+- Add an item to the shopping list while offline (manual entry or from a suggestion)
+- Toggle an item as purchased / un-purchased while offline
+- Remove an item / clear all purchased items while offline
+- App killed and reopened while still offline (pending mutations must survive)
+- Recovery from offline → online (queue must drain automatically, no user action required)
+- Feature usage events recorded while offline (BQ T3.1 telemetry)
 
+### 4.5 Strategy Design — Flutter (Sprint 3 additions)
+The Smart Shopping List follows the **local-first + offline queue** pattern already established for the Inventory module, extended end-to-end to a new feature:
+1. **Local-first writes.** Every mutation in `ShoppingListProvider` (`addManual`, `addFromSuggestion`, `togglePurchased`, `remove`, `clearPurchased`) is persisted to SQLite (`shopping_list_items`) by `LocalShoppingListService.upsert` / `.delete` **before** the UI is notified. The user never blocks on the network.
+2. **Offline queue.** Right after each local write, the same provider calls `LocalShoppingListService.enqueuePendingOperation(operation, itemId, payload)` which inserts a row in the shared `pending_operations` table with `table_name = 'shopping_list_items'`, the operation type (`create | update | delete`), the item id and the JSON payload.
+3. **Connectivity monitoring.** `ConnectivityService` (singleton, backed by `connectivity_plus`) emits a boolean stream consumed by `ConnectivityProvider`. The UI listens to `isOnline` to render `_OfflineBanner`.
+4. **Automatic flush on reconnect.** When `ConnectivityProvider._onChanged` detects a transition `offline → online`, it triggers `_syncAll()`, which (a) replays the queue against the backend through `InventoryProvider.syncPendingOperations` and (b) flushes the per-feature telemetry buffers in parallel (including `FeatureUsageTelemetryService.flushToBackend()` for BQ T3.1).
+5. **Idempotent backend.** Item ids are generated on-device (`sl_<timestamp>`) and used as the primary key both in SQLite and in the FastAPI/PostgreSQL backend, so re-sending a queued op is safe if the device loses connectivity mid-flush.
+
+### 4.6 Behavior per Scenario
+| Scenario | Expected App Behavior | Flutter Evidence |
+|---|---|---|
+| Offline — open ShoppingListScreen | List is rendered from SQLite immediately; `_OfflineBanner` visible at the top | `ShoppingListProvider.load()` calls `LocalShoppingListService.getAll()` (SQLite); banner driven by `ConnectivityProvider.isOnline` |
+| Offline — add / toggle / remove an item | Item appears/changes in the UI instantly; mutation persists across app restarts | Provider writes via `_local.upsert` / `_local.delete` and enqueues with `_local.enqueuePendingOperation(...)` into `pending_operations` |
+| Offline — record a feature use (open inventory, scan, recipes, shopping list…) | Event stored locally; no error surfaced to the user | `FeatureUsageTelemetryService._saveLocally(event)` persists to `SharedPreferences` under `telemetry.feature_usage`; the parallel `_tryPushToBackend` fails silently and is logged |
+| App killed and reopened while offline | Pending shopping-list mutations and feature-usage events are still there | Both `shopping_list_items` (SQLite) and `pending_operations` (SQLite) + `SharedPreferences` survive process death |
+| Reconnect (offline → online) | Queue drains in background; telemetry batches are flushed; offline banner disappears | `ConnectivityProvider._onChanged` → `_syncAll()` runs `InventoryProvider.syncPendingOperations` and `Future.wait([... _featureUsage.flushToBackend()])`; `flushToBackend()` POSTs to `/api/v1/telemetry/feature-events/batch` and clears `SharedPreferences` |
+| Manual retry from UI | User can force a sync without waiting for OS connectivity event | `ConnectivityProvider.forceSync()` exposed for explicit retry buttons |
 ---
 
 ## 5. Concurrency / Multi-threading Strategy
