@@ -118,6 +118,40 @@ inventory event, per user, grouped into time buckets).
 
 ---
 
+#### T3.6 — New in Sprint 4
+
+**Full question:** *"How are the categories / main ingredients of the recipes
+that users mark as favorites distributed?"*
+
+**Type:** T3 — Features analysis
+
+**Status in previous sprints:** Introduced in Sprint 4 together with the new
+*Favorite Recipes* feature. Not defined or implemented in Sprint 2 or Sprint 3 —
+there was no "favorite" signal before this sprint, so the data did not exist.
+Event collection (a row per favorited recipe, with its category and saved_at
+timestamp) begins in Sprint 4.
+
+**Why T3:** T3 questions analyze the *distribution* of a behavioral metric to
+inform a product decision. T3.6 produces a per-category breakdown (a small
+histogram) of the recipes users explicitly save, a direct signal of user
+preference. It informs which recipe categories the recommendation engine should
+prioritize — distinct from T2.3 (system-recommended recipes), T3.2 (waste-reduction
+impact) and T5.2 (recipe-to-consumption conversion), because it measures *explicit
+intent*, not algorithmic output or consumption.
+
+**Data source:** Computed fully on-device from the local SQLite table
+`favorite_recipes` (no backend endpoint). The aggregation runs as
+`SELECT category, COUNT(*) AS total FROM favorite_recipes GROUP BY category
+ORDER BY total DESC` in `FavoritesLocalDb.categoryDistribution()`, exposed to the
+UI through `FavoritesProvider.categoryBreakdown` / `topCategory`. Because it reads
+only local storage, the question is answerable offline.
+
+**Answered by:** The `_BqInsightCard` widget inside `FavoritesScreen` in the mobile
+app (Android & iOS), rendering the dominant category plus a per-category bar chart
+with counts and percentages.
+
+---
+
 ## 3. Implemented Features List
 
 ### 3.1 Sprint 2 Features (Baseline)
