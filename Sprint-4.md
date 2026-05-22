@@ -44,7 +44,7 @@ and simplify Viva Voce defense.
 ### 2.1 Sprint 2 + Sprint 3 BQs (for traceability, not repeated)
 
 Sprint 2: T1.1, T1.2, T2.1, T2.3, T3.1, T5.1  
-Sprint 3: T2.2, T4.2 (Pair A) · T3.2, T4.1 · T3.6 · T3.3, T3.5 (Pair C)
+Sprint 3: T2.2, T4.2 (Pair A) · T3.2, T4.1 · T3.6(Pair B) · T3.3, T3.5 (Pair C)
 
 ### 2.2 Sprint 4 BQs
 
