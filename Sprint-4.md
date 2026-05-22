@@ -235,6 +235,12 @@ The Favorites feature uses a **local-only + progressive detail cache** strategy:
 | Offline — open SavingsDetailScreen | Last cached waste trend shown from WasteCache; OfflineBanner visible | `SavingsDetailViewModel` checks WasteCache before network call; OfflineBanner collects `NetworkMonitor.isOnline` |
 | Network failure on parallel load | Error state shown with retry button; banner visible | `async { } + awaitAll()` wrapped in try/catch; `_uiState` set to `Error(message)` |
 | Reconnect | User taps retry; fresh data fetched; cache updated | Retry button calls `loadData(forceRefresh = true)` |
+| Heart toggle (online or offline) | Heart fills/empties instantly; persists across restarts | `FavoriteRecipeRepository.toggle()` is a Room transaction; no network call |
+| Open Favoritos chip-tab offline | BQ chart + favorites list rendered from Room; OfflineBanner visible | `FavoritesViewModel` consumes `Flow` from the DAO; banner driven by `NetworkMonitor.isOnline` |
+| Open a cached favorite's detail offline | Ingredients and instructions visible from the last time the recipe was opened online | `RecipeViewModel.loadRecipeDetail` emits `getFavoriteAsRecipe()` before attempting the network; network failure is silently swallowed |
+| Open a favorite that was never opened online | Lightweight recipe (name, category, prep time) without ingredients | Empty cache + `getRecipeDetail` fails → state stays with the minimal `Recipe` from the list |
+| Logout offline | `favorite_recipes` table cleared locally | `FavoriteRecipeRepository.clear()` invoked from `performLogout` |
+
 
 
 ### 4.4 Scenarios Managed — Flutter (Sprint 4 additions)
@@ -293,7 +299,18 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
 |---|---|---|---|
 | `waste_trend_cache` | SharedPreferences | waste trend JSON (month, category, value_lost_cop), cached_months, cached_at_ms | 24 hours |
 
-<!-- Pair B and C add their storage below -->
+| Store | Technology | Contents | TTL |
+|-------|------------|----------|-----|
+| `favorite_recipes` table | Room (SQLite) — `AppDatabase` v4→v5 | Per-favorite row: `id`, `name`, `category`, `prep_time_minutes`, `servings`, `image_url`, `inventory_matches`, `saved_at` (epoch ms), `ingredients_json` (Gson-serialized `List<RecipeIngredient>`, nullable), `instructions` (nullable). Index `idx_fav_category` on `category`. | Persistent (no TTL) — only cleared on logout or when the user un-hearts a recipe |
+
+**Schema decisions:**
+
+- **Mirrored with Flutter:** the first 8 columns (`id` … `saved_at`) are identical to Miguel's sqflite schema (`favorites_local_db.dart`) so BQ T3.6 yields the same numbers on both platforms.
+- **Additional columns (Kotlin-only):** `ingredients_json` and `instructions` were added in Sprint 4 to support fully-offline reading of the detail screen (see §7.1). Since each platform's cache is local, this does not affect interoperability.
+- **Migration:** v3→v4 (table creation) and v4→v5 (cache columns added) both use `fallbackToDestructiveMigration()` — explicit academic-delivery trade-off documented.
+- **Serialization:** `Gson` (already a transitive dependency through `retrofit-converter-gson`, no new dep) with `TypeToken<List<RecipeIngredient>>`.
+- **Reactive reads:** all read queries return `Flow<T>` (`getAll`, `getFavoriteIds`, `categoryDistribution`, `count`).
+
 
 ### 6.2 Flutter/Android (Sprint 4 additions)
 <!-- TODO -->
@@ -314,6 +331,22 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
   1. If StateFlow already holds Success + WasteCache.isValid() → return immediately
   2. If StateFlow empty but WasteCache.isValid() → populate from cache, no spinner
   3. If cache stale or forceRefresh → show spinner, fetch in parallel, store in cache
+- **New cache: Progressive recipe-detail cache** (reusing the `favorite_recipes` table) for offline reading of ingredients and instructions.
+- **Policy:** no explicit TTL — the cache is overwritten every time `GET /recipes/{id}` returns successfully. Invalidation is automatic via implicit CASCADE: deleting the row (un-heart, `clear()` on logout) deletes the cache with it.
+- **Why piggyback on the favorites table** instead of a dedicated cache table:
+  - We only want to cache recipes the user marked as favorites (not every recipe viewed).
+  - Avoids a second migration.
+  - Free invalidation on un-heart — no separate cleanup logic.
+- **Decision logic in `RecipeViewModel.loadRecipeDetail(id)`:**
+
+  i. If `favoriteRepository.getFavoriteAsRecipe(id)` returns non-null → emit that version immediately (no spinner, no network wait).
+
+  ii. In parallel, try `GET /recipes/{id}`.
+
+  iii. If the network responds, overwrite state with the fresh version and call `updateCachedDetail(recipe)` (no-op if the id is not a favorite).
+
+  iv. If the network fails, keep the state from step (i) — or fall back to the lightweight `Recipe` from the list if there was no cache.
+
 
 ### 7.2 Flutter/Android (Sprint 4 additions)
 <!-- TODO -->
@@ -352,6 +385,67 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
 ## 8. Micro-optimization
 
 ## Kotlin
+### PPoF #1 — Recomposition reduction on FavoritesSection (Gabriela / Pair B)
+
+**Category:** Excessive recompositions in a LazyColumn under frequent state changes (toggling favorites, switching chip filter, OfflineBanner animations).
+
+**Hypothesis.** The Favoritos LazyColumn could be re-rendering every visible row whenever the parent recomposed (chip switch, favorite toggle, `isOnline` change). Without `key=` on `items()`, Compose cannot preserve identity across compositions. In addition, the BQ chart aggregation (`groupingBy { it.category }.eachCount()`) was being recomputed on every parent recomposition.
+
+**Tooling.** Compose Compiler Metrics enabled via the `composeCompiler { reportsDestination / metricsDestination }` extension in `app/build.gradle.kts` (Kotlin 2.0+ syntax). Generates two files per build: `app_debug-composables.txt` and `app_debug-classes.txt`. Snapshots saved as `_BEFORE.txt` and `_AFTER.txt` in `app/build/compose_reports/`. Layout Inspector with "Show Recomposition Counts" used to validate at runtime.
+
+**BEFORE — type stability** (excerpt from `app_debug-classes_BEFORE.txt`):
+
+| Type | Stability | Note |
+|------|-----------|------|
+| `FavoriteRecipeUi` | stable (with `<runtime stability> = Stable` marker) | Auto-inferred by the compiler — all fields are primitive / `String`. The runtime marker indicates Compose added a dynamic check. |
+| `FavoritesUiState` | unstable | `List<FavoriteRecipeUi>` and `Set<String>` are unstable in Compose by default. |
+
+**BEFORE — Composable skippability:**
+
+| Composable | Status | Notable param |
+|------------|--------|---------------|
+| `FavoriteListItem` | restartable skippable | `onRemove: Function0<Unit>` (inline lambda in `items()`) |
+| `FavoritesContent` | restartable skippable | `unstable favorites: List<FavoriteRecipeUi>` |
+| `CategoryDistributionChart` | restartable skippable | `unstable distribution: List<FavoriteCategoryCount>` |
+
+**Changes applied (4 surgical edits, scoped to 2 files):**
+
+1. `@Immutable` annotation on `FavoriteRecipeUi` — declares explicitly what the compiler was already inferring, protecting against future refactors.
+2. `key = { it.recipeId }` and `contentType = { "favorite_row" }` on the LazyColumn's `items()` call.
+3. BQ aggregation wrapped in `remember(state.favorites) { … }` — only recomputes when the list reference changes (i.e., when the Room `Flow` emits).
+4. `FavoriteListItem` signature changed from `onRemove: () -> Unit` to `onRemove: (String) -> Unit`. The parent now passes a single stable hoisted reference instead of creating `{ onRemove(fav.recipeId) }` on every iteration.
+
+**Example diff (representative):**
+
+```kotlin
+// BEFORE
+items(favorites) { fav ->
+    FavoriteListItem(fav = fav, onRemove = { onRemove(fav.recipeId) })
+}
+
+val distribution = state.favorites
+    .groupingBy { it.category }
+    .eachCount()
+    .map { (cat, count) -> FavoriteCategoryCount(cat, count) }
+    .sortedByDescending { it.total }
+
+// AFTER
+items(
+    items = favorites,
+    key = { it.recipeId },
+    contentType = { "favorite_row" }
+) { fav ->
+    FavoriteListItem(fav = fav, onRemove = onRemove)
+}
+
+val distribution = remember(state.favorites) {
+    state.favorites
+        .groupingBy { it.category }
+        .eachCount()
+        .map { (cat, count) -> FavoriteCategoryCount(cat, count) }
+        .sortedByDescending { it.total }
+}
+
 
 ## Flutter
 
