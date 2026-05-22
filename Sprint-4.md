@@ -298,18 +298,8 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
 | Store | Technology | Contents | TTL |
 |---|---|---|---|
 | `waste_trend_cache` | SharedPreferences | waste trend JSON (month, category, value_lost_cop), cached_months, cached_at_ms | 24 hours |
-
-| Store | Technology | Contents | TTL |
-|-------|------------|----------|-----|
 | `favorite_recipes` table | Room (SQLite) — `AppDatabase` v4→v5 | Per-favorite row: `id`, `name`, `category`, `prep_time_minutes`, `servings`, `image_url`, `inventory_matches`, `saved_at` (epoch ms), `ingredients_json` (Gson-serialized `List<RecipeIngredient>`, nullable), `instructions` (nullable). Index `idx_fav_category` on `category`. | Persistent (no TTL) — only cleared on logout or when the user un-hearts a recipe |
 
-**Schema decisions:**
-
-- **Mirrored with Flutter:** the first 8 columns (`id` … `saved_at`) are identical to Miguel's sqflite schema (`favorites_local_db.dart`) so BQ T3.6 yields the same numbers on both platforms.
-- **Additional columns (Kotlin-only):** `ingredients_json` and `instructions` were added in Sprint 4 to support fully-offline reading of the detail screen (see §7.1). Since each platform's cache is local, this does not affect interoperability.
-- **Migration:** v3→v4 (table creation) and v4→v5 (cache columns added) both use `fallbackToDestructiveMigration()` — explicit academic-delivery trade-off documented.
-- **Serialization:** `Gson` (already a transitive dependency through `retrofit-converter-gson`, no new dep) with `TypeToken<List<RecipeIngredient>>`.
-- **Reactive reads:** all read queries return `Flow<T>` (`getAll`, `getFavoriteIds`, `categoryDistribution`, `count`).
 
 
 ### 6.2 Flutter/Android (Sprint 4 additions)
