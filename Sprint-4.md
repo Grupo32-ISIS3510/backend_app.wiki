@@ -8,7 +8,8 @@
 5. [Concurrency / Multi-threading Strategy](#5-concurrency--multi-threading-strategy)
 6. [Local Storage Strategy](#6-local-storage-strategy)
 7. [Caching Strategy](#7-caching-strategy)
-8. [Ethics video](#8-ethics-video)
+8. [Micro-optimization Implementation](#9-micro-optimization)
+9. [Ethics video](#8-ethics-video)
 
 ---
 
@@ -269,4 +270,88 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 ### 7.3 Evidence
 <!-- Fill with file references once implemented -->
 
-## 8. Ethics video
+## 8. Micro-optimization implementation
+
+### Kotlin
+
+### Flutter
+
+#### PPoF #2 — Sequential `await` calls during startup
+
+**Category:** Startup latency · UI / first frame
+
+**Location:** `lib/main.dart`, `main()` (lines 48–57)
+
+**Problem:** `main()` ran six initializations **sequentially** before `runApp()`
+(`SystemChrome.setPreferredOrientations`, `initializeDateFormatting`,
+`LocalNotificationsService.initialize`, `ConnectivityService.initialize`,
+`InventoryLocalDb.initialize`, `FavoritesLocalDb.initialize`). Because each one was
+`await`-ed one after another, their I/O times **added up**, delaying the first
+visible frame.
+
+**Fix:** the six `await` calls were replaced by a single `await Future.wait([...])`,
+running the initializations **in parallel**. They are independent of each other, so
+their I/O waits (SQLite database open, plugin platform channels, locale loading)
+overlap. They are kept **before `runApp()`** on purpose, because `initState()` of
+`SecondServingApp` depends on them being ready (notification stream subscription,
+`ConnectivityProvider`, and `InventoryLocalDb` access — whose `_required` getter
+throws a `StateError` if the DB is not initialized). Deferring them after `runApp()`
+would have risked race conditions; parallelizing preserves the same ordering
+guarantees and behavior.
+
+```dart
+// BEFORE (sequential)                          // AFTER (parallel)
+await SystemChrome.setPreferredOrientations();   await Future.wait([
+await initializeDateFormatting('es', null);        SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]),
+await LocalNotificationsService...initialize();    initializeDateFormatting('es', null),
+await _connectivityService.initialize();           LocalNotificationsService.instance.initialize(),
+await InventoryLocalDb.instance.initialize();      _connectivityService.initialize(),
+await FavoritesLocalDb.instance.initialize();      InventoryLocalDb.instance.initialize(),
+                                                   FavoritesLocalDb.instance.initialize(),
+                                                 ]);
+```
+
+**Profiling methodology:** `flutter run --profile --trace-startup` → reads
+`build/start_up_info.json`. Profile mode, **cold start**, 3 runs, median reported.
+
+**Metrics — BEFORE (median of 3 runs)**
+
+| Metric | Median |
+|---|---|
+| `timeToFrameworkInitMicros` | 645.28 ms |
+| `timeToFirstFrameRasterizedMicros` | 775.22 ms |
+| `timeToFirstFrameMicros` | 432.16 ms |
+
+**Metrics — AFTER (median of 3 runs)**
+
+| Metric | Median |
+|---|---|
+| `timeToFrameworkInitMicros` | 517.25 ms |
+| `timeToFirstFrameRasterizedMicros` | 626.02 ms |
+| `timeToFirstFrameMicros` | 360.71 ms |
+
+**Comparison (medians)**
+
+| Metric | Before | After | Improvement |
+|---|---|---|---|
+| `timeToFrameworkInitMicros` | 645.28 ms | 517.25 ms | **−128.03 ms (−19.8 %)** |
+| `timeToFirstFrameRasterizedMicros` | 775.22 ms | 626.02 ms | **−149.20 ms (−19.2 %)** |
+| `timeToFirstFrameMicros` | 432.16 ms | 360.71 ms | −71.45 ms (−16.5 %) |
+
+**Conclusions:**
+- **Framework init dropped ~20 %** (645 → 517 ms) — this is the phase where the six
+  `await` calls lived; overlapping their I/O waits shortens the pre-`runApp()` window.
+- **Time to pixels on screen dropped ~19 %** (775 → 626 ms), so the init improvement
+  translates into a faster perceived startup.
+- The gain (~19–20 %) is smaller than the theoretical sum of the six times because
+  part of the work is CPU-bound (serialized on the single isolate) and one operation
+  dominates the `Future.wait`; even so, the ~130–150 ms cut is consistent across runs.
+- **No regressions:** all initializations still complete before `runApp()`, preserving
+  the `initState()` dependencies. `flutter analyze` → *No issues found*.
+
+> **Note on DevTools → Performance (Frames view):** that view measures per-frame
+> build/raster time **after** the first frame, so it does **not** reflect this
+> startup optimization. The valid evidence for PPoF #2 is the `start_up_info.json`
+> timings above. The initial jank seen in the Frames view is normal for a cold start.
+
+## 9. Ethics video
