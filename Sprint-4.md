@@ -53,7 +53,7 @@ Sprint 3: T2.2, T4.2 (Pair A) · T3.2, T4.1 (Pair B) · T3.3, T3.5 (Pair C)
 | T2.4 | What has been the monthly trend of value saved vs. value lost by the user over the last 3 months, and which food categories represent the greatest waste reduction opportunity? | T2 | Pair A | Juan | Jesed |
 | T3.4 | What is the distribution of response times (in minutes/hours) to expiration alerts among users who take action? | T3 | Pair A | — | — | 
 | [T_B] | [BQ Gabriela/Miguel] | [Type] | Pair B | Gabriela | Miguel |
-| [T_C] | [BQ Jeronimo/Felipe] | [Type] | Pair C | Jeronimo | Felipe | 
+| T3.1 | How is the weekly usage frequency distributed across different app features among active users? | 3 | Pair C | Jeronimo | Felipe | 
 
 ---
 
