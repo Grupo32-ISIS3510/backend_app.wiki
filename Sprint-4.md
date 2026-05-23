@@ -78,7 +78,7 @@ user motivation goal: reinforcing financial awareness and behavioral change.
 
 **Why it was not in Sprint 1:**  
 Sprint 1's T2 enumeration captured the most atomic form of each question within
-scope constraints. The Sprint 1 solution description (§1.2) explicitly states
+scope constraints. The Sprint 1 solution description (1.2) explicitly states
 *"monthly waste trends"* and *"types of food most frequently discarded"* as
 platform features, but they were not broken out as a standalone BQ because the
 temporal/category decomposition was considered implementation detail of T2.2
@@ -141,7 +141,7 @@ prioritize — distinct from T2.3 (system-recommended recipes), T3.2 (waste-redu
 impact) and T5.2 (recipe-to-consumption conversion), because it measures *explicit
 intent*, not algorithmic output or consumption.
 
-**Data source**: Computed fully on-device from the local `favorite_recipes` table (no backend endpoint). The aggregation `SELECT category, COUNT(*) AS total FROM favorite_recipes GROUP BY category ORDER BY total DESC` runs in `FavoritesLocalDb.categoryDistribution()` (Flutter / sqflite) and is available via `FavoriteRecipeDao.categoryDistribution()` (Kotlin / Room, with an index `idx_fav_category` for the GROUP BY). On Kotlin the aggregation actually shown on screen is computed client-side from the favorites list with `state.favorites.groupingBy { it.category }.eachCount()` wrapped in `remember(state.favorites)` so it only recomputes when the favorites list changes (see micro-optimization §8). Because it reads only local storage, the question is answerable offline on both platforms.
+**Data source**: Computed fully on-device from the local `favorite_recipes` table (no backend endpoint). The aggregation `SELECT category, COUNT(*) AS total FROM favorite_recipes GROUP BY category ORDER BY total DESC` runs in `FavoritesLocalDb.categoryDistribution()` (Flutter / sqflite) and is available via `FavoriteRecipeDao.categoryDistribution()` (Kotlin / Room, with an index `idx_fav_category` for the GROUP BY). On Kotlin the aggregation actually shown on screen is computed client-side from the favorites list with `state.favorites.groupingBy { it.category }.eachCount()` wrapped in `remember(state.favorites)` so it only recomputes when the favorites list changes (see micro-optimization 8). Because it reads only local storage, the question is answerable offline on both platforms.
 
 **Answered by**: The `_BqInsightCard` widget inside `FavoritesScreen` (Flutter, Android & iOS) and the `CategoryDistributionChart` composable inside the Favoritos chip-tab of `RecipeScreen` (Kotlin/Android). Both render the dominant category plus a per-category horizontal bar chart with counts and percentages.
 
@@ -194,9 +194,40 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 |---|---|---|---|---|
 | **SavingsDetailScreen — BQ T2.4** | Done. Clickable savings card on HomeScreen opens SavingsDetailScreen. Calls GET /analytics/savings and GET /analytics/waste in parallel (async/awaitAll). Shows 3-month trend and top waste categories. WasteCache (SharedPreferences, 24h TTL) + OfflineBanner. |  Done. Clickable savings card on HomeScreen opens SavingsDetailScreen. Calls GET /analytics/savings and GET /analytics/waste in parallel (async/awaitAll). Shows 3-month trend and top waste categories. WasteCache (SharedPreferences, 24h TTL) + OfflineBanner. | — | Answers T2.4 |
 | **AlertResponseTimeCard — BQ T3.4** | — | — | Done. New card in DashboardGrid showing avg/p50/p95 response time from notification to consume/discard. Histogram with Recharts BarChart. | Answers T3.4 |
-| **FavoritesScreen — BQ T3.6** | Done. New "Favoritos" chip-filter inside `RecipeScreen` that swaps between recipe suggestions ("Todas") and the user's favorites ("Favoritos"). Room v3 → v5 with `FavoriteRecipeEntity` + `FavoriteRecipeDao` (schema mirrored 1-to-1 with Miguel's sqflite table), plus 2 Kotlin-only columns `ingredients_json` + `instructions` for progressive cache of the detail (Gson serializer, no new dep). `FavoriteRecipeRepository` is local-only — favorites never hit the network. `FavoritesViewModel` exposes `combine(favorites, favoriteIds)` as a single `StateFlow<FavoritesUiState>` consumed by `FavoritesSection`. BQ T3.6 chart drawn with `CategoryDistributionChart` (Box-based bars + combo category emojis aligned with Miguel's `RecipeCategory` enum) and memoized via `remember(state.favorites)`. Heart toggle wired in `RecipeDetailScreen` TopAppBar and in each `RecipeCard` of the suggestions list. Favorites are cleared in `performLogout`. Cache-first detail loading in `RecipeViewModel.loadRecipeDetail`: emits the cached `Recipe` immediately if id is in the favorites table, then refreshes from `/recipes/{id}` and updates the cache via `updateCachedDetail` for offline reading next time. | Done. New FavoritesScreen ("Mis favoritas") reached via a ❤️ icon in the RecipesScreen app bar (Flutter uses a dedicated screen instead of Kotlin's chip-filter). Local storage with SQLite via sqflite: FavoritesLocalDb singleton on a dedicated favorites.db, table favorite_recipes (id, name, category, prep_time, servings, image_url, inventory_matches, saved_at), with FavoriteRecipe.toRow/fromRow mappers and fromSummary/fromDetail factories. FavoritesLocalDb is local-only — favorites never hit the network. FavoritesProvider (MVVM ViewModel, ChangeNotifier) keeps an in-memory Set<String> of ids for O(1) heart lookups and exposes favorites, categoryBreakdown and topCategory, consumed by FavoritesScreen via context.watch. BQ T3.6 answered by the _BqInsightCard widget: per-category bars (LinearProgressIndicator) with counts + percentages and RecipeCategory emojis; the distribution is computed in SQL with GROUP BY category in FavoritesLocalDb.categoryDistribution(). Heart toggle wired in RecipeDetailScreen's SliverAppBar actions (_buildFavoriteToggle). Favorites are cleared on logout via onLogout in main.dart (FavoritesLocalDb.clear() + FavoritesProvider.reset()). Eventual connectivity strategy (local-first): FavoritesProvider is connectivity-aware (injected ConnectivityService), shows an offline banner and reconciles via load() on reconnect. Cache-then-network detail loading in RecipeProvider.loadRecipeDetail: reads the local SharedPreferences cache first, then refreshes from backend, clearing stale detail and showing an "unavailable offline" state when a recipe isn't cached. | Done. New dashboard card visualizing the favorite-recipe category distribution (BQ T3.6).
- | Answers T3.6 |
+| **FavoritesScreen — BQ T3.6** | Done. New "Favoritos" chip-filter inside `RecipeScreen` that swaps between recipe suggestions ("Todas") and the user's favorites ("Favoritos"). Room v3 → v5 with `FavoriteRecipeEntity` + `FavoriteRecipeDao` (schema mirrored 1-to-1 with Miguel's sqflite table), plus 2 Kotlin-only columns `ingredients_json` + `instructions` for progressive cache of the detail (Gson serializer, no new dep). `FavoriteRecipeRepository` is local-only — favorites never hit the network. `FavoritesViewModel` exposes `combine(favorites, favoriteIds)` as a single `StateFlow<FavoritesUiState>` consumed by `FavoritesSection`. BQ T3.6 chart drawn with `CategoryDistributionChart` (Box-based bars + combo category emojis aligned with Miguel's `RecipeCategory` enum) and memoized via `remember(state.favorites)`. Heart toggle wired in `RecipeDetailScreen` TopAppBar and in each `RecipeCard` of the suggestions list. Favorites are cleared in `performLogout`. Cache-first detail loading in `RecipeViewModel.loadRecipeDetail`: emits the cached `Recipe` immediately if id is in the favorites table, then refreshes from `/recipes/{id}` and updates the cache via `updateCachedDetail` for offline reading next time. | Done. New FavoritesScreen ("Mis favoritas") reached via a ❤️ icon in the RecipesScreen app bar (Flutter uses a dedicated screen instead of Kotlin's chip-filter). Local storage with SQLite via sqflite: FavoritesLocalDb singleton on a dedicated favorites.db, table favorite_recipes (id, name, category, prep_time, servings, image_url, inventory_matches, saved_at), with FavoriteRecipe.toRow/fromRow mappers and fromSummary/fromDetail factories. FavoritesLocalDb is local-only — favorites never hit the network. FavoritesProvider (MVVM ViewModel, ChangeNotifier) keeps an in-memory Set<String> of ids for O(1) heart lookups and exposes favorites, categoryBreakdown and topCategory, consumed by FavoritesScreen via context.watch. BQ T3.6 answered by the _BqInsightCard widget: per-category bars (LinearProgressIndicator) with counts + percentages and RecipeCategory emojis; the distribution is computed in SQL with GROUP BY category in FavoritesLocalDb.categoryDistribution(). Heart toggle wired in RecipeDetailScreen's SliverAppBar actions (_buildFavoriteToggle). Favorites are cleared on logout via onLogout in main.dart (FavoritesLocalDb.clear() + FavoritesProvider.reset()). Eventual connectivity strategy (local-first): FavoritesProvider is connectivity-aware (injected ConnectivityService), shows an offline banner and reconciles via load() on reconnect. Cache-then-network detail loading in RecipeProvider.loadRecipeDetail: reads the local SharedPreferences cache first, then refreshes from backend, clearing stale detail and showing an "unavailable offline" state when a recipe isn't cached. | Done. New dashboard card visualizing the favorite-recipe category distribution (BQ T3.6). | Answers T3.6 |
 | **SmartShoppingListScreen — BQ T3.1** | Done. Local-first shopping list accessible from a shortcut card on the HomeScreen. Persists to Room database (`shopping_list_items` table) with offline queue support (`pending_operations` table enqueuing `SHOPPING_ADD`, `SHOPPING_TOGGLE`, and `SHOPPING_CLEAR` operations). Includes intelligent suggestions via `ShoppingSuggestionsEngine` utilizing `ConsumptionCache` and base suggestions with a 5-minute TTL cache. Tracks feature usage via `FeatureUsageTelemetryService.recordFeatureUse("shopping_list")`. Includes a 40-character input limit with real-time validation and button disabling, along with overdraw fixes (transparent layout containers) for the profile and shopping interfaces.| Done. Local-first shopping list accessible from a shortcut card on the HomeScreen. Persists to SQLite (shopping_list_items) with an offline queue (pending_operations) flushed by ConnectivityProvider on reconnect. Includes intelligent suggestions (ShoppingSuggestionsService) sourced from consumed inventory and missing recipe ingredients, with an in-memory cache (5 min TTL + content-hash invalidation). Tracks feature usage via FeatureUsageTelemetryService.recordFeatureUse(FeatureIds.shoppingList).| Done. New FeatureUsageCard in DashboardGrid showing total uses, active users, avg uses/user and a horizontal Recharts BarChart with the 1 / 2-5 / 6-10 / 11+ distribution per feature for the current week.| Answers T3.1 |
+
+### 3.4 Sprint 4 Views (Deliverable requirement 5)
+
+> **PDF requirement (5):** *"Implement X views in total (these views have to be different from the ones implemented in Sprint 2). If you are a group of X, you should implement X views in total; each of you must implement one. — In total means that views in platform a + b = X."*
+
+**Team size = 6** (3 mirror pairs of 2 members each, see 1.2) → **X = 6 views**.
+
+Six new views were implemented in Sprint 4 (3 in Kotlin + 3 in Flutter), **one per team member**, all different from Sprint 2 views and all kept in feature parity per mirror pair:
+
+| # | New View | Platform | Owner | Pair | BQ Answered | Entry Point |
+|---|---|---|---|---|---|---|
+| 1 | `SavingsDetailScreen` | Kotlin | Juan | Pair A | T2.4 | Tap on the monthly-savings card in `HomeScreen` |
+| 2 | `SavingsDetailScreen` | Flutter | Jesed | Pair A | T2.4 | Tap on the monthly-savings card in `DashboardScreen` |
+| 3 | `FavoritesSection` (chip-filter view inside `RecipeScreen`) | Kotlin | Gabriela | Pair B | T3.6 | "Favoritos" chip in `RecipeScreen` |
+| 4 | `FavoritesScreen` ("Mis favoritas") | Flutter | Miguel | Pair B | T3.6 | ❤️ icon in `RecipesScreen` app bar |
+| 5 | `SmartShoppingListScreen` | Kotlin | Jeronimo | Pair C | T3.1 | Shortcut card on `HomeScreen` |
+| 6 | `SmartShoppingListScreen` | Flutter | Felipe | Pair C | T3.1 | Shortcut card on `HomeScreen` |
+
+**Total: 3 Kotlin + 3 Flutter = 6 views** (one per team member, matching the team size required by the PDF).
+
+**Note on view #3 (Kotlin `FavoritesSection`).** Pair B chose different navigation patterns deliberately: Flutter ships a dedicated `FavoritesScreen` (separate route), Kotlin uses an internal chip-filter inside `RecipeScreen` that swaps its content between the suggestions list and the favorites list. Both implementations contain the same UI components (favorites list, BQ T3.6 `CategoryDistributionChart`, heart-toggle), the same ViewModel surface (`FavoritesViewModel` / `FavoritesProvider`), and the same Room/SQLite-backed local storage — they only differ in the navigation surface that exposes them.
+
+**Dashboard surfaces (not counted as mobile views).** `AlertResponseTimeCard` (BQ T3.4), `FeatureUsageCard` (BQ T3.1) and the favorites-category-distribution card live in the **web dashboard**, not in either mobile app, so they are tracked under 3.3's "Dashboard" column rather than this view list.
+
+**Coverage of PDF 4 sub-requirements (multi-threading / local storage / caching / eventual connectivity) across the 6 views:**
+
+| Sub-requirement | Where it is implemented in Sprint 4 |
+|---|---|
+| 4.a Multi-threading / concurrency (≥1 new feature, both platforms) | `SavingsDetailScreen` — Kotlin: `async { } + awaitAll()`; Flutter: `Future.wait([...])` (see 5) |
+| 4.b Local storage (≥1 new feature, both platforms) | `SmartShoppingListScreen` — Kotlin: Room `shopping_list_items` + `pending_operations`; Flutter: SQLite `shopping_list_items` + `pending_operations` (see 6). Also `FavoritesScreen`/`Section` — Room `favorite_recipes` (Kotlin); SQLite `favorites.db` (Flutter). |
+| 4.c Caching (≥1 new feature, can be one platform for groups of 5+) | Kotlin: `WasteCache` (24h TTL, SharedPreferences) + `ConsumptionCache` (5 min TTL); Flutter: `ShoppingSuggestionsService` (5 min TTL + content-hash invalidation) + `WasteCache` (24h TTL) (see 7). |
+| 4.d Eventual connectivity (every new functionality) | All 6 views carry an explicit eventual-connectivity strategy documented in 4 (Scenarios + Strategy Design + Behavior tables, per platform). |
 
 ---
 
@@ -348,7 +379,28 @@ The **recipe detail** reuses the **cache-then-network** pattern already in place
 
 - **Optimistic UI persistence:** Database inserts, toggles, and clearing actions in `ShoppingRepository` are dispatched on a dedicated background `CoroutineScope(SupervisorJob() + Dispatchers.IO)` to ensure instant UI response times.
 
-<!-- Pair B add their concurrency patterns below -->
+- **Pair B — Reactive favorites with `combine` over two Room `Flow`s (Gabriela):** `FavoritesViewModel.observeAll()` merges **two independent reactive sources** — `repository.observeFavorites()` (the full row list rendered by `FavoritesSection`) and `repository.observeFavoriteIds()` (the id set used for O(1) heart lookups inside every `RecipeCard`) — into a single `StateFlow<FavoritesUiState>` consumed by the UI. Doing this inside one `viewModelScope.launch { combine(...).collect { ... } }` block avoids the flicker that would appear if list and id-set arrived as two separate state flows on different coroutine ticks. All write operations (`toggle`, `remove`, `clearAll`) launch their own coroutine on `viewModelScope` and the `suspend` DAO calls inside `FavoriteRecipeRepository` are dispatched by Room onto its own background executor — the UI thread is never blocked.
+
+  ```kotlin
+  // app/.../ui/favorites/FavoritesViewModel.kt
+  private fun observeAll() {
+      viewModelScope.launch {
+          combine(
+              repository.observeFavorites(),
+              repository.observeFavoriteIds()
+          ) { favorites, ids ->
+              FavoritesUiState(
+                  favorites    = favorites.map { it.toUi() },
+                  favoriteIds  = ids,
+                  isLoading    = false,
+                  isEmpty      = favorites.isEmpty()
+              )
+          }.collect { state -> _uiState.value = state }
+      }
+  }
+  ```
+
+- **Pair B — Cache-then-network detail loading (Gabriela):** `RecipeViewModel.loadRecipeDetail(id)` runs an instant local read (`favoriteRepository.getFavoriteAsRecipe(id)` — a `suspend` Room call dispatched onto Room's own background executor) **before** the Retrofit network call. If the recipe is already in the favorites cache the screen renders immediately with no spinner; the network call then refreshes the data and `updateCachedDetail()` writes the new `ingredients_json` / `instructions` back to Room — all chained on `viewModelScope`, so the main thread is never blocked.
 
 ### 5.2 Flutter/Dart (Sprint 4 additions)
 
@@ -376,6 +428,19 @@ The **recipe detail** reuses the **cache-then-network** pattern already in place
 - **3-layer cache (L1 memory → L2 SharedPreferences → L3 network in parallel)** centralized in the same provider, reusing the `WeatherCacheService` contract. L1 avoids IO if the screen is reopened within the same session; L2 serves cold data without hitting the network; L3 runs the parallel fetch described above and revalidates both layers (`_cache.save(fresh)`).
 
 ### 5.3 Evidence
+
+**Kotlin/Android (Sprint 4 additions)**
+
+| Feature | Concurrency pattern | File(s) |
+|---|---|---|
+| Savings detail (BQ T2.4) — parallel fetch (Pair A) | `async { } + awaitAll()` over `getSavings` + `getWasteTrend` inside `viewModelScope` | `app/src/main/java/com/app/secondserving/ui/savings/SavingsDetailViewModel.kt` → `loadData()` |
+| Favorites — reactive merge of two Room `Flow`s (Pair B) | `viewModelScope.launch { combine(observeFavorites(), observeFavoriteIds()).collect { ... } }` published as a single `StateFlow<FavoritesUiState>` | `app/src/main/java/com/app/secondserving/ui/favorites/FavoritesViewModel.kt` → `observeAll()` |
+| Favorites — write coroutines (Pair B) | `viewModelScope.launch { repository.toggle / remove / clear }` — Room dispatches the suspending DAO on its own background executor; UI thread never blocks | `app/src/main/java/com/app/secondserving/data/repository/FavoriteRecipeRepository.kt` + `FavoritesViewModel.toggle / remove / clearAll` |
+| Recipe detail — cache-then-network (Pair B) | Local Room read on `viewModelScope`, then network refresh + write-through via `updateCachedDetail` — all on the same coroutine, no main-thread IO | `app/src/main/java/com/app/secondserving/ui/recipes/RecipeViewModel.kt` → `loadRecipeDetail(id)` |
+| Smart shopping list — IO-bound suggestion compute (Pair C) | `viewModelScope.launch { withContext(Dispatchers.IO) { ... } }` inside `ShoppingSuggestionsEngine.getSuggestions()` (TTL 5 min, in-memory) | `app/src/main/java/com/app/secondserving/shopping/ShoppingSuggestionsEngine.kt` → `getSuggestions(forceRefresh)` |
+| Smart shopping list — optimistic persistence (Pair C) | Dedicated background `CoroutineScope(SupervisorJob() + Dispatchers.IO)` for Room inserts / toggles / clears | `app/src/main/java/com/app/secondserving/ui/shopping/SmartShoppingListViewModel.kt` + repository |
+
+**Flutter (Sprint 4 additions)**
 
 | Feature | Concurrency pattern | File(s) |
 |---|---|---|
@@ -501,14 +566,87 @@ The **recipe detail** reuses the **cache-then-network** pattern already in place
 
   iv. If the network fails, keep the state from step (i) — or fall back to the lightweight `Recipe` from the list if there was no cache.
 
+**Cache layers — Sprint 4 Kotlin (consolidated view):**
 
-### 7.2 Flutter/Android (Sprint 4 additions)
-<!-- TODO -->
+| Cache | Layer | Store | TTL | Invalidation trigger |
+|---|---|---|---|---|
+| Savings (BQ T2.4) | L1 — in-memory | `StateFlow` in `SavingsDetailViewModel` | View lifetime | View destroyed |
+| Savings (BQ T2.4) | L2 — persistent | `SavingsCache` / `WasteCache` (`SharedPreferences`) | 24 h | `invalidate()` on consume/discard; `clear()` on logout |
+| Savings (BQ T2.4) | L3 — network | `AnalyticsRepository.getSavings / getWasteTrend` | n/a | Always source of truth |
+| Recipe detail (BQ T3.6) | L1 — progressive | `favorite_recipes` row (`ingredients_json` + `instructions`) | none | CASCADE on un-heart / `clear()` on logout |
+| Recipe detail (BQ T3.6) | L2 — network | `GET /recipes/{id}` | n/a | Refreshed on every detail open (write-through to L1 via `updateCachedDetail`) |
+| Shopping suggestions (BQ T3.1) | L1 — in-memory | `ShoppingSuggestionsEngine.cachedSuggestions` | 5 min (`TTL_MS = 5 * 60 * 1000L`) | TTL expiry, `invalidateCache()` after every shopping-list mutation, `forceRefresh = true` |
+| Shopping suggestions (BQ T3.1) | L0 — source counters | `ConsumptionCache` (`SharedPreferences`, `consumption_cache`) | persistent | Counters incremented on every inventory mutation; cleared on logout |
 
-### 7.3 Evidence
-<!-- Fill with file references once implemented -->
+**Code snippets — key TTL / invalidation logic:**
 
-### 7.4 Flutter (Sprint  additions)
+```kotlin
+// app/.../data/WasteCache.kt — 24h TTL keyed by months horizon
+class WasteCache(context: Context) {
+    companion object {
+        private const val TTL_MS = 24L * 60 * 60 * 1000   // 24 horas
+        private const val KEY_MONTHS    = "cached_months"
+        private const val KEY_CACHED_AT = "cached_at_ms"
+    }
+
+    fun get(months: Int): List<WasteAnalyticsItem>? {
+        val cachedMonths = prefs.getInt(KEY_MONTHS, -1)
+        val cachedAt     = prefs.getLong(KEY_CACHED_AT, 0L)
+        if (cachedMonths != months) return null                              // diff horizon → miss
+        if (System.currentTimeMillis() - cachedAt > TTL_MS) return null      // TTL expired → miss
+        // ... deserialize JSON, return List<WasteAnalyticsItem>
+    }
+
+    fun invalidate() = prefs.edit { putLong(KEY_CACHED_AT, 0L) }             // consume / discard
+    fun clear()      = prefs.edit { clear() }                                 // logout
+}
+```
+
+```kotlin
+// app/.../shopping/ShoppingSuggestionsEngine.kt — 5-min in-memory TTL, computed on Dispatchers.IO
+private var cachedSuggestions: List<String> = emptyList()
+private var lastComputedTime: Long = 0
+private val TTL_MS = 5 * 60 * 1000L
+
+suspend fun getSuggestions(forceRefresh: Boolean = false): List<String> = withContext(Dispatchers.IO) {
+    val now = System.currentTimeMillis()
+    if (!forceRefresh
+        && (now - lastComputedTime) < TTL_MS
+        && cachedSuggestions.isNotEmpty()
+    ) {
+        return@withContext cachedSuggestions       // hit
+    }
+    // ... recompute from InventoryRepository + ConsumptionCache, then:
+    cachedSuggestions = allSuggestions.take(15).map { /* capitalize */ }
+    lastComputedTime  = now
+    cachedSuggestions
+}
+
+fun invalidateCache() {                            // called on every shopping-list mutation
+    lastComputedTime  = 0
+    cachedSuggestions = emptyList()
+}
+```
+
+```kotlin
+// app/.../data/repository/FavoriteRecipeRepository.kt — progressive recipe-detail cache
+// Step 1: instant local read (returns null if the recipe is not a favorite)
+suspend fun getFavoriteAsRecipe(id: String): Recipe? { /* read from Room, deserialize ingredients */ }
+
+// Step 2: fire-and-forget write-through after a successful network detail call.
+// No-op if id is not a favorite — so RecipeViewModel can call it unconditionally.
+suspend fun updateCachedDetail(recipe: Recipe) {
+    val id = recipe.id ?: return
+    if (!dao.isFavorite(id)) return
+    dao.updateCachedDetail(
+        id              = id,
+        ingredientsJson = serializeIngredients(recipe.ingredients),
+        instructions    = recipe.instructions
+    )
+}
+```
+
+### 7.2 Flutter (Sprint 4 additions)
 
 - **Cache target:** Shopping list suggestions output: a deduplicated list of `ShoppingSuggestion` objects derived from the active inventory, recently consumed items, the ingredients of nearby recipes, and the current shopping list.
 
@@ -531,15 +669,28 @@ The **recipe detail** reuses the **cache-then-network** pattern already in place
 
   - **Impact:** Opening the shopping list, pulling to refresh, or returning from background no longer triggers a recomputation of suggestions when nothing has changed: the second call onwards is served from memory in O(1). When the user is offline, the same cached suggestions are still shown (the engine reads only local data), so the feature remains fully usable without connectivity. Cache effectiveness is observable through `cacheHits` / `cacheMisses` counters exposed by the service.
 
-### 7.5 Evidence
+### 7.3 Evidence
 
-- **Flutter (Sprint 3):** `ShoppingSuggestionsService.dart` (`generate()` with hit/miss decision, `_compute()`, `invalidateCache()`, `cacheHits` / `cacheMisses`, `_computeInputsHash()`, 5-minute `defaultTtl`); `ShoppingListProvider.dart` (calls `_suggestions.invalidateCache()` on `addManual`, `addFromSuggestion`, `togglePurchased`, `remove`, `clearPurchased`); `LocalShoppingListService.dart` (SQLite source of truth for the cache inputs, `getAll()`, `upsert()`, `enqueuePendingOperation()`); `AppDatabase.dart` (`shopping_list_items` table at `_dbVersion = 2`).
+**Kotlin/Android (Sprint 4 additions)**
+
+| Cache | Policy | File(s) |
+|---|---|---|
+| Savings analytics (BQ T2.2 / Sprint 3 — reused by T2.4) — Pair A | SharedPreferences `savings_analytics_cache`, TTL 24 h, keyed by `(month, year)`; `invalidate()` on every `consume`/`discard`; `clear()` on logout | `app/src/main/java/com/app/secondserving/data/SavingsCache.kt` → `get / put / invalidate / clear / isValid` |
+| Waste trend (BQ T2.4) — Pair A | SharedPreferences `waste_trend_cache`, TTL 24 h, keyed by `months`; Gson-serialized `List<WasteAnalyticsItem>`; same invalidation triggers as `SavingsCache` | `app/src/main/java/com/app/secondserving/data/WasteCache.kt` → `get(months) / put / invalidate / clear / isValid(months)` |
+| Progressive recipe-detail cache (BQ T3.6) — Pair B | Piggybacked on the `favorite_recipes` Room table (columns `ingredients_json` + `instructions`); no TTL — overwritten on every successful `GET /recipes/{id}`; CASCADE-invalidated on un-heart / logout | `app/src/main/java/com/app/secondserving/data/repository/FavoriteRecipeRepository.kt` → `getFavoriteAsRecipe(id) / updateCachedDetail(recipe)` · `app/src/main/java/com/app/secondserving/ui/recipes/RecipeViewModel.kt` → `loadRecipeDetail(id)` (cache-first then network) |
+| Consumption stats (feeds BQ T3.1) — Pair C | SharedPreferences `consumption_cache`, no TTL — append-only `added_<cat>` / `consumed_<cat>` counters incremented on every inventory mutation; cleared on logout | `app/src/main/java/com/app/secondserving/data/ConsumptionCache.kt` → `incrementAdded / incrementConsumed / getStats / clear` |
+| Shopping suggestions (BQ T3.1) — Pair C | In-memory cache inside `ShoppingSuggestionsEngine`, TTL 5 min (`TTL_MS = 5 * 60 * 1000L`), `forceRefresh` override, explicit `invalidateCache()` on every list mutation; compute dispatched on `Dispatchers.IO` | `app/src/main/java/com/app/secondserving/shopping/ShoppingSuggestionsEngine.kt` → `getSuggestions(forceRefresh) / invalidateCache()` |
+
+**Flutter (Sprint 3 cache still used in Sprint 4)**
+
+- `ShoppingSuggestionsService.dart` (`generate()` with hit/miss decision, `_compute()`, `invalidateCache()`, `cacheHits` / `cacheMisses`, `_computeInputsHash()`, 5-minute `defaultTtl`); `ShoppingListProvider.dart` (calls `_suggestions.invalidateCache()` on `addManual`, `addFromSuggestion`, `togglePurchased`, `remove`, `clearPurchased`); `LocalShoppingListService.dart` (SQLite source of truth for the cache inputs, `getAll()`, `upsert()`, `enqueuePendingOperation()`); `AppDatabase.dart` (`shopping_list_items` table at `_dbVersion = 2`).
 
 
 ## 8. Micro-optimization
 
-## Kotlin
-### PPoF #1 — Recomposition reduction on FavoritesSection (Gabriela / Pair B)
+### Kotlin
+
+#### PPoF #1 — Recomposition reduction on FavoritesSection (Gabriela / Pair B)
 
 **Category:** Excessive recompositions in a LazyColumn under frequent state changes (toggling favorites, switching chip filter, OfflineBanner animations).
 
@@ -650,27 +801,194 @@ Total recompositions are slightly higher in AFTER because the test script involv
 - The measurable wins are at runtime, not in the static report. This is the class lesson: measure before and after, do not assume.
 - The `composeCompiler` block is left in `build.gradle.kts` for future iterations (harmless at runtime).
 
-### PPoF checklist mapping (Kotlin)
+#### PPoF checklist mapping (Kotlin)
 
 | Pitfall (class notes) | Status in this exercise |
 |-----------------------|-------------------------|
 | #1 Excessive recompositions | Root cause — addressed with `key=`, `contentType=`, `remember(...)` |
 | #2 Heavy build()/composition | Not relevant (Compose builds are cheap when skippable) |
 | #3 Object allocation in hot paths | Reduced via hoisted lambdas (no per-row closure) |
-| #4 Overdraw | Out of scope — Juan/Jeronimo cover this in their respective micro-ops |
+| #4 Overdraw | Out of scope for this PPoF — addressed by **PPoF #2 (Juan / Pair A)** below |
 | #5 Large lists without recycling | LazyColumn already uses lazy layout; reinforced with `contentType=` |
 
+#### PPoF #2 — Overdraw reduction on root Scaffold + InventoryCard (Juan / Pair A)
+
+**Category:** PPoF #4 — Overdraw on a list-heavy screen (`InventoryScreen`) and, transitively, across every destination that shared the root `Scaffold` (Home, Despensa, Recetas, Perfil).
+
+**Hypothesis.** Two stacked causes produced 4–5 layers of overdraw (Debug GPU Overdraw → light red / dark red) on the inventory cards:
+
+1. The root `Scaffold` in `MainActivity.kt` did not set `containerColor` explicitly, so Compose used the Material3 default (`colorScheme.background`, opaque). Every destination therefore inherited an extra solid layer under whatever it painted itself.
+2. Inside `InventoryScreen.kt`, the `InventoryCard` composable used a Material3 `Card` + an inner `Surface` for the urgency badge + `Modifier.background()` for the hero zone, on top of an outer `Column` with `.background(BackgroundColor)`. Each of those is a separate paint pass.
+
+**Tooling.** Developer Options → **Debug GPU Overdraw** (color coding: 1× transparent, 2× blue, 3× green, 4× light red, 5+× dark red). Snapshots taken on the same device, same data, same screens, before and after each change. Three target screens captured: `HomeScreen` (grid-wide overdraw), `InventoryScreen` "Mi Despensa" (the worst red), and `SavingsDetailScreen` (kept as control — must not change).
+
+**Code smell #1 — `MainActivity.kt` (root Scaffold).** No explicit `containerColor`, so M3 fell back to the opaque default and painted it under every destination.
+
+```kotlin
+// BEFORE
+Scaffold(
+    modifier = Modifier.fillMaxSize(),
+    bottomBar = { NavigationBar(containerColor = Color.White) { /* ... */ } }
+) { innerPadding -> /* ... */ }
+
+// AFTER
+Scaffold(
+    modifier = Modifier.fillMaxSize(),
+    bottomBar = { NavigationBar(containerColor = Color.White) { /* ... */ } },
+    containerColor = Color.Transparent
+) { innerPadding -> /* ... */ }
+```
+
+**Code smell #2 — `InventoryScreen.kt` outer Column background.** The screen-level `Column` was painting its own opaque background on top of the (now transparent) Scaffold, re-introducing the very layer the Scaffold fix had just removed:
+
+```kotlin
+// BEFORE
+Column(
+    modifier = Modifier
+        .fillMaxSize()
+        .background(BackgroundColor)   // redundant after the Scaffold fix
+        .padding(16.dp)
+)
+
+// AFTER
+Column(
+    modifier = Modifier
+        .fillMaxSize()
+        .padding(16.dp)
+)
+```
+
+The `BackgroundColor` constant was the only consumer of that color, so it was removed too (dead code cleanup).
+
+**Code smell #3 — `InventoryCard` redundant layers.** Material3 `Card` already paints a background; on top of that the composable was stacking another `Modifier.background()` for the hero zone and a `Surface` for the urgency badge. Each of those introduces an extra `RenderObject` and an extra paint pass.
+
+```kotlin
+// BEFORE — InventoryCard (simplified)
+Card(
+    modifier = Modifier
+        .fillMaxWidth()
+        .clickable(onClick = onClick),
+    colors = CardDefaults.cardColors(containerColor = CardColor),
+    shape = RoundedCornerShape(16.dp)
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(130.dp)
+            .background(Color(0xFFF0F0F0))   // hero: stacks on top of Card
+    ) {
+        Text(emoji, fontSize = 32.sp, modifier = Modifier.align(Alignment.Center))
+        Surface(
+            color = urgencyColor,             // badge: a full Surface for a chip
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
+        ) {
+            Text(daysLabel, color = Color.White, /* ... */)
+        }
+    }
+    Column(modifier = Modifier.padding(10.dp)) { /* name, quantity, progress, tip */ }
+}
+
+// AFTER — InventoryCard (simplified)
+Column(
+    modifier = Modifier
+        .fillMaxWidth()
+        .clip(RoundedCornerShape(16.dp))
+        .clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null,
+            onClick = onClick
+        )
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(130.dp)
+            .drawBehind { drawRect(color = Color(0xFFF0F0F0)) }   // hero: 1 paint, no Card/Surface
+    ) {
+        Text(emoji, fontSize = 32.sp, modifier = Modifier.align(Alignment.Center))
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(8.dp)
+                .drawBehind {
+                    drawRoundRect(
+                        color = urgencyColor,
+                        cornerRadius = CornerRadius(12.dp.toPx())   // badge: drawn directly
+                    )
+                }
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+        ) {
+            Text(daysLabel, color = Color.White, /* ... */)
+        }
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .drawBehind { drawRect(color = CardColor) }             // content: 1 paint, no Card
+            .padding(10.dp)
+    ) { /* name, quantity, progress, tip */ }
+}
+```
+
+**Why this works (techniques from class).**
+
+- `containerColor = Color.Transparent` on the root `Scaffold` lets every destination inherit the window's solid background directly — one layer instead of two.
+- `Modifier.drawBehind { drawRect(...) }` paints onto the **parent's** canvas without introducing a new `RenderObject` (which is what `Card` / `Surface` / `Modifier.background()` do).
+- `Modifier.clip(RoundedCornerShape(16.dp))` performs corner masking on a single layer — no extra `Surface` needed just to round corners.
+
+**Profiling tool evidence — Debug GPU Overdraw layer counts.** Captured on the same device, same data, same Debug GPU Overdraw setting, before and after the changes.
+
+| Screen / region | BEFORE | AFTER |
+|---|---|---|
+| HomeScreen — savings card area | 3–4× (light red) | 1–2× (transparent / blue) |
+| InventoryScreen — `InventoryCard` (hero + content) | 4–5× (light red → dark red on the badge) | 2–3× (blue / green) |
+| InventoryScreen — empty area between cards | 2–3× | 1× (transparent) |
+| SavingsDetailScreen (control) | 1–2× | 1–2× (unchanged — as expected) |
+
+**BEFORE:**
+
+<img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/eb554941-9a18-495e-b315-4ad2978b699f" />
+<img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/2cfcabe4-f5ba-479f-9f25-ff6d55d63952" />
+<img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/81370d41-0652-458a-8d12-8d9649bd972c" />
 
 
-## Flutter
+**AFTER:**
 
-### PPoF #1 — dashboard_screen.dart excesive rebuild
 
-Diagnosis (BEFORE)
+<img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/56986427-dae1-414b-901b-c62be7385a5c" />
+<img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/791d2805-2cc3-4331-bcdd-8054fd645a90" />
+<img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/7a950c5a-8825-4aeb-844c-9ebb58a6eb17" />
+
+
+**Honest conclusions.**
+
+- The fix is two-staged but **complementary**: the root-`Scaffold` change alone removed one layer everywhere, but the inventory cards still showed red because the per-card layering was the dominant cost. Refactoring `InventoryCard` to `drawBehind` closed the second gap.
+- The control screen (`SavingsDetailScreen`) did not change, which validates that the optimization is targeted and not a side-effect of theming.
+- Some residual overdraw remains (BottomBar shadow, ripple indications, the gradient header on Home). Those are intentionally out of scope — chasing them further would require redesigning components owned by other pairs, with diminishing returns.
+- Trade-off of `drawBehind`: we lose Material3's automatic elevation shadow on the card. The result is a flatter card, which matches the existing Compose / Material You direction and the rest of the screen's flat aesthetic — judged acceptable for this iteration.
+
+#### PPoF checklist mapping (Kotlin — overdraw, PPoF #2)
+
+| Pitfall (class notes) | Status in this exercise |
+|-----------------------|-------------------------|
+| #1 Excessive recompositions | Out of scope for this PPoF — covered by **PPoF #1 (Gabriela / Pair B)** above |
+| #2 Heavy `build()`/composition | Not relevant — change is a paint-time optimization, not a composition-time one |
+| #3 Object allocation in hot paths | Not relevant — `drawBehind` lambdas are stable closures, no per-frame allocations |
+| **#4 Overdraw** | **Root cause — fixed in this PR (root Scaffold + `InventoryCard`)** |
+| #5 Large lists without recycling | Already addressed — `LazyVerticalGrid` lazy layout preserved; only the per-card painting changed |
+
+
+
+### Flutter
+
+#### PPoF #1 — dashboard_screen.dart excessive rebuild
+
+##### Diagnosis (BEFORE)
 
 App launched with `flutter run --profile` and inspected with Flutter DevTools → Performance tab.
 
-### Evidence captured
+##### Evidence captured
 <img width="1904" height="829" alt="Captura de pantalla 2026-05-22 145900" src="https://github.com/user-attachments/assets/8d72a0a1-2c0a-45d6-94ed-6ba81792f83d" />
 <img width="1904" height="848" alt="Captura de pantalla 2026-05-22 145926" src="https://github.com/user-attachments/assets/f52f32dd-0fe8-4740-a205-fa24864ccff4" />
 <img width="1908" height="566" alt="Captura de pantalla 2026-05-22 145938" src="https://github.com/user-attachments/assets/2075b96c-7569-468d-82f7-d8656151ecad" />
@@ -687,12 +1005,12 @@ App launched with `flutter run --profile` and inspected with Flutter DevTools �
 | DevTools warnings | `UI Jank Detected` + `Raster Jank Detected` |
 | Rebuild Stats (selected frame) | `0` for every widget |
 
-### Interpretation
+##### Interpretation
 
 - The **Build phase was not the bottleneck** → excessive rebuilds (PPoF #1) was **discarded** as the root cause.
 - The bottleneck was clearly on the **paint/raster side**, which points directly to **PPoF #4: Overdraw** — the GPU is repainting too many overlapping opaque layers per frame.
 
-### Code smell found
+##### Code smell found
 
 The dashboard used the same anti-pattern repeated in 4 places:
 
@@ -715,7 +1033,7 @@ Container(
 
 Each `BoxShadow` with `blurRadius` forces the GPU to perform a `saveLayer` + Gaussian blur, which is expensive and scales with the painted area. With several of these stacked on top of a gradient background and a `RefreshIndicator`, the raster thread was missing the 16 ms budget per frame.
 
-## 3. Micro-optimization applied
+##### Micro-optimization applied
 
 All changes were made in `lib/features/home/screens/dashboard_screen.dart`.
 
@@ -726,13 +1044,13 @@ All changes were made in `lib/features/home/screens/dashboard_screen.dart`.
 | 3 | "Plan de hoy" recipe card | `Container + BoxDecoration + boxShadow blur:12` | `Material + elevation:2` | Same rationale as #1 |
 | 4 | Empty-state container ("No hay plan") | `Container + BoxDecoration` (redundant) | Plain `Material` | Remove a redundant render layer |
 
-### Why this works (techniques from class)
+##### Why this works (techniques from class)
 
 - **Material elevation** uses native Skia shadow primitives instead of a `saveLayer` + Gaussian blur → much cheaper for the GPU.
 - **`RepaintBoundary`** isolates each card in its own layer: scrolling or animating one card does not invalidate the others.
 - **`DecoratedBox + Padding`** instead of `Container` removes one `RenderObject` from the tree → flatter hierarchy, shorter layout/paint walk.
 
-### Example diff (representative)
+##### Example diff (representative)
 
 ```dart
 // BEFORE
@@ -765,7 +1083,7 @@ Material(
 )
 ```
 
-## 4. Results (AFTER)
+##### Results (AFTER)
 
 Same device, same scenario (scroll up/down on the dashboard for ~3 seconds), same DevTools setup.
 
@@ -784,13 +1102,13 @@ Same device, same scenario (scroll up/down on the dashboard for ~3 seconds), sam
 | `Raster Jank Detected` | Yes | Yes (reduced) | Partially resolved |
 | `_ExpiringItemCard` rebuilds on selected frame | n/a | **0 / 24 instances** | `RepaintBoundary` working |
 
-## 5. Honest conclusions
+##### Honest conclusions
 
 - The micro-optimization **achieved a measurable improvement** with a minimal, surgical change (only one file touched).
 - The **UI thread bottleneck disappeared** (UI Jank gone, Build down 82 %).
 - A **residual Raster Jank** remains, caused by other overdraw sources we deliberately left out of scope (background gradient, `RefreshIndicator`, image layers). This confirms the lesson from class: *micro-optimizations have a real but bounded impact; always measure before and after, and keep iterating only where the data justifies it*.
 
-## 6. PPoF checklist mapping
+##### PPoF checklist mapping (Flutter — dashboard)
 
 | Pitfall (class notes) | Status in this exercise |
 |---|---|
@@ -802,7 +1120,7 @@ Same device, same scenario (scroll up/down on the dashboard for ~3 seconds), sam
 
 
 
-### PPoF #2 — Sequential `await` calls during startup (Jesed)
+#### PPoF #2 — Sequential `await` calls during startup (Jesed)
 
 **Category:** Startup latency · UI / first frame
 
@@ -875,7 +1193,7 @@ await FavoritesLocalDb.instance.initialize();      InventoryLocalDb.instance.ini
 - **No regressions:** all initializations still complete before `runApp()`, preserving
   the `initState()` dependencies. `flutter analyze` → *No issues found*.
 
-### PPoF #3 — Excessive rebuilds + per-frame recomputation in RecipesScreen (Miguel)
+#### PPoF #3 — Excessive rebuilds + per-frame recomputation in RecipesScreen (Miguel)
 
 **Category:** UI / rebuilds · Compute in providers
 
@@ -965,7 +1283,9 @@ The qualitative win is in rebuilds: with context.select + the memoized getter, _
 No regressions: behavior and chips are identical. flutter analyze → No issues found.
 
 ## 9. Ethics video
+
 https://youtu.be/JFhaAfB3Evc
+
 ## 10. Value Proposition
 
 **SecondServing turns a household chore — keeping track of what food you have and when it expires — into a measurable reduction of money and resources thrown out.** The product positions itself between a passive shopping list and a heavyweight meal-planner: it requires no manual data entry (OCR receipt scanning fills the inventory), no recipe browsing (the engine suggests dishes from what is already in the fridge), and no spreadsheets (the monthly savings card translates behavior into pesos saved).
