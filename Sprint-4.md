@@ -320,7 +320,7 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
 
 ### 5.2 Flutter/Dart (Sprint 4 additions)
 
-- **New pattern:** `Future.wait([...])` en `SavingsDetailProvider.load()` lanza las dos llamadas independientes del backend (BQ T2.4) en paralelo y espera ambas antes de continuar:
+- **New pattern:** `Future.wait([...])` in `SavingsDetailProvider.load()` fires the two independent backend calls (BQ T2.4) in parallel and waits for both before continuing:
   ```dart
   final results = await Future.wait([
     _service.getSavings(month: now.month, year: now.year),
@@ -329,29 +329,29 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
   final savings = results[0] as SavingsResponse;
   final trends  = results[1] as List<WasteTrendItem>;
   ```
-  Equivalente Dart del `async { } + awaitAll()` de 5.1: el TTFB de la pantalla de detalle de ahorro queda en `max(t_savings, t_waste)` en lugar de la suma de los dos round-trips.
+  Dart equivalent of the `async { } + awaitAll()` from 5.1: the TTFB of the savings-detail screen becomes `max(t_savings, t_waste)` instead of the sum of the two round-trips.
 
-- **Stale-while-revalidate concurrente.** Antes de disparar el `Future.wait`, el provider lee la caché persistente (`WasteCache.read` sobre `SharedPreferences`, TTL 24 h) y publica el snapshot con `notifyListeners()` para que la UI pinte de inmediato. El fetch de red corre en paralelo y, al resolver, reemplaza el snapshot y vuelve a notificar. La UI nunca se bloquea esperando la red.
+- **Concurrent stale-while-revalidate.** Before firing `Future.wait`, the provider reads the persistent cache (`WasteCache.read` on `SharedPreferences`, 24 h TTL) and publishes the snapshot via `notifyListeners()` so the UI paints immediately. The network fetch runs in parallel and, when it resolves, it replaces the snapshot and notifies again. The UI never blocks waiting for the network.
 
-- **Stream listener para conectividad eventual.** En el constructor, el provider se suscribe a `ConnectivityService.onStatusChange` (un `Stream<bool>` deduplicado) y, ante una transición offline→online, reintenta `load()` automáticamente sin acción del usuario:
+- **Stream listener for eventual connectivity.** In the constructor, the provider subscribes to `ConnectivityService.onStatusChange` (a deduplicated `Stream<bool>`) and, on an offline→online transition, automatically retries `load()` with no user action:
   ```dart
   _connectivitySub = connectivityService?.onStatusChange.listen((online) {
     if (online) load(months: _lastMonths);
   });
   ```
-  La suscripción se libera en `dispose()` para evitar fugas de listeners.
+  The subscription is released in `dispose()` to avoid listener leaks.
 
-- **Caché en 3 capas (L1 memoria → L2 SharedPreferences → L3 red en paralelo)** centralizada en el mismo provider, reutilizando el contrato de `WeatherCacheService`. L1 evita IO si la pantalla se reabre dentro de la misma sesión; L2 sirve datos en frío sin pedir red; L3 ejecuta el fetch paralelo descrito arriba y revalida ambas capas (`_cache.save(fresh)`).
+- **3-layer cache (L1 memory → L2 SharedPreferences → L3 network in parallel)** centralized in the same provider, reusing the `WeatherCacheService` contract. L1 avoids IO if the screen is reopened within the same session; L2 serves cold data without hitting the network; L3 runs the parallel fetch described above and revalidates both layers (`_cache.save(fresh)`).
 
 ### 5.3 Evidence
 
 | Feature | Concurrency pattern | File(s) |
 |---|---|---|
-| Detalle de ahorro (BQ T2.4) — fetch paralelo | `Future.wait` sobre `getSavings` + `getWasteTrends` | `flutter_frontend/lib/features/analytics/providers/savings_detail_provider.dart` → `load()` |
-| Detalle de ahorro — caché persistente con TTL | `SharedPreferences` parametrizada por `months`, 24 h, lectura sin TTL para fallback offline (`readAny`) | `flutter_frontend/lib/features/analytics/data/waste_cache.dart` → `WasteCache.read / readAny / save / invalidate / clear` |
-| Detalle de ahorro — re-sync por conectividad | Suscripción al `Stream<bool>` `ConnectivityService.onStatusChange`, recarga automática al volver online | `flutter_frontend/lib/features/analytics/providers/savings_detail_provider.dart` → constructor + `dispose()` |
-| Wiring del provider en arranque | Inyección vía `ChangeNotifierProvider.value` y limpieza de caché en logout | `flutter_frontend/lib/main.dart` → `_SecondServingAppState.initState` / `onLogout` |
-| Entrada UI desde el dashboard | Tap sobre la tarjeta de ahorro abre `SavingsDetailScreen` (carga no bloqueante) | `flutter_frontend/lib/features/home/screens/dashboard_screen.dart` |
+| Savings detail (BQ T2.4) — parallel fetch | `Future.wait` over `getSavings` + `getWasteTrends` | `flutter_frontend/lib/features/analytics/providers/savings_detail_provider.dart` → `load()` |
+| Savings detail — persistent cache with TTL | `SharedPreferences` keyed by `months`, 24 h, TTL-less read for offline fallback (`readAny`) | `flutter_frontend/lib/features/analytics/data/waste_cache.dart` → `WasteCache.read / readAny / save / invalidate / clear` |
+| Savings detail — re-sync on connectivity | Subscription to the `Stream<bool>` `ConnectivityService.onStatusChange`, automatic reload on coming back online | `flutter_frontend/lib/features/analytics/providers/savings_detail_provider.dart` → constructor + `dispose()` |
+| Provider wiring at startup | Injection via `ChangeNotifierProvider.value` and cache cleanup on logout | `flutter_frontend/lib/main.dart` → `_SecondServingAppState.initState` / `onLogout` |
+| UI entry point from the dashboard | Tap on the savings card opens `SavingsDetailScreen` (non-blocking load) | `flutter_frontend/lib/features/home/screens/dashboard_screen.dart` |
 ---
 
 ## 6. Local Storage Strategy
