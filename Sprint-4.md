@@ -776,6 +776,7 @@ await FavoritesLocalDb.instance.initialize();      InventoryLocalDb.instance.ini
   the `initState()` dependencies. `flutter analyze` → *No issues found*.
 
 ## 9. Ethics video
+https://youtu.be/JFhaAfB3Evc
 ## 10. Value Proposition
 
 **SecondServing turns a household chore — keeping track of what food you have and when it expires — into a measurable reduction of money and resources thrown out.** The product positions itself between a passive shopping list and a heavyweight meal-planner: it requires no manual data entry (OCR receipt scanning fills the inventory), no recipe browsing (the engine suggests dishes from what is already in the fridge), and no spreadsheets (the monthly savings card translates behavior into pesos saved).
