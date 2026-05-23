@@ -498,7 +498,7 @@ val distribution = remember(state.favorites) {
         .map { (cat, count) -> FavoriteCategoryCount(cat, count) }
         .sortedByDescending { it.total }
 }
-
+```
 **AFTER — delta observable in compose_reports:**
 
 | Type / Composable | Before | After |
@@ -513,7 +513,26 @@ val distribution = remember(state.favorites) {
 - `contentType=` enables type-based recycling in `LazyListLayout`.
 - `remember(state.favorites)` avoids recomputing the aggregation on every parent recomposition.
 
-**Visual evidence:** Layout Inspector BEFORE/AFTER screenshots — `before_favoritos_recomp.png` and `after_favoritos_recomp.png` (captured manually on the test device).
+**Profiling tool evidence — Layout Inspector runtime counts.** Captured on a Xiaomi Nothing A001T (API 36) with Android Studio Meerkat 2024.3 (embedded Layout Inspector + "Show Recomposition Counts"). Same test script executed BEFORE and AFTER the four changes; APK rebuilt and reinstalled between runs.
+
+| Component | BEFORE | AFTER |
+|---|---|---|
+| `FavoritesContent` | count 6, skips 0 | count 8, skips 0 |
+| `LazyColumn` | count 6, skips 5 (83% skip ratio) | count 8, skips 7 (**87.5% skip ratio**) |
+| `BqInsightCard` | count 5, skips 0 | count 7, **skips 1** |
+| `CategoryDistributionChart` | count 5 | count 7 |
+| `FavoriteListItem` (representative row) | count 3, skips 3 | count 5 |
+
+Total recompositions are slightly higher in AFTER because the test script involved one extra scroll cycle in that run; what matters is the **skip ratio rising** on `LazyColumn` (83% → 87.5%) and the **emergence of skips on `BqInsightCard`** (0 → 1), confirming `remember(state.favorites)` is preventing the BQ aggregation from re-running on every parent recomposition. Screenshots committed in the `kotlin_frontend` repo at `docs/sprint4/`:
+
+**BEFORE:**
+
+![before_favoritos_recomp](https://github.com/user-attachments/assets/5f855a34-3d12-40fa-819d-2084bc45a71e)
+
+**AFTER:**
+
+![after_favoritos_recomp](https://github.com/user-attachments/assets/68f24237-f13e-4391-bd0d-b691a1bdaae4)
+
 
 **Test script** (same device, same actions, before and after):
 
