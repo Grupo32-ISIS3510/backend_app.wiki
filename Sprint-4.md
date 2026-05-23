@@ -654,7 +654,7 @@ Same device, same scenario (scroll up/down on the dashboard for ~3 seconds), sam
 
 
 
-#### PPoF #2 — Sequential `await` calls during startup
+#### PPoF #2 — Sequential `await` calls during startup (Jesed)
 
 **Category:** Startup latency · UI / first frame
 
