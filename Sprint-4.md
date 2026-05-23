@@ -776,3 +776,42 @@ await FavoritesLocalDb.instance.initialize();      InventoryLocalDb.instance.ini
   the `initState()` dependencies. `flutter analyze` → *No issues found*.
 
 ## 9. Ethics video
+## 10. Value Proposition
+
+**SecondServing turns a household chore — keeping track of what food you have and when it expires — into a measurable reduction of money and resources thrown out.** The product positions itself between a passive shopping list and a heavyweight meal-planner: it requires no manual data entry (OCR receipt scanning fills the inventory), no recipe browsing (the engine suggests dishes from what is already in the fridge), and no spreadsheets (the monthly savings card translates behavior into pesos saved).
+
+### Anchored in implemented features
+
+- **Sprint 2 baseline:** OCR receipt scanning (ML Kit), weather-aware storage recommendations (OpenWeatherMap + GPS), shelf-life prediction across 10 food categories × 3 storage modes, expiration notifications (Firebase Cloud Messaging).
+- **Sprint 3:** Smart Shopping List generated from consumed inventory + missing recipe ingredients, user clustering (Proactive / Neutral / Passive) from notification + cooking behavior, monthly savings card on Home.
+- **Sprint 4:** 3-month savings trend with category breakdown (BQ T2.4), Favorite Recipes with on-device category distribution (BQ T3.6), per-feature weekly usage histogram (BQ T3.1), notification response-time distribution (BQ T3.4) to fine-tune when alerts fire.
+
+### Anchored in implemented BQs
+
+The business questions are not analytics for their own sake — they close the product loop:
+
+- **T2.4** answers *"is my behavior actually changing?"* with a 3-month trend; if waste keeps rising, the recommendation engine retunes priorities.
+- **T3.6** answers *"which kinds of recipes do users actually save?"* — the explicit-intent signal that improves recommendation ranking, distinct from algorithmic suggestions (T2.3) and consumption (T5.2).
+- **T3.4** answers *"when do users actually act on an expiration alert?"* — drives the notification scheduler to fire earlier for categories where users hesitate more than 24h.
+- **T3.1** answers *"which features are sticky?"* — directly informs which surfaces deserve investment in the next iteration and which can be deprecated.
+
+### Proposed revenue model
+
+A freemium model with two paid layers:
+
+1. **Premium individual** (subscription, COP $X/month): unlimited inventory history beyond 90 days, AI-generated weekly menus from the user's current pantry, multi-household sync (couples or roommates sharing a fridge), and customizable expiration-alert windows per category.
+2. **B2B insights** (anonymized + aggregated): category-level waste-reduction and favorite-category data sold to grocery retailers and food brands as a demand signal — *built on the same backend pipelines that already serve T2.4 and T3.6, so no additional data collection is required*.
+
+Both tiers respect the privacy commitments already encoded in the implementation: favorites, inventory and feature-usage telemetry are local-first; only aggregated and explicitly-consented metrics ever leave the device.
+
+### Data collected
+
+Local-first by design. Per-device storage covers: inventory events (consumed, discarded, unit prices), notification interactions (received / opened), recipe interactions (viewed / cooked), favorite category distribution, per-feature usage timestamps, and city-level geolocation (only for weather context — never raw coordinates persisted). The backend stores only the subset required for the analytics endpoints (`/analytics/savings`, `/analytics/waste`, `/analytics/segment`, `/api/v1/telemetry/feature-events`) — never raw inventory items or the user's full grocery history.
+
+### Why the value proposition holds together
+
+The features (Sprint 2 + 3 + 4), the BQs (which measure whether the features are working), the revenue model (which monetizes both the user experience and the aggregated signal), and the data layer (which respects the user) are not four independent pieces — they form a single loop:
+
+> *Sensors and OCR populate the inventory → smart suggestions surface what to cook → users heart-toggle favorites → the favorites signal both improves their next recommendation (B2C value) and aggregates into a demand signal for retailers (B2B value) → the savings trend tells the user the loop is working → the user keeps using the app.*
+
+Each Sprint 4 deliverable (T2.4 trend, T3.6 favorites distribution, T3.1 usage histogram, T3.4 alert latency) plugs into a specific point of that loop.
