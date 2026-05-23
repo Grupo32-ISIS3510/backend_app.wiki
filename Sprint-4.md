@@ -400,7 +400,16 @@ The **recipe detail** reuses the **cache-then-network** pattern already in place
 
 
 ### 6.3 Evidence
-<!-- Fill with file references once implemented -->
+
+| Feature | Storage mechanism | File(s) |
+|---|---|---|
+| Favorite recipes — local store (schema, CRUD, BQ T3.6 aggregation) | SQLite (`sqflite`), dedicated `favorites.db`, table `favorite_recipes`, index `idx_fav_category`; `GROUP BY category` for the distribution | `flutter_frontend/lib/features/favorites/data/favorites_local_db.dart` → `FavoritesLocalDb.initialize / getAll / getFavoriteIds / add / remove / categoryDistribution / clear` |
+| Favorite recipes — local-first read/write ViewModel | Writes to SQLite before notifying; in-memory `Set<String>` of ids for O(1) heart lookups; connectivity-aware | `flutter_frontend/lib/features/favorites/providers/favorites_provider.dart` → `load / toggle / remove / reset` |
+| Favorites — row mapping model | `toRow` / `fromRow` SQLite serialization + `fromSummary` / `fromDetail` factories | `flutter_frontend/lib/features/favorites/models/favorite_recipe.dart` |
+| Favorites — DB init at startup & cleanup on logout | `FavoritesLocalDb.initialize()` inside the startup `Future.wait`; `clear()` + provider `reset()` on logout | `flutter_frontend/lib/main.dart` → `main()` / `_SecondServingAppState` `onLogout` |
+| Notification preferences — persistent key-value | `SharedPreferences` keys `notif.push_enabled` (bool) and `notif.days_before_expiry` (int) | `flutter_frontend/lib/features/notifications/presentation/notification_settings_screen.dart` → `_load / _save` |
+| UI entry points (Favorites) | ❤️ icon in the recipes app bar opens `FavoritesScreen`; heart toggle wired in the detail screen | `flutter_frontend/lib/features/recipes/screens/recipes_screen.dart` + `flutter_frontend/lib/features/recipes/screens/recipe_detail_screen.dart` → `_buildFavoriteToggle` |
+---
 
 ---
 
