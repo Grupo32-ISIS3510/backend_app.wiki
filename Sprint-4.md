@@ -367,7 +367,11 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
 
 
 ### 6.2 Flutter/Android (Sprint 4 additions)
-<!-- TODO -->
+| Store | Technology | Contents | TTL |
+|---|---|---|---|
+| `favorite_recipes` table | SQLite (`sqflite`) — dedicated `favorites.db` via `FavoritesLocalDb` (schema v1) | Per-favorite row: `id`, `name`, `category`, `prep_time_minutes`, `servings`, `image_url`, `inventory_matches`, `saved_at` (epoch ms). Index `idx_fav_category` on `category`. (Recipe detail is served from the existing recipe cache, so no `ingredients_json`/`instructions` columns.) | Persistent (no TTL) — only cleared on logout or when the user un-hearts a recipe |
+| Notification preferences | SharedPreferences | `notif.push_enabled` (bool), `notif.days_before_expiry` (int) | Persistent (no TTL) — user-configurable |
+
 
 ### 6.3 Evidence
 <!-- Fill with file references once implemented -->
