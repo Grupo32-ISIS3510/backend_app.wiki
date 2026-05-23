@@ -191,7 +191,7 @@ Caching strategy integrated | Done. Three-layer TTL cache: in-memory StateFlow -
 
 | Feature | Kotlin | Flutter | Dashboard | Notes |
 |---|---|---|---|---|
-| **SavingsDetailScreen — BQ T2.4** | Done. Clickable savings card on HomeScreen opens SavingsDetailScreen. Calls GET /analytics/savings and GET /analytics/waste in parallel (async/awaitAll). Shows 3-month trend and top waste categories. WasteCache (SharedPreferences, 24h TTL) + OfflineBanner. | TODO | — | Answers T2.4 |
+| **SavingsDetailScreen — BQ T2.4** | Done. Clickable savings card on HomeScreen opens SavingsDetailScreen. Calls GET /analytics/savings and GET /analytics/waste in parallel (async/awaitAll). Shows 3-month trend and top waste categories. WasteCache (SharedPreferences, 24h TTL) + OfflineBanner. |  Done. Clickable savings card on HomeScreen opens SavingsDetailScreen. Calls GET /analytics/savings and GET /analytics/waste in parallel (async/awaitAll). Shows 3-month trend and top waste categories. WasteCache (SharedPreferences, 24h TTL) + OfflineBanner. | — | Answers T2.4 |
 | **AlertResponseTimeCard — BQ T3.4** | — | — | Done. New card in DashboardGrid showing avg/p50/p95 response time from notification to consume/discard. Histogram with Recharts BarChart. | Answers T3.4 |
 | **FavoritesScreen — BQ T3.6** | Done. New "Favoritos" chip-filter inside `RecipeScreen` that swaps between recipe suggestions ("Todas") and the user's favorites ("Favoritos"). Room v3 → v5 with `FavoriteRecipeEntity` + `FavoriteRecipeDao` (schema mirrored 1-to-1 with Miguel's sqflite table), plus 2 Kotlin-only columns `ingredients_json` + `instructions` for progressive cache of the detail (Gson serializer, no new dep). `FavoriteRecipeRepository` is local-only — favorites never hit the network. `FavoritesViewModel` exposes `combine(favorites, favoriteIds)` as a single `StateFlow<FavoritesUiState>` consumed by `FavoritesSection`. BQ T3.6 chart drawn with `CategoryDistributionChart` (Box-based bars + combo category emojis aligned with Miguel's `RecipeCategory` enum) and memoized via `remember(state.favorites)`. Heart toggle wired in `RecipeDetailScreen` TopAppBar and in each `RecipeCard` of the suggestions list. Favorites are cleared in `performLogout`. Cache-first detail loading in `RecipeViewModel.loadRecipeDetail`: emits the cached `Recipe` immediately if id is in the favorites table, then refreshes from `/recipes/{id}` and updates the cache via `updateCachedDetail` for offline reading next time. | TODO | — | [BQ] |
 | **SmartShoppingListScreen — BQ T3.1** | TODO | Done. Local-first shopping list accessible from a shortcut card on the HomeScreen. Persists to SQLite (shopping_list_items) with an offline queue (pending_operations) flushed by ConnectivityProvider on reconnect. Includes intelligent suggestions (ShoppingSuggestionsService) sourced from consumed inventory and missing recipe ingredients, with an in-memory cache (5 min TTL + content-hash invalidation). Tracks feature usage via FeatureUsageTelemetryService.recordFeatureUse(FeatureIds.shoppingList).| Done. New FeatureUsageCard in DashboardGrid showing total uses, active users, avg uses/user and a horizontal Recharts BarChart with the 1 / 2-5 / 6-10 / 11+ distribution per feature for the current week.| Answers T3.1 |
@@ -250,6 +250,13 @@ The Favorites feature uses a **local-only + progressive detail cache** strategy:
 - App killed and reopened while still offline (pending mutations must survive)
 - Recovery from offline → online (queue must drain automatically, no user action required)
 - Feature usage events recorded while offline (BQ T3.1 telemetry)
+- Open `SavingsDetailScreen` for the first time while offline (no cached snapshot exists yet)
+- Open `SavingsDetailScreen` offline after having visited it before within the last 24h (fresh cache)
+- Open `SavingsDetailScreen` offline with an expired cache (snapshot older than 24h)
+- Network failure during the fetch of either of the two parallel analytics endpoints (`/analytics/savings` or `/analytics/waste`)
+- Reconnection while the screen is on top (transition offline → online must refresh the snapshot automatically)
+- Pull-to-refresh / explicit retry triggered by the user from the UI
+- Logout (cached analytics snapshot must be wiped together with the rest of local data)
 
 ### 4.5 Strategy Design — Flutter (Sprint 4 additions)
 The Smart Shopping List follows the **local-first + offline queue** pattern already established for the Inventory module, extended end-to-end to a new feature:
@@ -258,6 +265,26 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
 3. **Connectivity monitoring.** `ConnectivityService` (singleton, backed by `connectivity_plus`) emits a boolean stream consumed by `ConnectivityProvider`. The UI listens to `isOnline` to render `_OfflineBanner`.
 4. **Automatic flush on reconnect.** When `ConnectivityProvider._onChanged` detects a transition `offline → online`, it triggers `_syncAll()`, which (a) replays the queue against the backend through `InventoryProvider.syncPendingOperations` and (b) flushes the per-feature telemetry buffers in parallel (including `FeatureUsageTelemetryService.flushToBackend()` for BQ T3.1).
 5. **Idempotent backend.** Item ids are generated on-device (`sl_<timestamp>`) and used as the primary key both in SQLite and in the FastAPI/PostgreSQL backend, so re-sending a queued op is safe if the device loses connectivity mid-flush.
+
+`SavingsDetailScreen` reuses the **local-first read + persistent cache + reconnect-refresh** pattern already in place for the Inventory and Recipes modules, specialized for an analytics view that must merge two parallel backend calls into a single visible snapshot:
+
+1. **Three-layer cache.** `SavingsDetailProvider` keeps the snapshot in three layers:
+   - L1 — in-memory `SavingsDetailSnapshot?` inside the `ChangeNotifier` (instant on widget rebuild).
+   - L2 — persistent `WasteCache` (SharedPreferences, key `analytics.savingsDetailSnapshot.<months>`, TTL `Duration(hours: 24)`).
+   - L3 — network: two parallel REST calls (`/analytics/savings` + `/analytics/waste?months=N`) merged into one snapshot object.
+
+2. **Local-first render.** On `load(months: N)`, the provider publishes whatever it already has (L1, then L2 if fresh) **before** hitting the network. The user never sees an empty screen — the last valid snapshot is shown immediately and then upgraded to fresh data when/if the network responds.
+
+3. **Parallel fetch + write-through cache.** When the network call runs, both endpoints are fired concurrently with `Future.wait([...])` so the round-trip cost is `max(savings, waste)` rather than the sum. On success the merged `SavingsDetailSnapshot` is written through to L2 via `WasteCache.save(...)`, so subsequent cold starts are instant.
+
+4. **Stale fallback on failure.** If the network call throws (no connectivity, timeout, server error, …), the `catch` branch calls `WasteCache.readAny(...)` — which **ignores the 24h TTL** — to look for any previously saved snapshot. If either the current in-memory snapshot or a stale L2 snapshot exists, the UI is kept in `success` state with `isFromCache = true`. The `error` state with `'No hay conexión y no hay datos guardados.'` is surfaced only when there is genuinely nothing to show.
+
+5. **Reconnection-triggered refresh.** The provider subscribes to `ConnectivityService.onStatusChange` in its constructor; on any emission of `true` (offline → online) it calls `load(months: _lastMonths)` automatically, replacing cached data with fresh data without any user interaction.
+
+6. **Manual refresh & retry.** The screen wraps its content in a `RefreshIndicator` (pull-to-refresh) and exposes an in-screen retry button on the error state — both call the same `load()` method, reusing the L3 path.
+
+7. **Cache lifecycle tied to auth.** `WasteCache.clear()` is invoked from `main.dart`'s `onLogout` callback alongside `InventoryLocalDb.clear()` and `FavoritesLocalDb.clear()`, so analytics from a previous account never leak into a new session.
+
 
 ### 4.6 Behavior per Scenario
 | Scenario | Expected App Behavior | Flutter Evidence |
@@ -268,6 +295,14 @@ The Smart Shopping List follows the **local-first + offline queue** pattern alre
 | App killed and reopened while offline | Pending shopping-list mutations and feature-usage events are still there | Both `shopping_list_items` (SQLite) and `pending_operations` (SQLite) + `SharedPreferences` survive process death |
 | Reconnect (offline → online) | Queue drains in background; telemetry batches are flushed; offline banner disappears | `ConnectivityProvider._onChanged` → `_syncAll()` runs `InventoryProvider.syncPendingOperations` and `Future.wait([... _featureUsage.flushToBackend()])`; `flushToBackend()` POSTs to `/api/v1/telemetry/feature-events/batch` and clears `SharedPreferences` |
 | Manual retry from UI | User can force a sync without waiting for OS connectivity event | `ConnectivityProvider.forceSync()` exposed for explicit retry buttons |
+| Offline — first time opening the screen (no L2 cache) | Brief loading state, then the error view: *"No hay conexión y no hay datos guardados."* with a *Reintentar* button | `SavingsDetailProvider.load()`: `_cache.read()` returns null → `_status = loading`; `Future.wait([...])` throws; the `catch` branch finds no `_snapshot` and `readAny()` returns null → `_status = error` with that exact message |
+| Offline — opening with a fresh cache (<24h) | Full screen rendered from `SharedPreferences` instantly; no error surfaced; `isFromCache = true` | `_cache.read(months: months)` enforces `_validFor = Duration(hours: 24)`; on hit the provider sets `_servedFromCache = true` and `_status = success` *before* attempting the network |
+| Offline — opening with a stale cache (>24h) | TTL rejects the cache; network fails; provider falls back to `readAny()` (TTL-ignoring) and renders the stale snapshot with `isFromCache = true` | `_cache.read` returns null after the 24h check; the `catch` block then calls `_cache.readAny(...)` and, if non-null, publishes it as `success` rather than `error` |
+| Network failure for either of the two parallel calls | The whole snapshot is treated atomically and falls back to cache as above | `Future.wait([_service.getSavings(...), _service.getWasteTrends(...)])` is all-or-nothing — any rejection lands in the single `catch` block |
+| Reconnect (offline → online) while the screen is open | Connectivity stream emits `true`; provider calls `load(months: _lastMonths)` automatically; cached data is swapped for fresh data and `_servedFromCache` flips back to `false` | `_connectivitySub = connectivityService?.onStatusChange.listen((online) { if (online) load(months: _lastMonths); });` in the provider's constructor |
+| Pull-to-refresh from the UI | Same parallel fetch is triggered; on success the cache is refreshed via `_cache.save(fresh)`, on failure the cache-fallback path applies | `SavingsDetailScreen` wraps its body in `RefreshIndicator(onRefresh: () => provider.load(months: 3))` |
+| Tap on the savings card from the dashboard while online | Navigates to `SavingsDetailScreen`; first `load()` hits L1/L2 → renders immediately → upgrades with L3 fresh data | `dashboard_screen.dart`: the savings card is wrapped in `InkWell(onTap: () => Navigator.push(... SavingsDetailScreen()))`; `initState` of the screen calls `provider.load(months: 3)` |
+| Logout | Persistent analytics snapshot is wiped together with inventory and favorites local DBs | `main.dart`'s `onLogout` callback runs `await _wasteCache.clear();` next to `InventoryLocalDb.instance.clear()` and `FavoritesLocalDb.instance.clear()` |
 ---
 
 ## 5. Concurrency / Multi-threading Strategy
