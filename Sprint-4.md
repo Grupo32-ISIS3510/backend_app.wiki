@@ -880,8 +880,8 @@ Column(
 
 **AFTER:**
 
-<img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/56986427-dae1-414b-901b-c62be7385a5c" />
 <img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/791d2805-2cc3-4331-bcdd-8054fd645a90" />
+<img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/56986427-dae1-414b-901b-c62be7385a5c" />
 <img width="240" height="500" alt="image" src="https://github.com/user-attachments/assets/7a950c5a-8825-4aeb-844c-9ebb58a6eb17" />
 
 **Honest conclusions:**
