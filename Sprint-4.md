@@ -398,6 +398,59 @@ The **recipe detail** reuses the **cache-then-network** pattern already in place
 
 
 ### 6.2 Flutter/Android (Sprint 4 additions)
+- **Dedicated SQLite store for favorites.** The new **Favorite Recipes** feature persists each favorite as a row in its own database `favorites.db`, managed by the `FavoritesLocalDb` singleton (`sqflite`). The schema mirrors what the UI needs to render the list offline, plus a `saved_at` timestamp and an index on `category` to make the BQ T3.6 aggregation cheap:
+
+  ```dart
+  CREATE TABLE favorite_recipes (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    prep_time_minutes INTEGER,
+    servings INTEGER NOT NULL DEFAULT 1,
+    image_url TEXT,
+    inventory_matches INTEGER NOT NULL DEFAULT 0,
+    saved_at INTEGER NOT NULL
+  );
+  CREATE INDEX idx_fav_category ON favorite_recipes(category);
+  ```
+
+  Unlike Kotlin's Room table, this one does **not** store `ingredients_json` / `instructions`: the recipe detail is served from the existing recipe cache, so favorites stay minimal and never duplicate the detail payload.
+
+- **Local-first writes.** Every mutation in `FavoritesProvider` (`toggle`, `remove`) is written to SQLite **before** the UI is notified, so the heart flips instantly and survives app restarts with no network involved:
+
+  ```dart
+  Future<bool> toggle(FavoriteRecipe recipe) async {
+    final wasFavorite = _favoriteIds.contains(recipe.id);
+    if (wasFavorite) {
+      await _db.remove(recipe.id);   // FavoritesLocalDb → SQLite
+    } else {
+      await _db.add(recipe);
+    }
+    await load();                     // re-read source of truth
+    return !wasFavorite;
+  }
+  ```
+
+- **In-memory index for O(1) lookups.** On every `load()` the provider rebuilds a `Set<String>` of favorited ids (`_favoriteIds`) so the heart buttons in the recipes list and detail can answer `isFavorite(id)` without touching the database on each `build()`.
+
+- **BQ T3.6 computed in SQL.** The category distribution that powers the favorites insight chart is aggregated directly in SQLite with a `GROUP BY`, not in Dart, so the work scales with the DB engine:
+
+  ```dart
+  SELECT category, COUNT(*) AS total
+  FROM favorite_recipes
+  GROUP BY category
+  ORDER BY total DESC;
+  ```
+
+- **Notification preferences as key-value.** The new notification-settings screen persists the user's alert configuration in `SharedPreferences` (no DB needed for two scalar values), read on open and written on every change:
+
+  ```dart
+  await store.setBool('notif.push_enabled', prefs.pushEnabled);
+  await store.setInt('notif.days_before_expiry', prefs.daysBeforeExpiry);
+  ```
+
+- **Lifecycle tied to startup and auth.** `FavoritesLocalDb.instance.initialize()` runs inside the startup `Future.wait([...])` in `main()` (so the DB is ready before the first frame), and on logout `FavoritesLocalDb.clear()` + `FavoritesProvider.reset()` are called from the `onLogout` callback alongside `InventoryLocalDb.clear()`, so favorites from a previous account never leak into a new session.
+
 | Store | Technology | Contents | TTL |
 |---|---|---|---|
 | `favorite_recipes` table | SQLite (`sqflite`) — dedicated `favorites.db` via `FavoritesLocalDb` (schema v1) | Per-favorite row: `id`, `name`, `category`, `prep_time_minutes`, `servings`, `image_url`, `inventory_matches`, `saved_at` (epoch ms). Index `idx_fav_category` on `category`. (Recipe detail is served from the existing recipe cache, so no `ingredients_json`/`instructions` columns.) | Persistent (no TTL) — only cleared on logout or when the user un-hearts a recipe |
