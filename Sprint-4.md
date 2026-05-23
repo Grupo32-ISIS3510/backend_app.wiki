@@ -706,7 +706,7 @@ Same device, same scenario (scroll up/down on the dashboard for ~3 seconds), sam
 
 
 
-#### PPoF #2 — Sequential `await` calls during startup (Jesed)
+### PPoF #2 — Sequential `await` calls during startup (Jesed)
 
 **Category:** Startup latency · UI / first frame
 
@@ -778,6 +778,95 @@ await FavoritesLocalDb.instance.initialize();      InventoryLocalDb.instance.ini
   dominates the `Future.wait`; even so, the ~130–150 ms cut is consistent across runs.
 - **No regressions:** all initializations still complete before `runApp()`, preserving
   the `initState()` dependencies. `flutter analyze` → *No issues found*.
+
+### PPoF #3 — Excessive rebuilds + per-frame recomputation in RecipesScreen (Miguel)
+
+**Category:** UI / rebuilds · Compute in providers
+
+**Location:** `lib/features/recipes/screens/recipes_screen.dart`, `_buildIngredientChips()`
+· `lib/features/inventory/providers/inventory_provider.dart`
+
+**Problem:** `_buildIngredientChips()` read the inventory with
+`context.watch<InventoryProvider>().expiringItems`, so the widget **rebuilt on any**
+notification from the provider (not just changes to the expiring list). On top of that,
+it recomputed `map → toSet → take → toList` **on every `build()`**, allocating
+intermediate `List`/`Set` objects each frame. This wastes CPU and adds GC pressure,
+showing up as occasional jank on the recipes screen.
+
+**Fix:** `context.watch` was replaced by `context.select`, which listens **only** to a
+**memoized getter** `topExpiringIngredientNames` added to `InventoryProvider`. The getter
+caches the computed `List<String>` and recomputes **only when the underlying
+`_expiringItems` reference changes** (identity check). Result: (1) `select` filters out
+irrelevant provider notifications → fewer rebuilds; (2) the `map/toSet/take/toList`
+pipeline no longer runs on every frame → no per-frame allocations.
+
+```dart
+// BEFORE — recipes_screen.dart
+final inventoryItems = context.watch<InventoryProvider>().expiringItems;
+final ingredients = inventoryItems
+    .map((item) => item.name)
+    .toSet()
+    .take(8)
+    .toList();
+
+// AFTER — recipes_screen.dart
+final ingredients = context.select<InventoryProvider, List<String>>(
+  (p) => p.topExpiringIngredientNames,
+);
+
+// AFTER — inventory_provider.dart (memoized getter)
+List<String>? _cachedChipNames;
+List<InventoryItem>? _lastExpiringRef;
+
+List<String> get topExpiringIngredientNames {
+  if (identical(_lastExpiringRef, _expiringItems) && _cachedChipNames != null) {
+    return _cachedChipNames!;
+  }
+  _lastExpiringRef = _expiringItems;
+  _cachedChipNames = _expiringItems.map((i) => i.name).toSet().take(8).toList();
+  return _cachedChipNames!;
+}
+```
+Profiling methodology: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/recipes_perf_test.dart --profile --no-dds →
+binding.watchPerformance writes build/integration_response_data.json. Profile mode,
+scroll scenario (5 flings on the recipes list), 3 runs, median reported. Rebuild count
+cross-checked in DevTools (debug) with Track Widget Builds.
+
+Metrics — BEFORE (median of 3 runs)
+
+| Metric | Median |
+|---|---|
+| `average_frame_build_time_millis` | 1.364 ms |
+| `90th_percentile_frame_build_time_millis` | 2.441 ms |
+| `99th_percentile_frame_build_time_millis` | 14.839 ms |
+| `missed_frame_build_budget_count` | 1 |
+
+Metrics — AFTER (median of 3 runs)
+
+
+| Metric | Median |
+|---|---|
+| `average_frame_build_time_millis` | 1.291 ms |
+| `90th_percentile_frame_build_time_millis` | 2.229 ms |
+| `99th_percentile_frame_build_time_millis` | 11.063 ms |
+| `missed_frame_build_budget_count` | 0 |
+
+Comparison (medians)
+
+
+| Metric | Before | After | Improvement |
+|---|---|---|---|
+| `average_frame_build_time_millis` | 1.364 ms | 1.291 ms | −0.073 ms (−5.4 %) |
+| `90th_percentile_frame_build_time_millis` | 2.441 ms | 2.229 ms | −0.212 ms (−8.7 %) |
+| `99th_percentile_frame_build_time_millis` | 14.839 ms | 11.063 ms | **−3.776 ms (−25.4 %)** |
+| `missed_frame_build_budget_count` | 1 | 0 | **−1 janky frame** |
+
+Conclusions of this micro-optimization:
+
+The worst frames improved the most: the 99th-percentile build time dropped ~25 % (14.84 → 11.06 ms) and janky frames went 1 → 0 — exactly the frames where the per-frame recompute and extra rebuilds used to cost the most.
+Average build time was already low (~1.3 ms, far under the 16 ms budget), so its change is small (~5 %): a pure-scroll scenario rarely triggers an InventoryProvider change, which is the case the select switch mainly protects against.
+The qualitative win is in rebuilds: with context.select + the memoized getter, _buildIngredientChips no longer rebuilds on unrelated provider notifications nor reallocates List/Set every frame, cutting CPU work and GC pressure (verified with Track Widget Builds).
+No regressions: behavior and chips are identical. flutter analyze → No issues found.
 
 ## 9. Ethics video
 https://youtu.be/JFhaAfB3Evc
