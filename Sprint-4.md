@@ -10,6 +10,7 @@
 7. [Caching Strategy](#7-caching-strategy)
 8. [Micro-optimization](#8-micro-optimization)
 9. [Ethics video](#9-ethics-video)
+10. [Value Proposition](#10-value-proposition)
 
 ---
 
