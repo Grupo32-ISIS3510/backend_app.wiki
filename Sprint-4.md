@@ -488,6 +488,8 @@ The **recipe detail** reuses the **cache-then-network** pattern already in place
   - We only want to cache recipes the user marked as favorites (not every recipe viewed).
   - Avoids a second migration.
   - Free invalidation on un-heart — no separate cleanup logic.
+- **Shopping Suggestions Cache (Pair C):** In-memory cache within `ShoppingSuggestionsEngine` storing the top intelligent suggestions (based on frequently consumed items minus current inventory). Implements a 5-minute TTL (`TTL_MS = 5 * 60 * 1000L`) to avoid excessive recomputations, with explicit programmatic invalidation (`invalidateCache()`) triggered on any shopping list mutation.
+
 - **Decision logic in `RecipeViewModel.loadRecipeDetail(id)`:**
 
   i. If `favoriteRepository.getFavoriteAsRecipe(id)` returns non-null → emit that version immediately (no spinner, no network wait).
