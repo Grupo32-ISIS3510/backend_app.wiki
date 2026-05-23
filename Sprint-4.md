@@ -913,8 +913,8 @@ App launched with `flutter run --profile` and inspected with Flutter DevTools â†
 
 ##### Evidence captured
 
-<img width="1904" height="829" alt="Captura de pantalla 2026-05-22 145900" src="https://github.com/user-attachments/assets/8d72a0a1-2c0a-45d6-94ed-6ba81792f83d" />
-<img width="1904" height="848" alt="Captura de pantalla 2026-05-22 145926" src="https://github.com/user-attachments/assets/f52f32dd-0fe8-4740-a205-fa24864ccff4" />
+<img width="2300" height="600" alt="Captura de pantalla 2026-05-22 145900" src="https://github.com/user-attachments/assets/8d72a0a1-2c0a-45d6-94ed-6ba81792f83d" />
+<img width="2300" height="600" alt="Captura de pantalla 2026-05-22 145926" src="https://github.com/user-attachments/assets/f52f32dd-0fe8-4740-a205-fa24864ccff4" />
 <img width="1908" height="566" alt="Captura de pantalla 2026-05-22 145938" src="https://github.com/user-attachments/assets/2075b96c-7569-468d-82f7-d8656151ecad" />
 <img width="1914" height="934" alt="Captura de pantalla 2026-05-22 145952" src="https://github.com/user-attachments/assets/411b1761-2290-4201-b808-eedfc46e5e1b" />
 
